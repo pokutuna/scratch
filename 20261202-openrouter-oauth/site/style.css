@@ -1,0 +1,413 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --bg: #fafaf9;
+  --panel: #fff;
+  --border: #ddd;
+  --accent: #7624f4;
+  --user: #f1ecfe;
+  --error: #b42318;
+  font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #eee;
+    --muted: #999;
+    --bg: #161616;
+    --panel: #202020;
+    --border: #383838;
+    --accent: #c8ff00;
+    --user: #2a2433;
+    --error: #ff8a80;
+  }
+}
+
+body {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+.lead,
+.note,
+.price {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.facts {
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+/* ---- 流れ (ステップ) ---- */
+
+.flow {
+  margin: 1.5rem 0;
+}
+
+.flow h2 {
+  margin: 0 0 0.25rem;
+}
+
+.flow-status {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  column-gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  grid-row: span 3;
+  width: 1.75rem;
+  height: 1.75rem;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.steps li[data-status="pending"] .step-title,
+.steps li[data-status="pending"] .step-desc {
+  opacity: 0.7;
+}
+
+.steps li[data-status="done"]::before {
+  content: "✓";
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.steps li[data-status="current"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.steps li[data-status="current"]::before {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.steps li[data-status="error"] {
+  border-color: var(--error);
+}
+
+.steps li[data-status="error"]::before {
+  content: "!";
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.step-title {
+  font-weight: 600;
+}
+
+.step-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.step-status:empty {
+  display: none;
+}
+
+[data-status="current"] .step-status {
+  color: var(--accent);
+}
+
+[data-status="error"] .step-status {
+  color: var(--error);
+}
+
+[data-status="done"] .step-status {
+  color: var(--muted);
+}
+
+.step-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.step-detail {
+  margin-top: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.step-detail:empty {
+  display: none;
+}
+
+.step-detail time {
+  color: var(--muted);
+  margin-right: 0.5rem;
+}
+
+.error {
+  color: var(--error);
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  white-space: pre-wrap;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+}
+
+label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.signin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+.signin-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  background: #171717;
+  border: none;
+  border-radius: 8px;
+}
+
+.signin-button svg {
+  width: 1.2rem;
+  fill: #c8ff00;
+}
+
+.key-panel {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.key-panel dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+.key-panel dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.key-panel dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.key-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 1.5rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  padding: 0.5rem 1rem;
+}
+
+.tabs button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.model-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+#chat-model {
+  width: min(28rem, 80vw);
+}
+
+#image-model {
+  max-width: min(28rem, 80vw);
+}
+
+.messages,
+.images {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.messages li {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.messages li.user {
+  background: var(--user);
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.messages .body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.composer textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.composer-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.images li {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.images img {
+  display: block;
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+.images .prompt {
+  margin: 0 0 0.5rem;
+  white-space: pre-wrap;
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.85rem;
+}
