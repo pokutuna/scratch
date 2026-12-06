@@ -1,0 +1,257 @@
+{
+ "image": "game",
+ "pattern": "v3-en",
+ "seconds": {
+  "ocr": 2.76,
+  "parse": 1.34
+ },
+ "elements": [
+  {
+   "id": 0,
+   "type": "text",
+   "interactivity": false,
+   "content": "75/75",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.2465,
+    0.1804,
+    0.2835,
+    0.2065
+   ]
+  },
+  {
+   "id": 1,
+   "type": "text",
+   "interactivity": false,
+   "content": "8 99",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.3014,
+    0.1739,
+    0.3404,
+    0.2065
+   ]
+  },
+  {
+   "id": 2,
+   "type": "text",
+   "interactivity": false,
+   "content": "0 0 0",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.3627,
+    0.1761,
+    0.4266,
+    0.2043
+   ]
+  },
+  {
+   "id": 3,
+   "type": "text",
+   "interactivity": false,
+   "content": "n 4",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.825,
+    0.1707,
+    0.8761,
+    0.212
+   ]
+  },
+  {
+   "id": 4,
+   "type": "text",
+   "interactivity": false,
+   "content": "TtJIJF",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1335,
+    0.1946,
+    0.1909,
+    0.2141
+   ]
+  },
+  {
+   "id": 5,
+   "type": "text",
+   "interactivity": false,
+   "content": "5-nrhiltua $",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.6239,
+    0.2011,
+    0.864,
+    0.2489
+   ]
+  },
+  {
+   "id": 6,
+   "type": "text",
+   "interactivity": false,
+   "content": "75/75",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.2708,
+    0.6152,
+    0.3116,
+    0.6435
+   ]
+  },
+  {
+   "id": 7,
+   "type": "text",
+   "interactivity": false,
+   "content": "41/41",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.689,
+    0.6098,
+    0.7292,
+    0.6402
+   ]
+  },
+  {
+   "id": 8,
+   "type": "text",
+   "interactivity": false,
+   "content": "3/3",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.152,
+    0.6913,
+    0.1826,
+    0.7196
+   ]
+  },
+  {
+   "id": 9,
+   "type": "text",
+   "interactivity": false,
+   "content": "p5n",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.4898,
+    0.6924,
+    0.5102,
+    0.7098
+   ]
+  },
+  {
+   "id": 10,
+   "type": "text",
+   "interactivity": false,
+   "content": "4-,r7",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.765,
+    0.6826,
+    0.8263,
+    0.7087
+   ]
+  },
+  {
+   "id": 11,
+   "type": "text",
+   "interactivity": false,
+   "content": "0iJo03",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.4004,
+    0.6978,
+    0.4566,
+    0.7261
+   ]
+  },
+  {
+   "id": 12,
+   "type": "text",
+   "interactivity": false,
+   "content": "D @",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.5613,
+    0.7033,
+    0.583,
+    0.7207
+   ]
+  },
+  {
+   "id": 13,
+   "type": "text",
+   "interactivity": false,
+   "content": "01",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.5115,
+    0.1761,
+    0.5358,
+    0.2043
+   ]
+  },
+  {
+   "id": 14,
+   "type": "text",
+   "interactivity": false,
+   "content": "3k549",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.6124,
+    0.7163,
+    0.6571,
+    0.7478
+   ]
+  },
+  {
+   "id": 15,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Pokutuna ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1342,
+    0.1661,
+    0.2002,
+    0.1944
+   ]
+  },
+  {
+   "id": 16,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A skull or headstone.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0951,
+    0.2276,
+    0.1145,
+    0.2593
+   ]
+  },
+  {
+   "id": 17,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Empty screen",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0,
+    0.9999,
+    0.5115,
+    1.0
+   ]
+  },
+  {
+   "id": 18,
+   "type": "icon",
+   "interactivity": true,
+   "content": "7575",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.2332,
+    0.1789,
+    0.2813,
+    0.2023
+   ]
+  }
+ ]
+}

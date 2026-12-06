@@ -1,0 +1,452 @@
+{
+ "image": "settings",
+ "pattern": "v3-noocr",
+ "seconds": {
+  "ocr": 0.0,
+  "parse": 1.15
+ },
+ "elements": [
+  {
+   "id": 0,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A Chinese language application.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.732,
+    0.1805,
+    0.8583,
+    0.207
+   ]
+  },
+  {
+   "id": 1,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Grass",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3644,
+    0.1793,
+    0.6249,
+    0.2089
+   ]
+  },
+  {
+   "id": 2,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A grid layout or grid layout.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7524,
+    0.3921,
+    0.8586,
+    0.4187
+   ]
+  },
+  {
+   "id": 3,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a code scanner.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6338,
+    0.3923,
+    0.7405,
+    0.4187
+   ]
+  },
+  {
+   "id": 4,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Chinese language translation.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6342,
+    0.1787,
+    0.7251,
+    0.2089
+   ]
+  },
+  {
+   "id": 5,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a speed limit indicator showing the number 90.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7541,
+    0.3416,
+    0.8329,
+    0.3675
+   ]
+  },
+  {
+   "id": 6,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A speed limit indicator showing the number fifty.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.603,
+    0.3416,
+    0.6812,
+    0.3675
+   ]
+  },
+  {
+   "id": 7,
+   "type": "icon",
+   "interactivity": true,
+   "content": "loading or processing.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8159,
+    0.5091,
+    0.8585,
+    0.5279
+   ]
+  },
+  {
+   "id": 8,
+   "type": "icon",
+   "interactivity": true,
+   "content": "scrolling up and down.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7966,
+    0.6454,
+    0.824,
+    0.6671
+   ]
+  },
+  {
+   "id": 9,
+   "type": "icon",
+   "interactivity": true,
+   "content": "scrolling up and down.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8298,
+    0.2349,
+    0.8554,
+    0.2561
+   ]
+  },
+  {
+   "id": 10,
+   "type": "icon",
+   "interactivity": true,
+   "content": "scrolling up and down.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7977,
+    0.5539,
+    0.8233,
+    0.5749
+   ]
+  },
+  {
+   "id": 11,
+   "type": "icon",
+   "interactivity": true,
+   "content": "scrolling up and down.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7975,
+    0.6001,
+    0.8234,
+    0.6203
+   ]
+  },
+  {
+   "id": 12,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a radio button in a user's profile.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1359,
+    0.056,
+    0.1585,
+    0.0723
+   ]
+  },
+  {
+   "id": 13,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Play",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8348,
+    0.6451,
+    0.8633,
+    0.6666
+   ]
+  },
+  {
+   "id": 14,
+   "type": "icon",
+   "interactivity": true,
+   "content": "recording or playing a song.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1036,
+    0.0559,
+    0.1247,
+    0.0722
+   ]
+  },
+  {
+   "id": 15,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Play",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8335,
+    0.5993,
+    0.8632,
+    0.6201
+   ]
+  },
+  {
+   "id": 16,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Play",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8344,
+    0.5526,
+    0.8649,
+    0.5753
+   ]
+  },
+  {
+   "id": 17,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Programming",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.2716,
+    0.0818,
+    0.3617,
+    0.1367
+   ]
+  },
+  {
+   "id": 18,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a radio button in a user's profile.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1692,
+    0.056,
+    0.1911,
+    0.0722
+   ]
+  },
+  {
+   "id": 19,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Volume Change",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1406,
+    0.3441,
+    0.2966,
+    0.3651
+   ]
+  },
+  {
+   "id": 20,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Grass",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6277,
+    0.2356,
+    0.8343,
+    0.2556
+   ]
+  },
+  {
+   "id": 21,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Percent Style",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6878,
+    0.3454,
+    0.7082,
+    0.3638
+   ]
+  },
+  {
+   "id": 22,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Japanese",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.5449,
+    0.0776,
+    0.636,
+    0.1382
+   ]
+  },
+  {
+   "id": 23,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Japanese",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4608,
+    0.0789,
+    0.5439,
+    0.1373
+   ]
+  },
+  {
+   "id": 24,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Beijing SoundCloud",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3694,
+    0.0825,
+    0.449,
+    0.1357
+   ]
+  },
+  {
+   "id": 25,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Hike",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1384,
+    0.81,
+    0.8599,
+    0.8548
+   ]
+  },
+  {
+   "id": 26,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Percentage percentage",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8388,
+    0.3464,
+    0.8584,
+    0.3621
+   ]
+  },
+  {
+   "id": 27,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Shanghai World Soccer League",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6407,
+    0.0788,
+    0.7231,
+    0.1372
+   ]
+  },
+  {
+   "id": 28,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Chinese language",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.728,
+    0.3448,
+    0.7497,
+    0.3653
+   ]
+  },
+  {
+   "id": 29,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Funk",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7439,
+    0.5551,
+    0.8034,
+    0.5743
+   ]
+  },
+  {
+   "id": 30,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Asian Text Box",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3696,
+    0.4434,
+    0.4443,
+    0.4578
+   ]
+  },
+  {
+   "id": 31,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Next",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1418,
+    0.2373,
+    0.166,
+    0.2537
+   ]
+  },
+  {
+   "id": 32,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Korean language",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1413,
+    0.778,
+    0.1986,
+    0.7973
+   ]
+  },
+  {
+   "id": 33,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Banana",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1794,
+    0.2358,
+    0.1976,
+    0.2545
+   ]
+  }
+ ]
+}

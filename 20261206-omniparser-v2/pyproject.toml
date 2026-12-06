@@ -1,0 +1,23 @@
+[project]
+name = "omniparser-v2-try"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "transformers==4.49.0",
+    "huggingface_hub",
+    "ultralytics==8.3.70",
+    "supervision==0.18.0",
+    "easyocr",
+    "numpy==1.26.4",
+    "opencv-python-headless",
+    "matplotlib",
+    "timm",
+    "einops==0.8.0",
+    "accelerate",
+    "pillow",
+]
+
+[tool.uv]
+package = false

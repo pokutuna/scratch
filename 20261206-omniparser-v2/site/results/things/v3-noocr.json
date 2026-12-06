@@ -1,0 +1,998 @@
+{
+ "image": "things",
+ "pattern": "v3-noocr",
+ "seconds": {
+  "ocr": 0.0,
+  "parse": 2.04
+ },
+ "elements": [
+  {
+   "id": 0,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Carrier",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0437,
+    0.6117,
+    0.2378,
+    0.6642
+   ]
+  },
+  {
+   "id": 1,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Edit",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0431,
+    0.6645,
+    0.2445,
+    0.7151
+   ]
+  },
+  {
+   "id": 2,
+   "type": "icon",
+   "interactivity": true,
+   "content": "OneNote",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0429,
+    0.8213,
+    0.2455,
+    0.8723
+   ]
+  },
+  {
+   "id": 3,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Handicapped",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0428,
+    0.7674,
+    0.2453,
+    0.8213
+   ]
+  },
+  {
+   "id": 4,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Hanoi",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0433,
+    0.7155,
+    0.2457,
+    0.7677
+   ]
+  },
+  {
+   "id": 5,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Carrier",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0439,
+    0.5606,
+    0.2396,
+    0.6104
+   ]
+  },
+  {
+   "id": 6,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Volkswagen",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0425,
+    0.4867,
+    0.24,
+    0.518
+   ]
+  },
+  {
+   "id": 7,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Volume",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0425,
+    0.4571,
+    0.2406,
+    0.4869
+   ]
+  },
+  {
+   "id": 8,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Junior View",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0418,
+    0.5171,
+    0.239,
+    0.5527
+   ]
+  },
+  {
+   "id": 9,
+   "type": "icon",
+   "interactivity": true,
+   "content": "More options",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.445,
+    0.1789,
+    0.4709,
+    0.2113
+   ]
+  },
+  {
+   "id": 10,
+   "type": "icon",
+   "interactivity": true,
+   "content": "LastLast Man",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0423,
+    0.425,
+    0.2404,
+    0.4564
+   ]
+  },
+  {
+   "id": 11,
+   "type": "icon",
+   "interactivity": true,
+   "content": "text input or text input.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3207,
+    0.1808,
+    0.3764,
+    0.2072
+   ]
+  },
+  {
+   "id": 12,
+   "type": "icon",
+   "interactivity": true,
+   "content": "okay or OK status.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8646,
+    0.273,
+    0.9052,
+    0.3047
+   ]
+  },
+  {
+   "id": 13,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A blank space.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3208,
+    0.6411,
+    0.3328,
+    0.6554
+   ]
+  },
+  {
+   "id": 14,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A checkbox for selecting a specific color.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.321,
+    0.6903,
+    0.3328,
+    0.7051
+   ]
+  },
+  {
+   "id": 15,
+   "type": "icon",
+   "interactivity": true,
+   "content": "loading or processing.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.9329,
+    0.0567,
+    0.9478,
+    0.075
+   ]
+  },
+  {
+   "id": 16,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A blank space for the user to receive or receive a photo.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3209,
+    0.8762,
+    0.3329,
+    0.8912
+   ]
+  },
+  {
+   "id": 17,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Tweet.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8681,
+    0.5457,
+    0.9134,
+    0.5667
+   ]
+  },
+  {
+   "id": 18,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A blank space.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.321,
+    0.7889,
+    0.3324,
+    0.8019
+   ]
+  },
+  {
+   "id": 19,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A blank space or label.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3211,
+    0.7404,
+    0.3326,
+    0.7539
+   ]
+  },
+  {
+   "id": 20,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A checkbox for selecting a specific color.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3209,
+    0.5112,
+    0.3331,
+    0.5271
+   ]
+  },
+  {
+   "id": 21,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A checkbox for selecting a specific color.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3208,
+    0.832,
+    0.3326,
+    0.848
+   ]
+  },
+  {
+   "id": 22,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Document",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7057,
+    0.7297,
+    0.7167,
+    0.7468
+   ]
+  },
+  {
+   "id": 23,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Tweet",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3817,
+    0.18,
+    0.4316,
+    0.2096
+   ]
+  },
+  {
+   "id": 24,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A checkbox for selecting a new item or option.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3209,
+    0.5917,
+    0.3331,
+    0.6061
+   ]
+  },
+  {
+   "id": 25,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A blank space.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3209,
+    0.5486,
+    0.3327,
+    0.5631
+   ]
+  },
+  {
+   "id": 26,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Waveform",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0519,
+    0.2278,
+    0.2428,
+    0.2568
+   ]
+  },
+  {
+   "id": 27,
+   "type": "icon",
+   "interactivity": true,
+   "content": "DrawDraw",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.048,
+    0.1643,
+    0.2091,
+    0.195
+   ]
+  },
+  {
+   "id": 28,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Refresh",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.5294,
+    0.4581,
+    0.5432,
+    0.4783
+   ]
+  },
+  {
+   "id": 29,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Refresh",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4619,
+    0.4095,
+    0.4734,
+    0.4263
+   ]
+  },
+  {
+   "id": 30,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A checkbox for selecting a new item or option.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3207,
+    0.3766,
+    0.3334,
+    0.3916
+   ]
+  },
+  {
+   "id": 31,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Grass",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3488,
+    0.4569,
+    0.5257,
+    0.4786
+   ]
+  },
+  {
+   "id": 32,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Unanswerable",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0516,
+    0.1963,
+    0.2397,
+    0.2263
+   ]
+  },
+  {
+   "id": 33,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Refresh",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.449,
+    0.8654,
+    0.4602,
+    0.8817
+   ]
+  },
+  {
+   "id": 34,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Kollaxax",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0436,
+    0.3935,
+    0.2404,
+    0.4254
+   ]
+  },
+  {
+   "id": 35,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A blank space for the user to fill out.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.321,
+    0.4697,
+    0.3328,
+    0.482
+   ]
+  },
+  {
+   "id": 36,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A blank space for the user to fill out.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3209,
+    0.4198,
+    0.3331,
+    0.4334
+   ]
+  },
+  {
+   "id": 37,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Refresh",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4126,
+    0.3392,
+    0.4234,
+    0.3558
+   ]
+  },
+  {
+   "id": 38,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Carrier",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3411,
+    0.7276,
+    0.6991,
+    0.7649
+   ]
+  },
+  {
+   "id": 39,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a loading or buffering indicator.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0542,
+    0.0588,
+    0.0685,
+    0.0772
+   ]
+  },
+  {
+   "id": 40,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A checkbox for selecting a specific color.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3207,
+    0.3399,
+    0.333,
+    0.3553
+   ]
+  },
+  {
+   "id": 41,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Document",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4662,
+    0.8309,
+    0.477,
+    0.8478
+   ]
+  },
+  {
+   "id": 42,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Recycle",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4261,
+    0.5809,
+    0.4369,
+    0.5981
+   ]
+  },
+  {
+   "id": 43,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Level 1",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0469,
+    0.2577,
+    0.2404,
+    0.29
+   ]
+  },
+  {
+   "id": 44,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Unanswerable",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0426,
+    0.3407,
+    0.241,
+    0.3747
+   ]
+  },
+  {
+   "id": 45,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Classification",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3422,
+    0.8642,
+    0.4341,
+    0.8847
+   ]
+  },
+  {
+   "id": 46,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Recycle",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4257,
+    0.375,
+    0.4367,
+    0.3921
+   ]
+  },
+  {
+   "id": 47,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Teams",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3536,
+    0.4071,
+    0.4548,
+    0.4293
+   ]
+  },
+  {
+   "id": 48,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a loading or buffering indicator.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.078,
+    0.0586,
+    0.0928,
+    0.0771
+   ]
+  },
+  {
+   "id": 49,
+   "type": "icon",
+   "interactivity": true,
+   "content": "By-size",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3373,
+    0.8296,
+    0.4518,
+    0.8523
+   ]
+  },
+  {
+   "id": 50,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Trendy",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.2144,
+    0.9054,
+    0.2356,
+    0.9326
+   ]
+  },
+  {
+   "id": 51,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Refresh",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.398,
+    0.7794,
+    0.4099,
+    0.7972
+   ]
+  },
+  {
+   "id": 52,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Drawings",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3555,
+    0.3739,
+    0.4089,
+    0.3951
+   ]
+  },
+  {
+   "id": 53,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Calendar",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.5566,
+    0.909,
+    0.5743,
+    0.9299
+   ]
+  },
+  {
+   "id": 54,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Yellow",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3421,
+    0.3764,
+    0.3523,
+    0.3917
+   ]
+  },
+  {
+   "id": 55,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Add",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4653,
+    0.906,
+    0.486,
+    0.9309
+   ]
+  },
+  {
+   "id": 56,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Asian Cooking",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.342,
+    0.779,
+    0.395,
+    0.799
+   ]
+  },
+  {
+   "id": 57,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Document",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8494,
+    0.5464,
+    0.86,
+    0.5642
+   ]
+  },
+  {
+   "id": 58,
+   "type": "icon",
+   "interactivity": true,
+   "content": "3Bhinneka",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8568,
+    0.678,
+    0.9067,
+    0.6995
+   ]
+  },
+  {
+   "id": 59,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Refresh or recycle.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4511,
+    0.8295,
+    0.4627,
+    0.8483
+   ]
+  },
+  {
+   "id": 60,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Asian Village",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3554,
+    0.3372,
+    0.3991,
+    0.3577
+   ]
+  },
+  {
+   "id": 61,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Drunkunk",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0454,
+    0.3095,
+    0.2406,
+    0.3411
+   ]
+  },
+  {
+   "id": 62,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Movies & TV",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0468,
+    0.1064,
+    0.2393,
+    0.1484
+   ]
+  },
+  {
+   "id": 63,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Bambooamboo",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3438,
+    0.6781,
+    0.575,
+    0.6994
+   ]
+  },
+  {
+   "id": 64,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Search function.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7355,
+    0.9077,
+    0.7513,
+    0.9288
+   ]
+  },
+  {
+   "id": 65,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Brush Branches",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3558,
+    0.5805,
+    0.4225,
+    0.5996
+   ]
+  },
+  {
+   "id": 66,
+   "type": "icon",
+   "interactivity": true,
+   "content": "forward",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6443,
+    0.9075,
+    0.6632,
+    0.9312
+   ]
+  },
+  {
+   "id": 67,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a favorite or rating feature.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3191,
+    0.1266,
+    0.3448,
+    0.1548
+   ]
+  },
+  {
+   "id": 68,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a radio button in a user's profile.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1014,
+    0.0585,
+    0.1168,
+    0.0774
+   ]
+  },
+  {
+   "id": 69,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Asian Seasonings",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8573,
+    0.6297,
+    0.9067,
+    0.6503
+   ]
+  },
+  {
+   "id": 70,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A language or language translation function.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3428,
+    0.8006,
+    0.3652,
+    0.8154
+   ]
+  },
+  {
+   "id": 71,
+   "type": "icon",
+   "interactivity": true,
+   "content": "28, September, 2014",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.2144,
+    0.1686,
+    0.2306,
+    0.1898
+   ]
+  },
+  {
+   "id": 72,
+   "type": "icon",
+   "interactivity": true,
+   "content": "foreign language or language translation.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3491,
+    0.1279,
+    0.3711,
+    0.1536
+   ]
+  },
+  {
+   "id": 73,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Yellow",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3421,
+    0.5817,
+    0.3528,
+    0.5983
+   ]
+  },
+  {
+   "id": 74,
+   "type": "icon",
+   "interactivity": true,
+   "content": "PersonPersonPersonification",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3419,
+    0.6506,
+    0.4312,
+    0.6687
+   ]
+  },
+  {
+   "id": 75,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Yellow",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3362,
+    0.3392,
+    0.3525,
+    0.3568
+   ]
+  }
+ ]
+}

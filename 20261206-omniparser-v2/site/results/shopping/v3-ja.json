@@ -1,0 +1,361 @@
+{
+ "image": "shopping",
+ "pattern": "v3-ja",
+ "seconds": {
+  "ocr": 2.56,
+  "parse": 0.85
+ },
+ "elements": [
+  {
+   "id": 0,
+   "type": "text",
+   "interactivity": false,
+   "content": "15*21",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.2372,
+    0.1119,
+    0.3209,
+    0.1304
+   ]
+  },
+  {
+   "id": 1,
+   "type": "text",
+   "interactivity": false,
+   "content": "検索または質問する",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.2349,
+    0.1679,
+    0.4977,
+    0.1876
+   ]
+  },
+  {
+   "id": 2,
+   "type": "text",
+   "interactivity": false,
+   "content": "おすすめ",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.7477,
+    0.238,
+    0.8523,
+    0.2601
+   ]
+  },
+  {
+   "id": 3,
+   "type": "text",
+   "interactivity": false,
+   "content": "ル",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.7488,
+    0.2595,
+    0.7837,
+    0.278
+   ]
+  },
+  {
+   "id": 4,
+   "type": "text",
+   "interactivity": false,
+   "content": "※適用条件あり",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1663,
+    0.5148,
+    0.4209,
+    0.5449
+   ]
+  },
+  {
+   "id": 5,
+   "type": "text",
+   "interactivity": false,
+   "content": "現在半18,267|入済み",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1709,
+    0.7116,
+    0.3779,
+    0.7263
+   ]
+  },
+  {
+   "id": 6,
+   "type": "text",
+   "interactivity": false,
+   "content": "終了まであと :32.38.24",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.6047,
+    0.7122,
+    0.8302,
+    0.7269
+   ]
+  },
+  {
+   "id": 7,
+   "type": "icon",
+   "interactivity": true,
+   "content": "最近見た商品に 関連するおす… 53%0FF ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1772,
+    0.2317,
+    0.4391,
+    0.4149
+   ]
+  },
+  {
+   "id": 8,
+   "type": "icon",
+   "interactivity": true,
+   "content": "VTCOSMETIC s(ブイティコ… スポンサー ・ ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.4533,
+    0.2312,
+    0.7122,
+    0.413
+   ]
+  },
+  {
+   "id": 9,
+   "type": "icon",
+   "interactivity": true,
+   "content": "prime ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1765,
+    0.7454,
+    0.5812,
+    0.816
+   ]
+  },
+  {
+   "id": 10,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Alexa ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7281,
+    0.817,
+    0.8309,
+    0.8695
+   ]
+  },
+  {
+   "id": 11,
+   "type": "icon",
+   "interactivity": true,
+   "content": "お客様 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.2897,
+    0.8156,
+    0.4305,
+    0.8701
+   ]
+  },
+  {
+   "id": 12,
+   "type": "icon",
+   "interactivity": true,
+   "content": "ブラックフライデー 12171月123+59まで ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1522,
+    0.4267,
+    0.8506,
+    0.4737
+   ]
+  },
+  {
+   "id": 13,
+   "type": "icon",
+   "interactivity": true,
+   "content": "闘覧する ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.5991,
+    0.8239,
+    0.681,
+    0.8632
+   ]
+  },
+  {
+   "id": 14,
+   "type": "icon",
+   "interactivity": true,
+   "content": "78 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7426,
+    0.1131,
+    0.7877,
+    0.1291
+   ]
+  },
+  {
+   "id": 15,
+   "type": "icon",
+   "interactivity": true,
+   "content": "1 カート ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.4326,
+    0.8152,
+    0.5741,
+    0.8728
+   ]
+  },
+  {
+   "id": 16,
+   "type": "icon",
+   "interactivity": true,
+   "content": "エントリー済み ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1761,
+    0.5519,
+    0.35,
+    0.5679
+   ]
+  },
+  {
+   "id": 17,
+   "type": "icon",
+   "interactivity": true,
+   "content": "プライム会員なら 買えば買うほど ポイントアップ あとそ21,733 (税 込) のお買い物で さらにポイント アップのチャンスがあります。 (お 客様により条件が異なる場合があり ます。 細則適用。 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.3924,
+    0.5841,
+    0.8252,
+    0.6938
+   ]
+  },
+  {
+   "id": 18,
+   "type": "icon",
+   "interactivity": true,
+   "content": "ポイントアップキャンペーン&大柚選会 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1786,
+    0.491,
+    0.8034,
+    0.5152
+   ]
+  },
+  {
+   "id": 19,
+   "type": "icon",
+   "interactivity": true,
+   "content": "8%OFF ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7506,
+    0.3794,
+    0.8478,
+    0.4017
+   ]
+  },
+  {
+   "id": 20,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Home",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1752,
+    0.8172,
+    0.2668,
+    0.8638
+   ]
+  },
+  {
+   "id": 21,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A speaker or audio booth.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3881,
+    0.1044,
+    0.6115,
+    0.1384
+   ]
+  },
+  {
+   "id": 22,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Search function.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.172,
+    0.1573,
+    0.239,
+    0.1962
+   ]
+  },
+  {
+   "id": 23,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Instagram",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7596,
+    0.1594,
+    0.8169,
+    0.1906
+   ]
+  },
+  {
+   "id": 24,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Video connector connector.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.5991,
+    0.7456,
+    0.8413,
+    0.8153
+   ]
+  },
+  {
+   "id": 25,
+   "type": "icon",
+   "interactivity": true,
+   "content": "WiFi Network",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6993,
+    0.113,
+    0.7381,
+    0.1302
+   ]
+  },
+  {
+   "id": 26,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Numbering",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.651,
+    0.1141,
+    0.6873,
+    0.1309
+   ]
+  }
+ ]
+}
