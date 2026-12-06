@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniParser V2 を試す</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #fff; --fg: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+  --accent: #2463eb; --icon: #e8590c; --text: #2b8a3e; --hl: rgba(36, 99, 235, .18);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161618; --panel: #1f1f22; --fg: #ececef; --muted: #9a9aa2; --line: #34343a;
+    --accent: #6d9bff; --icon: #ff8f4d; --text: #5fd17a; --hl: rgba(109, 155, 255, .22); }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; }
+header, main { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 28px; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+header p { margin: 0 0 6px; color: var(--muted); max-width: 820px; }
+a { color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 20px 0 14px; align-items: center; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+  padding: 5px 11px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13px; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.label { font-size: 12px; color: var(--muted); margin-right: 4px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; padding-bottom: 40px; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.stage { position: relative; line-height: 0; }
+.stage img { width: 100%; height: auto; border-radius: 6px; }
+.box { position: absolute; border: 1.5px solid var(--icon); border-radius: 2px; cursor: pointer; }
+.box.text { border-color: var(--text); }
+.box.active { background: var(--hl); border-width: 2.5px; z-index: 2; }
+.tag { position: absolute; font: 600 10px/1 ui-monospace, monospace; white-space: nowrap;
+  background: var(--icon); color: #fff; padding: 1px 2px; cursor: pointer; z-index: 1; }
+.tag.text { background: var(--text); }
+.tag.active { outline: 2px solid var(--accent); z-index: 3; }
+.stage.outside .box { border-width: 1px; }
+.stats { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.stats b { color: var(--fg); }
+.list { max-height: 78vh; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td { padding: 4px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-family: ui-monospace, monospace; color: var(--muted); width: 3em; text-align: right; }
+td.kind { width: 3.5em; font-size: 11px; font-weight: 600; }
+td.kind.icon { color: var(--icon); } td.kind.text { color: var(--text); }
+td.src { font-size: 11px; color: var(--muted); width: 7em; }
+tr { cursor: pointer; } tr.active { background: var(--hl); }
+.toggle { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.notes { max-width: 820px; padding-bottom: 48px; }
+.notes h2 { font-size: 17px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OmniParser V2 を試す</h1>
+  <p><a href="https://github.com/microsoft/OmniParser">OmniParser</a> はスクリーンショットを、操作できる要素 (icon) と文字 (text) の一覧に分解する。LLM に座標を推測させる代わりに、番号で要素を選ばせるための前処理として使う。</p>
+  <p>4 枚のスクショを、検出モデルと OCR の組み合わせ 4 パターンで解析した結果。枠か行をクリックすると対応が分かる。Apple M1 Max の CPU (検出・OCR) と MPS (キャプション) で実行。</p>
+</header>
+<main>
+  <div class="controls">
+    <div><span class="label">画像</span><div class="seg" id="images"></div></div>
+    <div><span class="label">パターン</span><div class="seg" id="patterns"></div></div>
+    <div><span class="label">表示</span><div class="seg" id="views"></div></div>
+  </div>
+  <div class="layout">
+    <div class="card"><div class="stage" id="stage"></div></div>
+    <div class="card">
+      <div class="stats" id="stats"></div>
+      <div class="list"><table><tbody id="rows"></tbody></table></div>
+    </div>
+  </div>
+  <section class="notes">
+    <h2>パターン</h2>
+    <ul>
+      <li><b>v2-en</b>: 2025年2月に公開された V2 の検出モデル (YOLOv8, <code>icon_detect</code>) と、EasyOCR の英語モデル</li>
+      <li><b>v3-en</b>: 2026年7月に作り直された検出モデル (YOLOv9-E, <code>icon_detect_v3</code>、現行の既定) と、EasyOCR の英語モデル。上流の設定そのまま</li>
+      <li><b>v3-ja</b>: v3-en の OCR を EasyOCR の日本語と英語に変えたもの</li>
+      <li><b>v3-noocr</b>: OCR を使わず、検出した枠すべてに Florence-2 で説明を付けたもの</li>
+    </ul>
+    <h2>分かったこと</h2>
+    <ul>
+      <li><b>日本語の UI では OCR の言語指定が要る。</b>上流は英語の OCR 固定で、日本語は「Tv6+_」のような文字列になる。<code>ja</code> を足すと誤字は残るものの読める</li>
+      <li><b>操作できる要素の名前は、ほぼ OCR から来る。</b>検出した枠の中に OCR の文字があると、その文字が要素の内容になる (一覧の「yolo → ocr」)。文字のない枠だけに Florence-2 の説明が付く</li>
+      <li><b>Florence-2 の説明は英語で、粗い。</b>「Home」「Search function.」「More options」のように当たるものもあるが、「A blank space.」のような外れも多い。OCR なしにすると、文字のボタンも「Grass」(Glass のこと) のように説明で読まれる</li>
+      <li><b>ゲームの画面は苦手。</b>現行の v3 では、カードやキャラクターはほとんど要素として拾われない。v2 は手札のカードやヘッダーのアイコンにも枠を出しており、ゲームでは v2 のほうが多く拾う</li>
+      <li><b>CPU / MPS で動かすときは上流のコードに注意。</b>キャプション用の切り抜き (64×64) を、CUDA 以外では 768×768 に拡大してから入力する。これで 1 枚に数分かかり swap があふれたので、<code>parse.py</code> で拡大しないようにした。直した後は 1 枚あたり OCR 3〜10 秒、検出と説明 1〜2 秒</li>
+    </ul>
+  </section>
+</main>
+<script>
+const VIEWS = [
+  { id: 'inside', short: '番号を枠の中に', label: '番号を枠の左上に重ねる' },
+  { id: 'outside', short: '番号を避けて置く', label: '番号を枠の外の、ほかの枠や番号と重なりにくい位置に置く' },
+  { id: 'none', short: '枠だけ', label: '番号を出さない。枠か行をクリックすると対応が分かる' },
+  { id: 'baked', short: 'OmniParser の画像', label: 'OmniParser が描いた画像そのもの' },
+];
+const state = { image: null, pattern: null, view: 'outside', active: null };
+let index, result;
+
+const el = (tag, attrs = {}, text) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+};
+
+function seg(container, items, key) {
+  container.replaceChildren(...items.map(it => {
+    const b = el('button', { 'aria-pressed': String(state[key] === it.id), title: it.label || it.id }, it.short || it.id);
+    b.onclick = () => { state[key] = it.id; state.active = null; render(); };
+    return b;
+  }));
+}
+
+async function render() {
+  seg(document.getElementById('images'), index.images, 'image');
+  seg(document.getElementById('patterns'), index.patterns.map(p => ({ ...p, short: p.id })), 'pattern');
+  seg(document.getElementById('views'), VIEWS, 'view');
+  result = await fetch(`results/${state.image}/${state.pattern}.json`).then(r => r.json());
+  const img = index.images.find(i => i.id === state.image);
+  const pattern = index.patterns.find(p => p.id === state.pattern);
+
+  const stage = document.getElementById('stage');
+  stage.className = `stage ${state.view}`;
+  const baked = state.view === 'baked';
+  const pic = el('img', { src: baked ? `results/${state.image}/${state.pattern}.webp` : img.src, alt: img.id });
+  stage.replaceChildren(pic);
+  if (!baked) {
+    for (const e of result.elements) {
+      const [x1, y1, x2, y2] = e.bbox;
+      const b = el('div', { class: `box ${e.type}`, 'data-id': e.id,
+        style: `left:${x1 * 100}%;top:${y1 * 100}%;width:${(x2 - x1) * 100}%;height:${(y2 - y1) * 100}%` });
+      b.title = `${e.id}: ${e.content}`;
+      b.onclick = () => activate(e.id, true);
+      stage.append(b);
+    }
+    if (state.view !== 'none') {
+      for (const e of result.elements) {
+        const t = el('div', { class: `tag ${e.type}`, 'data-id': e.id }, e.id);
+        t.title = `${e.id}: ${e.content}`;
+        t.onclick = () => activate(e.id, true);
+        stage.append(t);
+      }
+      if (pic.complete) placeTags(); else pic.onload = placeTags;
+    }
+  }
+  if (state.active != null) activate(state.active, true);
+
+  const icons = result.elements.filter(e => e.type === 'icon').length;
+  document.getElementById('stats').innerHTML = '';
+  document.getElementById('stats').append(
+    el('span', {}, pattern.label),
+    el('span', {}, `要素 ${result.elements.length} (icon ${icons} / text ${result.elements.length - icons})`),
+    el('span', {}, `OCR ${result.seconds.ocr}s + 検出とキャプション ${result.seconds.parse}s`),
+  );
+
+  document.getElementById('rows').replaceChildren(...result.elements.map(e => {
+    const tr = el('tr', { 'data-id': e.id });
+    tr.append(el('td', {}, e.id), el('td', { class: `kind ${e.type}` }, e.type), el('td', {}, e.content ?? ''),
+      el('td', { class: 'src' }, (e.source || '').replace('box_', '').replace('_content_', ' → ')));
+    tr.onclick = () => activate(e.id, false);
+    return tr;
+  }));
+}
+
+// 番号の位置を決める。inside は枠の左上。outside は枠の周りの候補から、ほかの番号と枠に重なる面積が
+// 最も小さい位置を選ぶ (小さい枠から順に置く)。ピクセルで計算するので、表示の大きさが変わるたびに置き直す
+function placeTags() {
+  const stage = document.getElementById('stage');
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W || !H) return;
+  const tags = new Map([...stage.querySelectorAll('.tag')].map(t => [Number(t.dataset.id), t]));
+  const rects = result.elements.map(e => ({
+    id: e.id, x1: e.bbox[0] * W, y1: e.bbox[1] * H, x2: e.bbox[2] * W, y2: e.bbox[3] * H,
+  }));
+  const overlap = (a, b) =>
+    Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+  const placed = [];
+  const order = [...rects].sort((a, b) => (a.x2 - a.x1) * (a.y2 - a.y1) - (b.x2 - b.x1) * (b.y2 - b.y1));
+  for (const r of order) {
+    const t = tags.get(r.id);
+    const w = t.offsetWidth, h = t.offsetHeight;
+    let best = { x: r.x1, y: r.y1 };
+    if (state.view === 'outside') {
+      const cands = [
+        [r.x1, r.y1 - h], [r.x1, r.y2], [r.x2 - w, r.y1 - h], [r.x2 - w, r.y2],
+        [r.x1 - w, r.y1], [r.x2, r.y1], [r.x1 - w, r.y2 - h], [r.x2, r.y2 - h],
+      ];
+      let bestCost = Infinity;
+      cands.forEach(([cx, cy], i) => {
+        const x = Math.min(Math.max(cx, 0), W - w), y = Math.min(Math.max(cy, 0), H - h);
+        const box = { x1: x, y1: y, x2: x + w, y2: y + h };
+        let cost = i * 0.5 + (Math.abs(x - cx) + Math.abs(y - cy)) * 2;
+        for (const p of placed) cost += overlap(box, p) * 20;
+        for (const o of rects) cost += overlap(box, o) * (o.id === r.id ? 3 : 1);
+        if (cost < bestCost) { bestCost = cost; best = { x, y }; }
+      });
+    }
+    placed.push({ x1: best.x, y1: best.y, x2: best.x + w, y2: best.y + h });
+    t.style.left = `${best.x}px`;
+    t.style.top = `${best.y}px`;
+  }
+}
+new ResizeObserver(() => result && placeTags()).observe(document.getElementById('stage'));
+
+function activate(id, scrollList) {
+  state.active = id;
+  document.querySelectorAll('.active').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll(`[data-id="${id}"]`).forEach(n => {
+    n.classList.add('active');
+    if (scrollList && n.tagName === 'TR') n.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+
+(async () => {
+  index = await fetch('results/index.json').then(r => r.json());
+  state.image = index.images[0].id;
+  state.pattern = index.patterns[1].id;
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+ "image": "game",
+ "pattern": "v3-noocr",
+ "seconds": {
+  "ocr": 0.0,
+  "parse": 0.74
+ },
+ "elements": [
+  {
+   "id": 0,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A skull or headstone.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0951,
+    0.2276,
+    0.1145,
+    0.2593
+   ]
+  },
+  {
+   "id": 1,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Pokututunga",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1342,
+    0.1661,
+    0.2002,
+    0.1944
+   ]
+  },
+  {
+   "id": 2,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Empty screen",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0,
+    0.9999,
+    0.5115,
+    1.0
+   ]
+  },
+  {
+   "id": 3,
+   "type": "icon",
+   "interactivity": true,
+   "content": "7575",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.2332,
+    0.1789,
+    0.2813,
+    0.2023
+   ]
+  },
+  {
+   "id": 4,
+   "type": "icon",
+   "interactivity": true,
+   "content": "99.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.322,
+    0.181,
+    0.3363,
+    0.2017
+   ]
+  }
+ ]
+}

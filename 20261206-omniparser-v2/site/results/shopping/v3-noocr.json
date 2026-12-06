@@ -1,0 +1,296 @@
+{
+ "image": "shopping",
+ "pattern": "v3-noocr",
+ "seconds": {
+  "ocr": 0.0,
+  "parse": 0.99
+ },
+ "elements": [
+  {
+   "id": 0,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Kindergarten - Kindergarden - Free Download",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1772,
+    0.2317,
+    0.4391,
+    0.4149
+   ]
+  },
+  {
+   "id": 1,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Automatic Automotive Development",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4533,
+    0.2312,
+    0.7122,
+    0.413
+   ]
+  },
+  {
+   "id": 2,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Prime Video",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1765,
+    0.7454,
+    0.5812,
+    0.816
+   ]
+  },
+  {
+   "id": 3,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Home",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1752,
+    0.8172,
+    0.2668,
+    0.8638
+   ]
+  },
+  {
+   "id": 4,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A speaker or audio booth.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3881,
+    0.1044,
+    0.6115,
+    0.1384
+   ]
+  },
+  {
+   "id": 5,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Search function.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.172,
+    0.1573,
+    0.239,
+    0.1962
+   ]
+  },
+  {
+   "id": 6,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Alexa",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7281,
+    0.817,
+    0.8309,
+    0.8695
+   ]
+  },
+  {
+   "id": 7,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Beijing",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.2897,
+    0.8156,
+    0.4305,
+    0.8701
+   ]
+  },
+  {
+   "id": 8,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Instagram",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7596,
+    0.1594,
+    0.8169,
+    0.1906
+   ]
+  },
+  {
+   "id": 9,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Unanswerable",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1522,
+    0.4267,
+    0.8506,
+    0.4737
+   ]
+  },
+  {
+   "id": 10,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Asian Text",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.5991,
+    0.8239,
+    0.681,
+    0.8632
+   ]
+  },
+  {
+   "id": 11,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A highway route indicator showing 78.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7426,
+    0.1131,
+    0.7877,
+    0.1291
+   ]
+  },
+  {
+   "id": 12,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Video connector connector.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.5991,
+    0.7456,
+    0.8413,
+    0.8153
+   ]
+  },
+  {
+   "id": 13,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Japanese dugout",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4326,
+    0.8152,
+    0.5741,
+    0.8728
+   ]
+  },
+  {
+   "id": 14,
+   "type": "icon",
+   "interactivity": true,
+   "content": "WiFi Network",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6993,
+    0.113,
+    0.7381,
+    0.1302
+   ]
+  },
+  {
+   "id": 15,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Numbering",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.651,
+    0.1141,
+    0.6873,
+    0.1309
+   ]
+  },
+  {
+   "id": 16,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Chinese language.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.176,
+    0.7141,
+    0.2143,
+    0.726
+   ]
+  },
+  {
+   "id": 17,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Grass",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1761,
+    0.5519,
+    0.35,
+    0.5679
+   ]
+  },
+  {
+   "id": 18,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A computer monitor or keyboard layout.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3924,
+    0.5841,
+    0.8252,
+    0.6938
+   ]
+  },
+  {
+   "id": 19,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Grass",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.2058,
+    0.7137,
+    0.374,
+    0.7263
+   ]
+  },
+  {
+   "id": 20,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Grass",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1786,
+    0.491,
+    0.8034,
+    0.5152
+   ]
+  },
+  {
+   "id": 21,
+   "type": "icon",
+   "interactivity": true,
+   "content": "8% OFF",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7506,
+    0.3794,
+    0.8478,
+    0.4017
+   ]
+  }
+ ]
+}

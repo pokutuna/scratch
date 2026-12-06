@@ -1,0 +1,660 @@
+{
+ "image": "settings",
+ "pattern": "v3-ja",
+ "seconds": {
+  "ocr": 8.46,
+  "parse": 2.0
+ },
+ "elements": [
+  {
+   "id": 0,
+   "type": "text",
+   "interactivity": false,
+   "content": "ホットキー",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1389,
+    0.184,
+    0.2386,
+    0.2012
+   ]
+  },
+  {
+   "id": 1,
+   "type": "text",
+   "interactivity": false,
+   "content": "マイク",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1405,
+    0.2346,
+    0.2018,
+    0.2568
+   ]
+  },
+  {
+   "id": 2,
+   "type": "text",
+   "interactivity": false,
+   "content": "短く押すと開始",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.2435,
+    0.279,
+    0.3546,
+    0.2951
+   ]
+  },
+  {
+   "id": 3,
+   "type": "text",
+   "interactivity": false,
+   "content": "傷止、 長押しすると押している間だけ録音します。",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.3627,
+    0.279,
+    0.7075,
+    0.2951
+   ]
+  },
+  {
+   "id": 4,
+   "type": "text",
+   "interactivity": false,
+   "content": "Esc で取り消せます』",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.7124,
+    0.279,
+    0.8611,
+    0.2951
+   ]
+  },
+  {
+   "id": 5,
+   "type": "text",
+   "interactivity": false,
+   "content": "横",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.5752,
+    0.3457,
+    0.5997,
+    0.3654
+   ]
+  },
+  {
+   "id": 6,
+   "type": "text",
+   "interactivity": false,
+   "content": "50 %",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.6471,
+    0.3469,
+    0.7124,
+    0.3654
+   ]
+  },
+  {
+   "id": 7,
+   "type": "text",
+   "interactivity": false,
+   "content": "上端からの位置です。 録音中はドラッグでも移動できますと",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.4592,
+    0.442,
+    0.8562,
+    0.458
+   ]
+  },
+  {
+   "id": 8,
+   "type": "text",
+   "interactivity": false,
+   "content": "効果音を鳴らす",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1373,
+    0.5086,
+    0.281,
+    0.5284
+   ]
+  },
+  {
+   "id": 9,
+   "type": "text",
+   "interactivity": false,
+   "content": "開始",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1405,
+    0.5556,
+    0.183,
+    0.5741
+   ]
+  },
+  {
+   "id": 10,
+   "type": "text",
+   "interactivity": false,
+   "content": "完了",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1389,
+    0.6012,
+    0.1814,
+    0.6198
+   ]
+  },
+  {
+   "id": 11,
+   "type": "text",
+   "interactivity": false,
+   "content": "Glass",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.7369,
+    0.6012,
+    0.7974,
+    0.6198
+   ]
+  },
+  {
+   "id": 12,
+   "type": "text",
+   "interactivity": false,
+   "content": "キャンセル",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1381,
+    0.6463,
+    0.241,
+    0.6648
+   ]
+  },
+  {
+   "id": 13,
+   "type": "text",
+   "interactivity": false,
+   "content": "Bottle",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.7337,
+    0.6469,
+    0.7974,
+    0.6654
+   ]
+  },
+  {
+   "id": 14,
+   "type": "text",
+   "interactivity": false,
+   "content": "権限",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1389,
+    0.7148,
+    0.183,
+    0.7346
+   ]
+  },
+  {
+   "id": 15,
+   "type": "text",
+   "interactivity": false,
+   "content": "マイクで録音してカーソル位置に入力するには",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1397,
+    0.7352,
+    0.4632,
+    0.7512
+   ]
+  },
+  {
+   "id": 16,
+   "type": "text",
+   "interactivity": false,
+   "content": "次の許可が必要です。",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.4706,
+    0.7358,
+    0.6176,
+    0.7519
+   ]
+  },
+  {
+   "id": 17,
+   "type": "text",
+   "interactivity": false,
+   "content": "許可済み",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.777,
+    0.7772,
+    0.8636,
+    0.7994
+   ]
+  },
+  {
+   "id": 18,
+   "type": "text",
+   "interactivity": false,
+   "content": "設定は変更するとすぐに保存され 次の録音から使われます。",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.4428,
+    0.8667,
+    0.8611,
+    0.8827
+   ]
+  },
+  {
+   "id": 19,
+   "type": "icon",
+   "interactivity": true,
+   "content": " 定に戻す ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.732,
+    0.1805,
+    0.8583,
+    0.207
+   ]
+  },
+  {
+   "id": 20,
+   "type": "icon",
+   "interactivity": true,
+   "content": "1衆8 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.3644,
+    0.1793,
+    0.6249,
+    0.2089
+   ]
+  },
+  {
+   "id": 21,
+   "type": "icon",
+   "interactivity": true,
+   "content": "初期位置 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7524,
+    0.3921,
+    0.8586,
+    0.4187
+   ]
+  },
+  {
+   "id": 22,
+   "type": "icon",
+   "interactivity": true,
+   "content": "画面中央 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.6338,
+    0.3923,
+    0.7405,
+    0.4187
+   ]
+  },
+  {
+   "id": 23,
+   "type": "icon",
+   "interactivity": true,
+   "content": "変更 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.6342,
+    0.1787,
+    0.7251,
+    0.2089
+   ]
+  },
+  {
+   "id": 24,
+   "type": "icon",
+   "interactivity": true,
+   "content": "90 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7541,
+    0.3416,
+    0.8329,
+    0.3675
+   ]
+  },
+  {
+   "id": 25,
+   "type": "icon",
+   "interactivity": true,
+   "content": "録音オーバーレイ ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1406,
+    0.3441,
+    0.2966,
+    0.3651
+   ]
+  },
+  {
+   "id": 26,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Hyperx QuadCasts ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.6277,
+    0.2356,
+    0.8343,
+    0.2556
+   ]
+  },
+  {
+   "id": 27,
+   "type": "icon",
+   "interactivity": true,
+   "content": "アプリ ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.5449,
+    0.0776,
+    0.636,
+    0.1382
+   ]
+  },
+  {
+   "id": 28,
+   "type": "icon",
+   "interactivity": true,
+   "content": "あI 出力 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.4608,
+    0.0789,
+    0.5439,
+    0.1373
+   ]
+  },
+  {
+   "id": 29,
+   "type": "icon",
+   "interactivity": true,
+   "content": "認識 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.3694,
+    0.0825,
+    0.449,
+    0.1357
+   ]
+  },
+  {
+   "id": 30,
+   "type": "icon",
+   "interactivity": true,
+   "content": "アクセシビリティ 許可済み ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1384,
+    0.81,
+    0.8599,
+    0.8548
+   ]
+  },
+  {
+   "id": 31,
+   "type": "icon",
+   "interactivity": true,
+   "content": "群細 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.6407,
+    0.0788,
+    0.7231,
+    0.1372
+   ]
+  },
+  {
+   "id": 32,
+   "type": "icon",
+   "interactivity": true,
+   "content": "縦 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.728,
+    0.3448,
+    0.7497,
+    0.3653
+   ]
+  },
+  {
+   "id": 33,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Funk ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7439,
+    0.5551,
+    0.8034,
+    0.5743
+   ]
+  },
+  {
+   "id": 34,
+   "type": "icon",
+   "interactivity": true,
+   "content": "画面の左端 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.3696,
+    0.4434,
+    0.4443,
+    0.4578
+   ]
+  },
+  {
+   "id": 35,
+   "type": "icon",
+   "interactivity": true,
+   "content": "マイク ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1413,
+    0.778,
+    0.1986,
+    0.7973
+   ]
+  },
+  {
+   "id": 36,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A speed limit indicator showing the number fifty.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.603,
+    0.3416,
+    0.6812,
+    0.3675
+   ]
+  },
+  {
+   "id": 37,
+   "type": "icon",
+   "interactivity": true,
+   "content": "loading or processing.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8159,
+    0.5091,
+    0.8585,
+    0.5279
+   ]
+  },
+  {
+   "id": 38,
+   "type": "icon",
+   "interactivity": true,
+   "content": "scrolling up and down.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7966,
+    0.6454,
+    0.824,
+    0.6671
+   ]
+  },
+  {
+   "id": 39,
+   "type": "icon",
+   "interactivity": true,
+   "content": "scrolling up and down.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8298,
+    0.2349,
+    0.8554,
+    0.2561
+   ]
+  },
+  {
+   "id": 40,
+   "type": "icon",
+   "interactivity": true,
+   "content": "scrolling up and down.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7977,
+    0.5539,
+    0.8233,
+    0.5749
+   ]
+  },
+  {
+   "id": 41,
+   "type": "icon",
+   "interactivity": true,
+   "content": "scrolling up and down.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7975,
+    0.6001,
+    0.8234,
+    0.6203
+   ]
+  },
+  {
+   "id": 42,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a radio button in a user's profile.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1359,
+    0.056,
+    0.1585,
+    0.0723
+   ]
+  },
+  {
+   "id": 43,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Play",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8348,
+    0.6451,
+    0.8633,
+    0.6666
+   ]
+  },
+  {
+   "id": 44,
+   "type": "icon",
+   "interactivity": true,
+   "content": "recording or playing a song.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1036,
+    0.0559,
+    0.1247,
+    0.0722
+   ]
+  },
+  {
+   "id": 45,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Play",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8335,
+    0.5993,
+    0.8632,
+    0.6201
+   ]
+  },
+  {
+   "id": 46,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Play",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8344,
+    0.5526,
+    0.8649,
+    0.5753
+   ]
+  },
+  {
+   "id": 47,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Programming",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.2716,
+    0.0818,
+    0.3617,
+    0.1367
+   ]
+  },
+  {
+   "id": 48,
+   "type": "icon",
+   "interactivity": true,
+   "content": "a radio button in a user's profile.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1692,
+    0.056,
+    0.1911,
+    0.0722
+   ]
+  },
+  {
+   "id": 49,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Percentage percentage",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8388,
+    0.3464,
+    0.8584,
+    0.3621
+   ]
+  }
+ ]
+}

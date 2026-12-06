@@ -1,0 +1,725 @@
+{
+ "image": "settings",
+ "pattern": "v2-en",
+ "seconds": {
+  "ocr": 6.55,
+  "parse": 2.61
+ },
+ "elements": [
+  {
+   "id": 0,
+   "type": "text",
+   "interactivity": false,
+   "content": "Tv6+_",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1389,
+    0.184,
+    0.2386,
+    0.2012
+   ]
+  },
+  {
+   "id": 1,
+   "type": "text",
+   "interactivity": false,
+   "content": "7th",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1405,
+    0.2346,
+    0.2018,
+    0.2568
+   ]
+  },
+  {
+   "id": 2,
+   "type": "text",
+   "interactivity": false,
+   "content": "HyperX QuadCast S",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.6242,
+    0.2346,
+    0.8276,
+    0.258
+   ]
+  },
+  {
+   "id": 3,
+   "type": "text",
+   "interactivity": false,
+   "content": "4< #j<hta",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.2435,
+    0.279,
+    0.3546,
+    0.2951
+   ]
+  },
+  {
+   "id": 4,
+   "type": "text",
+   "interactivity": false,
+   "content": "F+ Rmtzemlruzhtlteel*to",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.3627,
+    0.279,
+    0.7075,
+    0.2951
+   ]
+  },
+  {
+   "id": 5,
+   "type": "text",
+   "interactivity": false,
+   "content": "Esc ~Enitado",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.7124,
+    0.279,
+    0.8611,
+    0.2951
+   ]
+  },
+  {
+   "id": 6,
+   "type": "text",
+   "interactivity": false,
+   "content": "50  %",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.6471,
+    0.3469,
+    0.7124,
+    0.3654
+   ]
+  },
+  {
+   "id": 7,
+   "type": "text",
+   "interactivity": false,
+   "content": "@MoEi",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.3676,
+    0.442,
+    0.4477,
+    0.458
+   ]
+  },
+  {
+   "id": 8,
+   "type": "text",
+   "interactivity": false,
+   "content": "Eib 50667d. Ba+ltFsvtrsrmvatt:",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.4592,
+    0.442,
+    0.8562,
+    0.458
+   ]
+  },
+  {
+   "id": 9,
+   "type": "text",
+   "interactivity": false,
+   "content": "mR6r153",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1373,
+    0.5086,
+    0.281,
+    0.5284
+   ]
+  },
+  {
+   "id": 10,
+   "type": "text",
+   "interactivity": false,
+   "content": "1ata",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1405,
+    0.5556,
+    0.183,
+    0.5741
+   ]
+  },
+  {
+   "id": 11,
+   "type": "text",
+   "interactivity": false,
+   "content": "Funk",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.7435,
+    0.5556,
+    0.7974,
+    0.5741
+   ]
+  },
+  {
+   "id": 12,
+   "type": "text",
+   "interactivity": false,
+   "content": "527",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1389,
+    0.6012,
+    0.1814,
+    0.6198
+   ]
+  },
+  {
+   "id": 13,
+   "type": "text",
+   "interactivity": false,
+   "content": "Glass",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.7369,
+    0.6012,
+    0.7974,
+    0.6198
+   ]
+  },
+  {
+   "id": 14,
+   "type": "text",
+   "interactivity": false,
+   "content": "#+vtil",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1381,
+    0.6463,
+    0.241,
+    0.6648
+   ]
+  },
+  {
+   "id": 15,
+   "type": "text",
+   "interactivity": false,
+   "content": "Bottle",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.7337,
+    0.6469,
+    0.7974,
+    0.6654
+   ]
+  },
+  {
+   "id": 16,
+   "type": "text",
+   "interactivity": false,
+   "content": "nFR",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1389,
+    0.7148,
+    0.183,
+    0.7346
+   ]
+  },
+  {
+   "id": 17,
+   "type": "text",
+   "interactivity": false,
+   "content": "7T7783l7h-VILMEIAJgzklt,",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1397,
+    0.7352,
+    0.4632,
+    0.7512
+   ]
+  },
+  {
+   "id": 18,
+   "type": "text",
+   "interactivity": false,
+   "content": "RRO#FAhevd.",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.4706,
+    0.7358,
+    0.6176,
+    0.7519
+   ]
+  },
+  {
+   "id": 19,
+   "type": "text",
+   "interactivity": false,
+   "content": "7t 7",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1422,
+    0.779,
+    0.201,
+    0.7975
+   ]
+  },
+  {
+   "id": 20,
+   "type": "text",
+   "interactivity": false,
+   "content": "yotoEust",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1405,
+    0.8235,
+    0.2974,
+    0.8432
+   ]
+  },
+  {
+   "id": 21,
+   "type": "text",
+   "interactivity": false,
+   "content": "BElt\"Et329<IRhan Roiansebnzt.",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.4428,
+    0.8667,
+    0.8611,
+    0.8827
+   ]
+  },
+  {
+   "id": 22,
+   "type": "icon",
+   "interactivity": true,
+   "content": "77i ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.5513,
+    0.0831,
+    0.6298,
+    0.1363
+   ]
+  },
+  {
+   "id": 23,
+   "type": "icon",
+   "interactivity": true,
+   "content": "581 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.375,
+    0.082,
+    0.4424,
+    0.1369
+   ]
+  },
+  {
+   "id": 24,
+   "type": "icon",
+   "interactivity": true,
+   "content": "6[ #JJ ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.4589,
+    0.0812,
+    0.5375,
+    0.1362
+   ]
+  },
+  {
+   "id": 25,
+   "type": "icon",
+   "interactivity": true,
+   "content": "ZE. ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.632,
+    0.1768,
+    0.7277,
+    0.2112
+   ]
+  },
+  {
+   "id": 26,
+   "type": "icon",
+   "interactivity": true,
+   "content": "#MA ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.6475,
+    0.0839,
+    0.7158,
+    0.1356
+   ]
+  },
+  {
+   "id": 27,
+   "type": "icon",
+   "interactivity": true,
+   "content": "BEZIzRg ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.731,
+    0.1789,
+    0.8616,
+    0.2102
+   ]
+  },
+  {
+   "id": 28,
+   "type": "icon",
+   "interactivity": true,
+   "content": "HJWAME ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7494,
+    0.3905,
+    0.8613,
+    0.4204
+   ]
+  },
+  {
+   "id": 29,
+   "type": "icon",
+   "interactivity": true,
+   "content": "90 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7528,
+    0.3402,
+    0.8347,
+    0.3688
+   ]
+  },
+  {
+   "id": 30,
+   "type": "icon",
+   "interactivity": true,
+   "content": "@j+R ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.6318,
+    0.3905,
+    0.7441,
+    0.4202
+   ]
+  },
+  {
+   "id": 31,
+   "type": "icon",
+   "interactivity": true,
+   "content": "#4 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7209,
+    0.3406,
+    0.7528,
+    0.3682
+   ]
+  },
+  {
+   "id": 32,
+   "type": "icon",
+   "interactivity": true,
+   "content": "188 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.361,
+    0.1776,
+    0.6294,
+    0.2106
+   ]
+  },
+  {
+   "id": 33,
+   "type": "icon",
+   "interactivity": true,
+   "content": "0 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.5717,
+    0.3427,
+    0.6018,
+    0.3666
+   ]
+  },
+  {
+   "id": 34,
+   "type": "icon",
+   "interactivity": true,
+   "content": "#ORX ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7704,
+    0.8178,
+    0.8634,
+    0.8484
+   ]
+  },
+  {
+   "id": 35,
+   "type": "icon",
+   "interactivity": true,
+   "content": "MFPA# ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.7738,
+    0.7698,
+    0.8621,
+    0.8076
+   ]
+  },
+  {
+   "id": 36,
+   "type": "icon",
+   "interactivity": true,
+   "content": "3Et-A-LT ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1373,
+    0.3415,
+    0.2993,
+    0.3675
+   ]
+  },
+  {
+   "id": 37,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Configure & adjust adjust adjust settings",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.2677,
+    0.081,
+    0.3733,
+    0.1384
+   ]
+  },
+  {
+   "id": 38,
+   "type": "icon",
+   "interactivity": true,
+   "content": "loading or progress indicator.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8152,
+    0.5082,
+    0.8609,
+    0.5292
+   ]
+  },
+  {
+   "id": 39,
+   "type": "icon",
+   "interactivity": true,
+   "content": "A speed limit indicator showing the number fifty.",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6013,
+    0.3401,
+    0.6834,
+    0.3688
+   ]
+  },
+  {
+   "id": 40,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Gray",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.1632,
+    0.0484,
+    0.2002,
+    0.0826
+   ]
+  },
+  {
+   "id": 41,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Gray",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.129,
+    0.0483,
+    0.1649,
+    0.0825
+   ]
+  },
+  {
+   "id": 42,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Percent Style",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.6837,
+    0.3406,
+    0.7157,
+    0.3683
+   ]
+  },
+  {
+   "id": 43,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Percent Style",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8357,
+    0.3416,
+    0.8637,
+    0.3684
+   ]
+  },
+  {
+   "id": 44,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Scrolling up and down",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8288,
+    0.2345,
+    0.8572,
+    0.2587
+   ]
+  },
+  {
+   "id": 45,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Verification",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7371,
+    0.8167,
+    0.7751,
+    0.85
+   ]
+  },
+  {
+   "id": 46,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Play",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8319,
+    0.6414,
+    0.8669,
+    0.6706
+   ]
+  },
+  {
+   "id": 47,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Pedestrian Crossing",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4672,
+    0.0494,
+    0.5344,
+    0.0784
+   ]
+  },
+  {
+   "id": 48,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Red",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0969,
+    0.0497,
+    0.1309,
+    0.0798
+   ]
+  },
+  {
+   "id": 49,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Verification",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7374,
+    0.7719,
+    0.7738,
+    0.8069
+   ]
+  },
+  {
+   "id": 50,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Play",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8317,
+    0.5952,
+    0.865,
+    0.6256
+   ]
+  },
+  {
+   "id": 51,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Scrolling Up & Down",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7956,
+    0.6411,
+    0.8264,
+    0.6706
+   ]
+  },
+  {
+   "id": 52,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Play",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8311,
+    0.5491,
+    0.8626,
+    0.5814
+   ]
+  },
+  {
+   "id": 53,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Scrolling up and down",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7975,
+    0.5531,
+    0.8258,
+    0.577
+   ]
+  },
+  {
+   "id": 54,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Scrolling up and down",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.7965,
+    0.5992,
+    0.8258,
+    0.6226
+   ]
+  }
+ ]
+}

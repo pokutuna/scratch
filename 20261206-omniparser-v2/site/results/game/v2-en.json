@@ -1,0 +1,309 @@
+{
+ "image": "game",
+ "pattern": "v2-en",
+ "seconds": {
+  "ocr": 6.52,
+  "parse": 1.4
+ },
+ "elements": [
+  {
+   "id": 0,
+   "type": "text",
+   "interactivity": false,
+   "content": "0 0 0",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.3627,
+    0.1761,
+    0.4266,
+    0.2043
+   ]
+  },
+  {
+   "id": 1,
+   "type": "text",
+   "interactivity": false,
+   "content": "n 4",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.825,
+    0.1707,
+    0.8761,
+    0.212
+   ]
+  },
+  {
+   "id": 2,
+   "type": "text",
+   "interactivity": false,
+   "content": "TtJIJF",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.1335,
+    0.1946,
+    0.1909,
+    0.2141
+   ]
+  },
+  {
+   "id": 3,
+   "type": "text",
+   "interactivity": false,
+   "content": "5-nrhiltua $",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.6239,
+    0.2011,
+    0.864,
+    0.2489
+   ]
+  },
+  {
+   "id": 4,
+   "type": "text",
+   "interactivity": false,
+   "content": "75/75",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.2708,
+    0.6152,
+    0.3116,
+    0.6435
+   ]
+  },
+  {
+   "id": 5,
+   "type": "text",
+   "interactivity": false,
+   "content": "41/41",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.689,
+    0.6098,
+    0.7292,
+    0.6402
+   ]
+  },
+  {
+   "id": 6,
+   "type": "text",
+   "interactivity": false,
+   "content": "3/3",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.152,
+    0.6913,
+    0.1826,
+    0.7196
+   ]
+  },
+  {
+   "id": 7,
+   "type": "text",
+   "interactivity": false,
+   "content": "4-,r7",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.765,
+    0.6826,
+    0.8263,
+    0.7087
+   ]
+  },
+  {
+   "id": 8,
+   "type": "text",
+   "interactivity": false,
+   "content": "D @",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.5613,
+    0.7033,
+    0.583,
+    0.7207
+   ]
+  },
+  {
+   "id": 9,
+   "type": "text",
+   "interactivity": false,
+   "content": "3k549",
+   "source": "box_ocr_content_ocr",
+   "bbox": [
+    0.6124,
+    0.7163,
+    0.6571,
+    0.7478
+   ]
+  },
+  {
+   "id": 10,
+   "type": "icon",
+   "interactivity": true,
+   "content": "0iJo03 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.3925,
+    0.6873,
+    0.4613,
+    0.8237
+   ]
+  },
+  {
+   "id": 11,
+   "type": "icon",
+   "interactivity": true,
+   "content": "01 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.5086,
+    0.1754,
+    0.5382,
+    0.2067
+   ]
+  },
+  {
+   "id": 12,
+   "type": "icon",
+   "interactivity": true,
+   "content": "p5n ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.4591,
+    0.6739,
+    0.5335,
+    0.8236
+   ]
+  },
+  {
+   "id": 13,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Pokutuna ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.1326,
+    0.1636,
+    0.2021,
+    0.1992
+   ]
+  },
+  {
+   "id": 14,
+   "type": "icon",
+   "interactivity": true,
+   "content": "8 99 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.2996,
+    0.1714,
+    0.3411,
+    0.2115
+   ]
+  },
+  {
+   "id": 15,
+   "type": "icon",
+   "interactivity": true,
+   "content": "75/75 ",
+   "source": "box_yolo_content_ocr",
+   "bbox": [
+    0.2298,
+    0.1727,
+    0.2864,
+    0.2101
+   ]
+  },
+  {
+   "id": 16,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Pencil",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.4069,
+    0.1727,
+    0.4294,
+    0.2081
+   ]
+  },
+  {
+   "id": 17,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Pencil",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.384,
+    0.1709,
+    0.405,
+    0.2076
+   ]
+  },
+  {
+   "id": 18,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Pencil",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.3611,
+    0.1717,
+    0.3822,
+    0.2082
+   ]
+  },
+  {
+   "id": 19,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Number 0",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8656,
+    0.7781,
+    0.8838,
+    0.8116
+   ]
+  },
+  {
+   "id": 20,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Create 11",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8492,
+    0.1725,
+    0.8764,
+    0.2225
+   ]
+  },
+  {
+   "id": 21,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Deadpool",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.0894,
+    0.2244,
+    0.1162,
+    0.2691
+   ]
+  },
+  {
+   "id": 22,
+   "type": "icon",
+   "interactivity": true,
+   "content": "Settings",
+   "source": "box_yolo_content_yolo",
+   "bbox": [
+    0.8763,
+    0.1712,
+    0.9012,
+    0.2279
+   ]
+  }
+ ]
+}
