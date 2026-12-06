@@ -1,16 +1,16 @@
 {
  "image": "game",
- "pattern": "v2-en",
+ "pattern": "v2-ja",
  "seconds": {
-  "ocr": 6.52,
-  "parse": 1.4
+  "ocr": 5.34,
+  "parse": 1.27
  },
  "elements": [
   {
    "id": 0,
    "type": "text",
    "interactivity": false,
-   "content": "0 0 0",
+   "content": "ののの",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3627,
@@ -23,7 +23,7 @@
    "id": 1,
    "type": "text",
    "interactivity": false,
-   "content": "n 4",
+   "content": "』 91",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.825,
@@ -36,7 +36,7 @@
    "id": 2,
    "type": "text",
    "interactivity": false,
-   "content": "TtJIJF",
+   "content": "ディフェクト",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1335,
@@ -49,7 +49,7 @@
    "id": 3,
    "type": "text",
    "interactivity": false,
-   "content": "5-nrhiltua $",
+   "content": "データを同期しています",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.6239,
@@ -88,7 +88,7 @@
    "id": 6,
    "type": "text",
    "interactivity": false,
-   "content": "3/3",
+   "content": "8/",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.152,
@@ -101,7 +101,7 @@
    "id": 7,
    "type": "text",
    "interactivity": false,
-   "content": "4-,r7",
+   "content": "ターン終了",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.765,
@@ -114,7 +114,7 @@
    "id": 8,
    "type": "text",
    "interactivity": false,
-   "content": "D @",
+   "content": "防御",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.5613,
@@ -127,7 +127,7 @@
    "id": 9,
    "type": "text",
    "interactivity": false,
-   "content": "3k549",
+   "content": "ストライク",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.6124,
@@ -140,7 +140,7 @@
    "id": 10,
    "type": "icon",
    "interactivity": true,
-   "content": "0iJo03 ",
+   "content": "羽去プログラム ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.3925,
@@ -153,7 +153,7 @@
    "id": 11,
    "type": "icon",
    "interactivity": true,
-   "content": "01 ",
+   "content": "I1 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.5086,
@@ -166,7 +166,7 @@
    "id": 12,
    "type": "icon",
    "interactivity": true,
-   "content": "p5n ",
+   "content": "防御 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.4591,
@@ -192,7 +192,7 @@
    "id": 14,
    "type": "icon",
    "interactivity": true,
-   "content": "8 99 ",
+   "content": "〈899 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.2996,

@@ -77,8 +77,8 @@ tr { cursor: pointer; } tr.active { background: var(--hl); }
   <section class="notes">
     <h2>パターン</h2>
     <ul>
-      <li><b>v2-en</b>: 2025年2月に公開された V2 の検出モデル (YOLOv8, <code>icon_detect</code>) と、EasyOCR の英語モデル</li>
-      <li><b>v3-en</b>: 2026年7月に作り直された検出モデル (YOLOv9-E, <code>icon_detect_v3</code>、現行の既定) と、EasyOCR の英語モデル。上流の設定そのまま</li>
+      <li><b>v2-ja</b>: 2025年2月に公開された V2 の検出モデル (YOLOv8, <code>icon_detect</code>) と、EasyOCR の日本語と英語のモデル</li>
+      <li><b>v3-en</b>: 2026年7月に作り直された検出モデル (YOLOv9-E, <code>icon_detect_v3</code>、現行の既定) と、EasyOCR の英語モデル。上流の設定そのままで、日本語の text が崩れる例として残している</li>
       <li><b>v3-ja</b>: v3-en の OCR を EasyOCR の日本語と英語に変えたもの</li>
       <li><b>v3-noocr</b>: OCR を使わず、検出した枠すべてに Florence-2 で説明を付けたもの</li>
     </ul>
@@ -221,7 +221,7 @@ function activate(id, scrollList) {
 (async () => {
   index = await fetch('results/index.json').then(r => r.json());
   state.image = index.images[0].id;
-  state.pattern = index.patterns[1].id;
+  state.pattern = "v3-ja";
   render();
 })();
 </script>
