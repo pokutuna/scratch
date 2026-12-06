@@ -1,16 +1,16 @@
 {
  "image": "settings",
- "pattern": "v2-en",
+ "pattern": "v2-ja",
  "seconds": {
-  "ocr": 6.55,
-  "parse": 2.61
+  "ocr": 4.05,
+  "parse": 1.08
  },
  "elements": [
   {
    "id": 0,
    "type": "text",
    "interactivity": false,
-   "content": "Tv6+_",
+   "content": "ホットキー",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1389,
@@ -23,7 +23,7 @@
    "id": 1,
    "type": "text",
    "interactivity": false,
-   "content": "7th",
+   "content": "マイク",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1405,
@@ -36,7 +36,7 @@
    "id": 2,
    "type": "text",
    "interactivity": false,
-   "content": "HyperX QuadCast S",
+   "content": "Hyperx QuadCasts",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.6242,
@@ -49,7 +49,7 @@
    "id": 3,
    "type": "text",
    "interactivity": false,
-   "content": "4< #j<hta",
+   "content": "短く押すと開始",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.2435,
@@ -62,7 +62,7 @@
    "id": 4,
    "type": "text",
    "interactivity": false,
-   "content": "F+ Rmtzemlruzhtlteel*to",
+   "content": "傷止、 長押しすると押している間だけ録音します。",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3627,
@@ -75,7 +75,7 @@
    "id": 5,
    "type": "text",
    "interactivity": false,
-   "content": "Esc ~Enitado",
+   "content": "Esc で取り消せます』",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.7124,
@@ -88,7 +88,7 @@
    "id": 6,
    "type": "text",
    "interactivity": false,
-   "content": "50  %",
+   "content": "50 %",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.6471,
@@ -101,7 +101,7 @@
    "id": 7,
    "type": "text",
    "interactivity": false,
-   "content": "@MoEi",
+   "content": "画面の左端",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3676,
@@ -114,7 +114,7 @@
    "id": 8,
    "type": "text",
    "interactivity": false,
-   "content": "Eib 50667d. Ba+ltFsvtrsrmvatt:",
+   "content": "上端からの位置です。 録音中はドラッグでも移動できますと",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.4592,
@@ -127,7 +127,7 @@
    "id": 9,
    "type": "text",
    "interactivity": false,
-   "content": "mR6r153",
+   "content": "効果音を鳴らす",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1373,
@@ -140,7 +140,7 @@
    "id": 10,
    "type": "text",
    "interactivity": false,
-   "content": "1ata",
+   "content": "開始",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1405,
@@ -166,7 +166,7 @@
    "id": 12,
    "type": "text",
    "interactivity": false,
-   "content": "527",
+   "content": "完了",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1389,
@@ -192,7 +192,7 @@
    "id": 14,
    "type": "text",
    "interactivity": false,
-   "content": "#+vtil",
+   "content": "キャンセル",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1381,
@@ -218,7 +218,7 @@
    "id": 16,
    "type": "text",
    "interactivity": false,
-   "content": "nFR",
+   "content": "権限",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1389,
@@ -231,7 +231,7 @@
    "id": 17,
    "type": "text",
    "interactivity": false,
-   "content": "7T7783l7h-VILMEIAJgzklt,",
+   "content": "マイクで録音してカーソル位置に入力するには",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1397,
@@ -244,7 +244,7 @@
    "id": 18,
    "type": "text",
    "interactivity": false,
-   "content": "RRO#FAhevd.",
+   "content": "次の許可が必要です。",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.4706,
@@ -257,7 +257,7 @@
    "id": 19,
    "type": "text",
    "interactivity": false,
-   "content": "7t 7",
+   "content": "マイク",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1422,
@@ -270,7 +270,7 @@
    "id": 20,
    "type": "text",
    "interactivity": false,
-   "content": "yotoEust",
+   "content": "アクセシビリティ",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1405,
@@ -283,7 +283,7 @@
    "id": 21,
    "type": "text",
    "interactivity": false,
-   "content": "BElt\"Et329<IRhan Roiansebnzt.",
+   "content": "設定は変更するとすぐに保存され 次の録音から使われます。",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.4428,
@@ -296,7 +296,7 @@
    "id": 22,
    "type": "icon",
    "interactivity": true,
-   "content": "77i ",
+   "content": "アプリ ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.5513,
@@ -309,7 +309,7 @@
    "id": 23,
    "type": "icon",
    "interactivity": true,
-   "content": "581 ",
+   "content": "認識 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.375,
@@ -322,7 +322,7 @@
    "id": 24,
    "type": "icon",
    "interactivity": true,
-   "content": "6[ #JJ ",
+   "content": "あI 出力 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.4589,
@@ -335,7 +335,7 @@
    "id": 25,
    "type": "icon",
    "interactivity": true,
-   "content": "ZE. ",
+   "content": "変更 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.632,
@@ -348,7 +348,7 @@
    "id": 26,
    "type": "icon",
    "interactivity": true,
-   "content": "#MA ",
+   "content": "群細 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.6475,
@@ -361,7 +361,7 @@
    "id": 27,
    "type": "icon",
    "interactivity": true,
-   "content": "BEZIzRg ",
+   "content": " 定に戻す ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.731,
@@ -374,7 +374,7 @@
    "id": 28,
    "type": "icon",
    "interactivity": true,
-   "content": "HJWAME ",
+   "content": "初期位置 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.7494,
@@ -400,7 +400,7 @@
    "id": 30,
    "type": "icon",
    "interactivity": true,
-   "content": "@j+R ",
+   "content": "画面中央 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.6318,
@@ -413,7 +413,7 @@
    "id": 31,
    "type": "icon",
    "interactivity": true,
-   "content": "#4 ",
+   "content": "縦 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.7209,
@@ -426,7 +426,7 @@
    "id": 32,
    "type": "icon",
    "interactivity": true,
-   "content": "188 ",
+   "content": "1衆8 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.361,
@@ -439,7 +439,7 @@
    "id": 33,
    "type": "icon",
    "interactivity": true,
-   "content": "0 ",
+   "content": "横 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.5717,
@@ -452,7 +452,7 @@
    "id": 34,
    "type": "icon",
    "interactivity": true,
-   "content": "#ORX ",
+   "content": "許可済み ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.7704,
@@ -465,7 +465,7 @@
    "id": 35,
    "type": "icon",
    "interactivity": true,
-   "content": "MFPA# ",
+   "content": "許可済み ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.7738,
@@ -478,7 +478,7 @@
    "id": 36,
    "type": "icon",
    "interactivity": true,
-   "content": "3Et-A-LT ",
+   "content": "録音オーバーレイ ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.1373,

@@ -8,7 +8,7 @@
 
 | パターン | 検出モデル | OCR |
 | --- | --- | --- |
-| `v2-en` | V2 初版 (YOLOv8, `icon_detect`) | EasyOCR 英語 |
+| `v2-ja` | V2 初版 (YOLOv8, `icon_detect`) | EasyOCR 日本語 + 英語 |
 | `v3-en` | 現行 (YOLOv9-E, `icon_detect_v3`) | EasyOCR 英語 (上流の設定そのまま) |
 | `v3-ja` | 現行 | EasyOCR 日本語 + 英語 |
 | `v3-noocr` | 現行 | なし (全部の枠に Florence-2 で説明を付ける) |
