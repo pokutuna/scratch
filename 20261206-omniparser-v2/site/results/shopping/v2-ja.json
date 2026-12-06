@@ -1,16 +1,16 @@
 {
  "image": "shopping",
- "pattern": "v2-en",
+ "pattern": "v2-ja",
  "seconds": {
-  "ocr": 2.72,
-  "parse": 0.74
+  "ocr": 1.67,
+  "parse": 0.56
  },
  "elements": [
   {
    "id": 0,
    "type": "text",
    "interactivity": false,
-   "content": "15:21",
+   "content": "15*21",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.2372,
@@ -23,7 +23,7 @@
    "id": 1,
    "type": "text",
    "interactivity": false,
-   "content": "#R#tlfng3",
+   "content": "検索または質問する",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.2349,
@@ -36,7 +36,7 @@
    "id": 2,
    "type": "text",
    "interactivity": false,
-   "content": "TTvRY\"J#+y^-vextais",
+   "content": "ポイントアップキャンペーン&大柚選会",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1698,
@@ -49,7 +49,7 @@
    "id": 3,
    "type": "text",
    "interactivity": false,
-   "content": "xiAe/tbn",
+   "content": "※適用条件あり",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.1663,
@@ -62,7 +62,7 @@
    "id": 4,
    "type": "icon",
    "interactivity": true,
-   "content": "Riatabiz 0jg369 - 53%0FF ",
+   "content": "最近見た商品に 関連するおす… 53%0FF ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.1717,
@@ -75,7 +75,7 @@
    "id": 5,
    "type": "icon",
    "interactivity": true,
-   "content": "75(42815 RiItRsiag Tv6Y Ja 68*21,733 (1 1) 065uim < askm4>1 Jv7of+vxhsnat (d Ellc& 0rith #t 31541'$n $9 mHBI @Ho BEY18,26704A3 R7j76e : 32.38.24 ",
+   "content": "プライム会員なら 買えば買うほど ポイントアップ あとそ21,733 (税 込) のお買い物で さらにポイント アップのチャンスがあります。 (お 客様により条件が異なる場合があり ます。 細則適用。 現在半18,267|入済み 終了まであと :32.38.24 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.1641,
@@ -114,7 +114,7 @@
    "id": 8,
    "type": "icon",
    "interactivity": true,
-   "content": "01593 ",
+   "content": "闘覧する ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.5742,
@@ -127,7 +127,7 @@
    "id": 9,
    "type": "icon",
    "interactivity": true,
-   "content": "VTCOSMETIC S(J4541- XTv+-0 ",
+   "content": "VTCOSMETIC s(ブイティコ… スポンサー ・ ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.4405,
@@ -153,7 +153,7 @@
    "id": 11,
    "type": "icon",
    "interactivity": true,
-   "content": "19 b-6 ",
+   "content": "1 カート ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.4384,
@@ -166,7 +166,7 @@
    "id": 12,
    "type": "icon",
    "interactivity": true,
-   "content": "#Z1r ",
+   "content": "お客様 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.2927,
@@ -179,7 +179,7 @@
    "id": 13,
    "type": "icon",
    "interactivity": true,
-   "content": "3336 Ib ",
+   "content": "おすすめ ル ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.7233,
@@ -205,7 +205,7 @@
    "id": 15,
    "type": "icon",
    "interactivity": true,
-   "content": "IvU-## ",
+   "content": "エントリー済み ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.1711,
@@ -218,7 +218,7 @@
    "id": 16,
    "type": "icon",
    "interactivity": true,
-   "content": "J5w9j545- 12/7(8123:5987 ",
+   "content": "ブラックフライデー 12171月123+59まで ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.1463,

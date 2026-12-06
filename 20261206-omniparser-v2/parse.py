@@ -66,10 +66,10 @@ CAPTION_DEVICE = os.environ.get(
 
 PATTERNS = [
     {
-        "id": "v2-en",
-        "label": "V2 初版の検出 (YOLOv8) + 英語 OCR",
+        "id": "v2-ja",
+        "label": "V2 初版の検出 (YOLOv8) + 日本語 OCR",
         "detector": "icon_detect",
-        "ocr": ["en"],
+        "ocr": ["ja", "en"],
     },
     {
         "id": "v3-en",

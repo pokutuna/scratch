@@ -1,16 +1,16 @@
 {
  "image": "things",
- "pattern": "v2-en",
+ "pattern": "v2-ja",
  "seconds": {
-  "ocr": 9.5,
-  "parse": 1.57
+  "ocr": 8.0,
+  "parse": 1.93
  },
  "elements": [
   {
    "id": 0,
    "type": "text",
    "interactivity": false,
-   "content": "#8",
+   "content": "今日",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3473,
@@ -23,7 +23,7 @@
    "id": 1,
    "type": "text",
    "interactivity": false,
-   "content": "S8",
+   "content": "今日",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.0766,
@@ -36,7 +36,7 @@
    "id": 2,
    "type": "text",
    "interactivity": false,
-   "content": "6#+O#T# To-Dovsnad",
+   "content": "6件の新規To-Doがあります",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3304,
@@ -49,7 +49,7 @@
    "id": 3,
    "type": "text",
    "interactivity": false,
-   "content": "077vh",
+   "content": "ログブック",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.0766,
@@ -62,7 +62,7 @@
    "id": 4,
    "type": "text",
    "interactivity": false,
-   "content": "1223",
+   "content": "体重量る",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3529,
@@ -75,7 +75,7 @@
    "id": 5,
    "type": "text",
    "interactivity": false,
-   "content": "pokutuna.com",
+   "content": "pokutunacom",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.0756,
@@ -88,7 +88,7 @@
    "id": 6,
    "type": "text",
    "interactivity": false,
-   "content": "25117078< 6",
+   "content": "2分間ブログ書く @",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3539,
@@ -101,7 +101,7 @@
    "id": 7,
    "type": "text",
    "interactivity": false,
-   "content": "#Mj",
+   "content": "技術",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3412,
@@ -114,7 +114,7 @@
    "id": 8,
    "type": "text",
    "interactivity": false,
-   "content": "inbox O@hreElAnz",
+   "content": "inbox の何かを今日に入れる",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3529,
@@ -127,7 +127,7 @@
    "id": 9,
    "type": "text",
    "interactivity": false,
-   "content": "#Mnf",
+   "content": "技術",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3412,
@@ -140,7 +140,7 @@
    "id": 10,
    "type": "text",
    "interactivity": false,
-   "content": "OmniParser V2",
+   "content": "OmniParserV2",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3407,
@@ -153,7 +153,7 @@
    "id": 11,
    "type": "text",
    "interactivity": false,
-   "content": "[Kaggle x Claude Code] Agent 21s+_Azl p",
+   "content": "【Kaggle x Claude Code】 Agentを開発チームとして回す",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3412,
@@ -166,7 +166,7 @@
    "id": 12,
    "type": "text",
    "interactivity": false,
-   "content": "XFb EREItHJ-",
+   "content": "人間が課題に集中す‥",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.7028,
@@ -179,7 +179,7 @@
    "id": 13,
    "type": "text",
    "interactivity": false,
-   "content": "(Wr*z) /am2 %4@:Wb?",
+   "content": "(課題) 応用編2第4回:動力学",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.357,
@@ -192,7 +192,7 @@
    "id": 14,
    "type": "text",
    "interactivity": false,
-   "content": "4AR",
+   "content": "4日後",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.8744,
@@ -205,7 +205,7 @@
    "id": 15,
    "type": "text",
    "interactivity": false,
-   "content": "PhysicalAI2026",
+   "content": "PhysicalAl2026",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3412,
@@ -218,7 +218,7 @@
    "id": 16,
    "type": "text",
    "interactivity": false,
-   "content": "(rm) WFi2 94@: WJ? 19:00~",
+   "content": "(受講) 応用編2第4回:動力学 19.00-",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3407,
@@ -231,7 +231,7 @@
    "id": 17,
    "type": "text",
    "interactivity": false,
-   "content": "PhysicalAI2026",
+   "content": "PhysicalAl2026",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3412,
@@ -244,7 +244,7 @@
    "id": 18,
    "type": "text",
    "interactivity": false,
-   "content": "GCS OIB outldist #HllRg 3 (1,484 # 4u3 Omtle)",
+   "content": "GCS の旧 outldist を削除する (1,484件 本選3 の締切後)",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3407,
@@ -270,7 +270,7 @@
    "id": 20,
    "type": "text",
    "interactivity": false,
-   "content": "Mer",
+   "content": "健康",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3412,
@@ -283,7 +283,7 @@
    "id": 21,
    "type": "text",
    "interactivity": false,
-   "content": "RmtIvbs_00",
+   "content": "資産チェックデー @四",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3407,
@@ -296,7 +296,7 @@
    "id": 22,
    "type": "text",
    "interactivity": false,
-   "content": "25117073< 6",
+   "content": "2分間ブログ書く @",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3407,
@@ -309,7 +309,7 @@
    "id": 23,
    "type": "text",
    "interactivity": false,
-   "content": "++4",
+   "content": "十",
    "source": "box_ocr_content_ocr",
    "bbox": [
     0.3427,
@@ -322,7 +322,7 @@
    "id": 24,
    "type": "icon",
    "interactivity": true,
-   "content": "J4 ",
+   "content": "すべて ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.319,
@@ -374,7 +374,7 @@
    "id": 28,
    "type": "icon",
    "interactivity": true,
-   "content": "*32 ",
+   "content": "よっこ ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0509,
@@ -387,7 +387,7 @@
    "id": 29,
    "type": "icon",
    "interactivity": true,
-   "content": "BAAXR ",
+   "content": "明日以降 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0465,
@@ -400,7 +400,7 @@
    "id": 30,
    "type": "icon",
    "interactivity": true,
-   "content": "WcbtMz 2 #J ",
+   "content": "統計検定2級 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0521,
@@ -413,7 +413,7 @@
    "id": 31,
    "type": "icon",
    "interactivity": true,
-   "content": "OK ",
+   "content": "oK ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.8635,
@@ -426,7 +426,7 @@
    "id": 32,
    "type": "icon",
    "interactivity": true,
-   "content": "61376 ",
+   "content": "いつでも ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0485,
@@ -439,7 +439,7 @@
    "id": 33,
    "type": "icon",
    "interactivity": true,
-   "content": "TvTwnx 1714 ",
+   "content": "インボックス 1714 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0443,
@@ -452,7 +452,7 @@
    "id": 34,
    "type": "icon",
    "interactivity": true,
-   "content": "113+' ",
+   "content": "いつか ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0491,
@@ -465,7 +465,7 @@
    "id": 35,
    "type": "icon",
    "interactivity": true,
-   "content": "pntl) ",
+   "content": "やりたい ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0516,
@@ -478,7 +478,7 @@
    "id": 36,
    "type": "icon",
    "interactivity": true,
-   "content": "#Zumb ",
+   "content": "サプリ飲む ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.324,
@@ -491,7 +491,7 @@
    "id": 37,
    "type": "icon",
    "interactivity": true,
-   "content": "PhysicalAI2026 ",
+   "content": "PhysicalAl2026 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0526,
@@ -504,7 +504,7 @@
    "id": 38,
    "type": "icon",
    "interactivity": true,
-   "content": "KFYi . #p 0 ",
+   "content": "作戦・編成 @ ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.3177,
@@ -530,7 +530,7 @@
    "id": 40,
    "type": "icon",
    "interactivity": true,
-   "content": "Jem ",
+   "content": "ゴミ箱 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0507,
@@ -556,7 +556,7 @@
    "id": 42,
    "type": "icon",
    "interactivity": true,
-   "content": "#M ",
+   "content": "技術 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0466,
@@ -569,7 +569,7 @@
    "id": 43,
    "type": "icon",
    "interactivity": true,
-   "content": "1t# ",
+   "content": "仕事 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0483,
@@ -582,7 +582,7 @@
    "id": 44,
    "type": "icon",
    "interactivity": true,
-   "content": "381 ",
+   "content": "3日後 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.8704,
@@ -621,7 +621,7 @@
    "id": 47,
    "type": "icon",
    "interactivity": true,
-   "content": "Mer ",
+   "content": "健康 ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.338,
@@ -634,7 +634,7 @@
    "id": 48,
    "type": "icon",
    "interactivity": true,
-   "content": "Hbz I < 6 ",
+   "content": "戦をはく@ ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.3338,
@@ -647,7 +647,7 @@
    "id": 49,
    "type": "icon",
    "interactivity": true,
-   "content": "+ #htvz6 ",
+   "content": "十 新規リスト ",
    "source": "box_yolo_content_ocr",
    "bbox": [
     0.0369,
