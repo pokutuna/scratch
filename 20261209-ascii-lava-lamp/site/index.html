@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lava.lamp - ASCII raymarching</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+  #scr {
+    margin: 0; position: absolute; white-space: pre; user-select: none; line-height: 1; cursor: grab;
+    font-family: "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  }
+  #scr i { font-style: normal; }
+
+  /* 右上の説明パネル */
+  #info {
+    position: absolute; top: 24px; right: 16px; width: 300px; max-width: calc(100vw - 32px);
+    box-sizing: border-box; padding: 12px 14px; z-index: 1;
+    max-height: calc(100vh - 64px); overflow-y: auto;
+    font: 12px/1.6 "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    color: #b8b8c8; background: rgba(8, 6, 12, 0.85); border: 1px solid #3a3a44;
+    cursor: auto; touch-action: auto;
+  }
+  #info h1 { margin: 0 0 6px; font-size: 13px; font-weight: normal; color: #ffc060; }
+  #info p { margin: 0 0 8px; }
+  #info ol { margin: 0 0 8px; padding-left: 1.6em; }
+  #info code { color: #ffe27a; white-space: nowrap; }
+  #info a { color: #ffc060; }
+  #info a:hover { color: #ffe27a; }
+  #info button {
+    position: absolute; top: 8px; right: 8px; padding: 0 4px;
+    font: inherit; color: #8a8a9a; background: none; border: none; cursor: pointer;
+  }
+  #info button:hover { color: #eef4ff; }
+  #info.closed { width: auto; padding: 4px 10px; }
+  #info.closed > :not(button) { display: none; }
+  #info.closed button { position: static; }
+</style>
+<!-- main.js が素材ごとの色のクラスを書き込む -->
+<style id="pal"></style>
+</head>
+<body>
+<pre id="scr"></pre>
+<aside id="info">
+  <button type="button" aria-expanded="true">[x]</button>
+  <h1>lava.lamp</h1>
+  <p>ASCII 文字だけで描いた溶岩ランプ。canvas も WebGL も使わず、1 つの <code>&lt;pre&gt;</code> を毎フレーム書き換えている。</p>
+  <p>元ネタ: <a href="https://chetaslua.github.io/pelican-ride/" target="_blank" rel="noopener">pelican.ride</a>
+    (<a href="https://news.ycombinator.com/item?id=50790743" target="_blank" rel="noopener">Hacker News</a>)</p>
+  <p>仕組み</p>
+  <ol>
+    <li>文字のマス 1 つにつき光線を 1 本飛ばす</li>
+    <li>瓶、台座、蝋を距離関数 (SDF) で表し、レイマーチングで光線が当たる面を探す</li>
+    <li>面の向きと光から明るさを求め、濃淡表 <code>.:-=+*oO0@</code> から文字を選ぶ</li>
+    <li>隣のマスと写っているものが違うマスを <code>| / \ - _</code> で縁取る</li>
+    <li>素材と明るさの組で色を付ける</li>
+  </ol>
+  <p>蝋の塊はそれぞれ温度を持ち、底で温まると昇り、上で冷えると沈む。</p>
+  <p><a href="https://github.com/pokutuna/scratch/tree/main/20261209-ascii-lava-lamp" target="_blank" rel="noopener">ソースコード</a> ・ <code>i</code> キーで開閉</p>
+</aside>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
