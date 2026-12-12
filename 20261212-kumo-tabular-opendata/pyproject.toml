@@ -9,4 +9,5 @@ dependencies = [
     "numpy",
     "pandas",
     "matplotlib",
+    "tabpfn>=10.3.0",
 ]

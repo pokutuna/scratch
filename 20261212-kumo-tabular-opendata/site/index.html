@@ -16,7 +16,8 @@
     --actual: #191919;
     --kumo: #257de0;
     --lgbm: #f47230;
-    --aqua: #00b894;
+    --tabpfn: #00b894;
+    --league: #f2a600;
     --base: #9c9c9c;
     --pos: #d6453d;
     --neg: #2f6fd0;
@@ -51,9 +52,12 @@
   .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
   .chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
   .chart .title { font-size: 12.5px; fill: var(--text); font-weight: 600; }
+  .row3 .chart text { font-size: 15px; }
+  .row3 .chart .title { font-size: 17px; }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); margin: 4px 0; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 760px) { .row2 { grid-template-columns: 1fr; } }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 760px) { .row2, .row3 { grid-template-columns: 1fr; } }
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
   .tabs button { font: inherit; font-size: 13px; padding: 2px 12px; cursor: pointer; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); }
   .tabs button[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
@@ -71,15 +75,20 @@
   <h1>Kumo Tabular で公開データを予測する</h1>
   <p class="lead">
     表データの基盤モデル <a href="https://huggingface.co/nvidia/Kumo-Tabular">NVIDIA Kumo Tabular</a> は、正解の付いた行を「コンテキスト」として渡すだけで、学習せずに新しい行を予測する。
-    BigQuery の公開データセットなどから 7 つの予測問題を作り、正解と予測を並べた。比べる相手は、同じコンテキストで学習させた LightGBM。
+    BigQuery の公開データセットなどから 7 つの予測問題を作り、正解と予測を並べた。比べる相手は、同じコンテキストを渡した別の表データ基盤モデル <a href="https://github.com/PriorLabs/TabPFN">TabPFN</a> v2 と、同じコンテキストで学習させた LightGBM。
     2 次元の合成データでどんな境界を引くかは「<a href="../20261212-kumo-tabular-boundary/">Kumo Tabular の決定境界ギャラリー</a>」で描いた。
   </p>
   <ul class="toc" id="toc"></ul>
   <p class="note">
     Kumo Tabular は large (215M パラメータ)、アンサンブル数 8、seed 0 で、Apple M1 Max の MPS で動かした。
     回帰では 999 個の分位点が返るので、中央値を予測値に、10% と 90% の分位点の間を「80% の予測区間」として描いている。
-    「区間に入った割合」が 0.8 に近いほど、区間の幅が適切。LightGBM は既定値に近い設定 (<code>min_child_samples=5</code>) で、どちらもハイパーパラメータを調整していない。
+    「区間に入った割合」が 0.8 に近いほど、区間の幅が適切。
+    TabPFN は v2 の重み (2025 年 1 月公開) を既定の設定 (アンサンブル数 8) で同じ MPS で動かし、同じく 10%、50%、90% の分位点を取った。図には中央値の線だけを描いている。v2.5 以降の重みは Prior Labs のアカウントでライセンスに同意しないと取得できないので、今回は使っていない。
+    LightGBM は既定値に近い設定 (<code>min_child_samples=5</code>) で、どのモデルもハイパーパラメータを調整していない。
   </p>
+  <div class="finding">
+    <p><b>TabPFN v2 との比較。</b> 2 つの基盤モデルの差は、LightGBM との差よりずっと小さい。7 問中 6 問で Kumo Tabular の誤差が小さかったが、差が 1 割近く開いたのはシェアサイクル (1,210 行で 3,759 回と 4,171 回) とタクシーの運賃 (1.04 ドルと 1.13 ドル) だけ。未来を当てる問題では TabPFN のほうが良かった (11,176 回と 14,324 回)。富士山頂を外すのも、タクシーの点が対角線に並ぶのも両方に共通で、ここで見えた性質の多くは Kumo 固有ではなく、表データの基盤モデルに共通するものだった。予測の秒数は TabPFN が Kumo の半分ほど。</p>
+  </div>
 
   <section id="tokyo">
     <h2><span class="no">1</span>東京の明日の最高気温</h2>
@@ -94,7 +103,7 @@
     <p class="setup">同じ日の日本の観測所 (約 250 か所) のうち 7 割をコンテキストにし、残り 3 割の最高気温を、緯度、経度、標高の 3 列だけから当てる。富士山頂 (標高 3,777 m) は必ず当てる側に入れた。比べる相手として、近い 5 観測所の距離で重み付けした平均 (標高を使わない補間) も載せた。</p>
     <div class="tabs" data-days></div>
     <div data-metrics="japan"></div>
-    <div class="row2" data-chart="japan"></div>
+    <div class="row3" data-chart="japan"></div>
     <div class="finding" data-finding="japan"></div>
   </section>
 
@@ -130,13 +139,13 @@
     <h2><span class="no">6</span>シカゴのタクシーの運賃</h2>
     <p class="setup">シカゴのタクシー (BigQuery <code>chicago_taxi_trips</code>、2022 年の約 1% の標本) の運賃を、距離、乗車時間、乗車と降車の地区、時刻、曜日から当てる。コンテキストは 2,000 乗車、当てるのは別の 1,500 乗車。LightGBM の区間は、分位点を目的関数にしたモデルを 10% と 90% で 2 つ学習させて作った。</p>
     <div data-metrics="chicago"></div>
-    <div class="row2" data-chart="chicago"></div>
+    <div class="row3" data-chart="chicago"></div>
     <div class="finding" data-finding="chicago"></div>
   </section>
 
   <section id="baseball">
     <h2><span class="no">7</span>MLB の投手ごとの球種</h2>
-    <p class="setup">MLB 2016 年の投球 (BigQuery <code>baseball</code>)。球速、ストライクゾーンの位置、ボールとストライクとアウトの数、打者が左打ちかから、球種 (速球、スライダー、カーブなど) を当てる。投球数の多い 8 投手それぞれについて、シーズン最初の 300 球をコンテキストにし、残りを当てる。比べる相手は、同じ 300 球で学習した LightGBM と、ほかの投手の 3,000 球をコンテキストにした Kumo Tabular。</p>
+    <p class="setup">MLB 2016 年の投球 (BigQuery <code>baseball</code>)。球速、ストライクゾーンの位置、ボールとストライクとアウトの数、打者が左打ちかから、球種 (速球、スライダー、カーブなど) を当てる。投球数の多い 8 投手それぞれについて、シーズン最初の 300 球をコンテキストにし、残りを当てる。比べる相手は、同じ 300 球を渡した TabPFN と LightGBM、ほかの投手の 3,000 球をコンテキストにした Kumo Tabular。</p>
     <div data-metrics="baseball"></div>
     <div class="chart" data-chart="baseball-acc"></div>
     <div class="tabs" data-pitchers></div>
@@ -147,15 +156,15 @@
   <h2>データと実行</h2>
   <ul>
     <li>データは BigQuery の公開データセットから、クエリ 1 回のスキャンを 10 GB までに制限して取り出した。クエリは <a href="https://github.com/pokutuna/scratch/tree/main/20261212-kumo-tabular-opendata/sql">sql/</a> にある。</li>
-    <li>予測は <code>scripts/run.py</code>。モデルの読み込みを除いた予測の秒数を表に載せている。LightGBM の秒数は学習を含む。</li>
+    <li>予測は <code>scripts/run.py</code>。モデルの読み込みを除いた予測の秒数を表に載せている。TabPFN と LightGBM の秒数は <code>fit</code> を含む。</li>
   </ul>
 </main>
 
 <script type="module">
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const C = { actual: css("--actual"), kumo: css("--kumo"), lgbm: css("--lgbm"), aqua: css("--aqua"), base: css("--base"), grid: css("--grid"), pos: css("--pos"), neg: css("--neg") };
+const C = { actual: css("--actual"), kumo: css("--kumo"), lgbm: css("--lgbm"), tabpfn: css("--tabpfn"), league: css("--league"), base: css("--base"), grid: css("--grid"), pos: css("--pos"), neg: css("--neg") };
 const LABEL = {
-  kumo: "Kumo Tabular", lgbm: "LightGBM", persistence: "今日と同じ", idw: "近い観測所の補間",
+  kumo: "Kumo Tabular", tabpfn: "TabPFN v2", lgbm: "LightGBM", persistence: "今日と同じ", idw: "近い観測所の補間",
   linear: "線形回帰", last_year: "52 週前と同じ", league: "Kumo (ほかの投手)", majority: "いつも最多の球種",
 };
 const CATEGORICAL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
@@ -163,24 +172,30 @@ const NS = "http://www.w3.org/2000/svg";
 const FINDINGS = {
   tokyo: `
     <p>Kumo Tabular の誤差は 1.90°C で、LightGBM (1.98°C) と同程度。「明日も今日と同じ」(2.52°C) よりは 0.6°C ほど良い。2,900 日分の表を渡しただけで、学習の手順はない。</p>
-    <p>80% の予測区間に実測が入った割合は 0.81 で、区間の幅がほぼ言葉どおりだった。</p>`,
+    <p>80% の予測区間に実測が入った割合は 0.81 で、区間の幅がほぼ言葉どおりだった。TabPFN v2 は誤差 1.92°C、区間に入った割合 0.78 で、ほぼ同じ。</p>`,
   japan: `
     <p>緯度、経度、標高の 3 列だけで、観測所の気温を夏 1.21°C、冬 1.15°C の誤差で当てた。近い観測所の補間 (1.54°C、1.87°C) より良い。差は標高から来ている。日光 (標高 1,294 m) は、補間では夏に 9.1°C、冬に 10.6°C 暑すぎたが、Kumo Tabular では 4.0°C と 2.4°C だった。</p>
-    <p>ただし富士山頂は外した。夏の実測 10.1°C に対して予測は 29.9°C、冬の実測 −20.5°C に対して 0.7°C。コンテキストで最も高い観測所は標高 1,005 m で、Kumo Tabular は 3,777 m の地点を「1,000 m くらいの山の観測所」として扱った。標高 100 m で 0.6°C 下がるという直線の関係を、範囲の外まで延ばすことはしない。富士山を除くと誤差は夏 0.94°C、冬 0.84°C。</p>`,
+    <p>ただし富士山頂は外した。夏の実測 10.1°C に対して予測は 29.9°C、冬の実測 −20.5°C に対して 0.7°C。コンテキストで最も高い観測所は標高 1,005 m で、Kumo Tabular は 3,777 m の地点を「1,000 m くらいの山の観測所」として扱った。標高 100 m で 0.6°C 下がるという直線の関係を、範囲の外まで延ばすことはしない。富士山を除くと誤差は夏 0.94°C、冬 0.84°C。</p>
+    <p>TabPFN v2 も誤差は夏 1.28°C、冬 1.19°C で、富士山頂を同じように外した (夏 30.2°C、冬 −1.8°C)。日光の誤差も +4.8°C と +1.9°C で、標高の使い方は Kumo とほとんど変わらない。</p>`,
   citibike: `
     <p>どの行数でも Kumo Tabular のほうが誤差が小さい。Kumo の 50 行 (5,396 回) は LightGBM の 200 行 (5,451 回) と同じくらいで、Kumo の 200 行 (4,448 回) は LightGBM の 1,210 行 (4,519 回) より良い。</p>
-    <p>予測区間は 25 行のとき狭すぎ (0.69)、行が増えると 0.8 に近づく (1,210 行で 0.79)。</p>`,
+    <p>TabPFN v2 は 100 行で Kumo と並び (4,870 回と 4,877 回)、行が増えると差が開いた (1,210 行で 4,171 回と 3,759 回)。どちらも LightGBM よりは良い。</p>
+    <p>予測区間は 25 行のとき狭すぎ (どちらも 0.69)、行が増えると 0.8 に近づく (1,210 行で Kumo 0.79、TabPFN 0.77)。</p>`,
   "citibike-trend": `
     <p>未来を当てると、Kumo Tabular が最も外した (日ごとの誤差 14,324 回。LightGBM は 9,611 回、線形回帰は 10,811 回)。利用回数は 2017 年も伸びたが、Kumo の中央値は過去の水準に引き戻され、2017 年の夏を大きく下回った。LightGBM は「開始からの日数」の最後の区間の値をそのまま使うので、少なくとも直近の水準は保った。</p>
-    <p>区間に入った割合は 0.92 と高いが、これは帯が広いためで、中央値は外れている。分からないことを帯の広さで示してはいるが、外挿はしない。<a href="../20261212-kumo-tabular-boundary/">決定境界の比較</a>で見た、コンテキストの外では平らになる性質と同じ。</p>`,
+    <p>区間に入った割合は 0.92 と高いが、これは帯が広いためで、中央値は外れている。分からないことを帯の広さで示してはいるが、外挿はしない。<a href="../20261212-kumo-tabular-boundary/">決定境界の比較</a>で見た、コンテキストの外では平らになる性質と同じ。</p>
+    <p>TabPFN v2 は 11,176 回で、Kumo よりは外さなかった。2017 年 7〜8 月の実測の平均 57,292 回に対して、TabPFN の中央値は 52,348 回、Kumo は 44,984 回で、Kumo は前の年の夏の実測 (47,383 回) さえ下回った。TabPFN の区間に入った割合は 0.99 で、帯は Kumo よりさらに広い。</p>`,
   iowa: `
     <p>8 カテゴリ合わせた誤差は Kumo Tabular 3,813 本、LightGBM 4,017 本、「52 週前と同じ」4,110 本。販売本数の平均に対して 1 割ほどの誤差で、差は小さい。カテゴリ名は文字列のまま渡しており、前処理で出現回数の列に置き換えられる。</p>
-    <p>80% の予測区間に入った割合は 0.86 で、やや広め。カテゴリによっては、2 月から 3 月の数週だけ帯が下に大きく広がった。営業日数は変わらない週で、理由は分からない。</p>`,
+    <p>80% の予測区間に入った割合は 0.86 で、やや広め。カテゴリによっては、2 月から 3 月の数週だけ帯が下に大きく広がった。営業日数は変わらない週で、理由は分からない。</p>
+    <p>TabPFN v2 は 3,855 本、区間に入った割合 0.89 で、Kumo とほぼ同じ。</p>`,
   chicago: `
     <p>差が最も大きく出た問題。誤差は Kumo Tabular 1.04 ドル、LightGBM 1.80 ドル。Kumo の点は対角線にぴったり並ぶが、LightGBM の点は太い帯になる。シカゴのタクシーの運賃はメーターの式 (初乗り + 距離 × 単価 + 時間 × 単価) で決まるので、正解は距離と時間の滑らかな関数に近い。木のモデルはこれを階段で近似するしかなく、2,000 行では段が粗い。</p>
-    <p>区間に入った割合も、Kumo は 0.81、LightGBM の分位点回帰は 0.67 だった。</p>`,
+    <p>TabPFN v2 の点も対角線に並ぶ (誤差 1.13 ドル)。滑らかな関係を少ない行から拾えるのは、基盤モデルに共通する強みらしい。</p>
+    <p>区間に入った割合は Kumo 0.81、TabPFN 0.79、LightGBM の分位点回帰 0.67 だった。</p>`,
   baseball: `
     <p>投手ごとに 300 球のコンテキストを渡すだけで、平均の正解率は 0.908。LightGBM (0.885) より 8 投手すべてで高い。ほかの投手の 3,000 球を渡した Kumo は 0.749 で、行が 10 倍あっても本人の 300 球に負ける。Sale と Price で差が大きく、球種の組み合わせと球速の帯は投手ごとに違う。コンテキストを差し替えるだけで投手専用のモデルになる。</p>
+    <p>TabPFN v2 は平均 0.905 で、Kumo との差はわずか。Kumo が上回ったのは 4 投手、TabPFN が上回ったのは Bumgarner と Porcello の 2 投手で、残り 2 投手は同じだった。</p>
     <p>Verlander は 8 投手で最も低い (0.797)。球速の分布を並べると、Kumo は 89 mph 以上をすべて速球と答えているが、実際には 89〜90 mph の球の多くがスライダーだった。コンテキストにしたシーズン最初の 300 球では、スライダーの平均は 84.0 mph だったが、その後は 88.1 mph まで速くなっている (速球も 91.6 から 93.6 mph に)。春先の 300 球だけでは、季節が進んで球が速くなることは分からない。</p>`,
 };
 
@@ -276,6 +291,7 @@ function timeSeries(el, raw, { unit, extras = [], height = 300, title = "", smoo
     ...raw,
     actual: sm(raw.actual),
     lgbm: sm(raw.lgbm),
+    tabpfn: sm(raw.tabpfn),
     kumo: { q10: sm(raw.kumo.q10), q50: sm(raw.kumo.q50), q90: sm(raw.kumo.q90) },
     ...Object.fromEntries(extras.map((k) => [k, sm(raw[k])])),
     context: raw.context && { ...raw.context, actual: sm(raw.context.actual, raw.context.x.map((v) => new Date(v).getTime())) },
@@ -284,7 +300,7 @@ function timeSeries(el, raw, { unit, extras = [], height = 300, title = "", smoo
   const ctx = s.context;
   const dates = [...(ctx?.x ?? []), ...s.x].map((d) => new Date(d).getTime());
   const x0 = dates[0], x1 = dates.at(-1);
-  const all = [...s.actual, ...s.kumo.q10, ...s.kumo.q90, ...s.lgbm, ...(ctx?.actual ?? []), ...extras.flatMap((k) => s[k])].filter((v) => v != null);
+  const all = [...s.actual, ...s.kumo.q10, ...s.kumo.q90, ...s.lgbm, ...s.tabpfn, ...(ctx?.actual ?? []), ...extras.flatMap((k) => s[k])].filter((v) => v != null);
   const yt = niceTicks(Math.min(...all), Math.max(...all), 5);
   const y0 = Math.min(yt[0], Math.min(...all)), y1 = Math.max(yt.at(-1), Math.max(...all));
   const X = (t) => m.l + ((t - x0) / (x1 - x0)) * (W - m.l - m.r);
@@ -342,6 +358,7 @@ function timeSeries(el, raw, { unit, extras = [], height = 300, title = "", smoo
   for (const k of extras) svgEl("path", { d: path(qx, s[k]), fill: "none", stroke: C.base, "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
   svgEl("path", { d: path(qx, s.actual), fill: "none", stroke: C.actual, "stroke-width": thin ? 1.2 : 2 }, svg);
   svgEl("path", { d: path(qx, s.lgbm), fill: "none", stroke: C.lgbm, "stroke-width": thin ? 1.2 : 2, opacity: 0.9 }, svg);
+  svgEl("path", { d: path(qx, s.tabpfn), fill: "none", stroke: C.tabpfn, "stroke-width": thin ? 1.2 : 2, opacity: 0.9 }, svg);
   svgEl("path", { d: path(qx, s.kumo.q50), fill: "none", stroke: C.kumo, "stroke-width": thin ? 1.2 : 2 }, svg);
 
   // ホバー: 十字線とツールチップ
@@ -361,6 +378,7 @@ function timeSeries(el, raw, { unit, extras = [], height = 300, title = "", smoo
       `<b>${s.x[i]}</b>${smooth > 1 ? ` (前後 ${smooth} 日の平均)` : ""}`,
       `${dot(C.actual)}実測 ${fmt(v.actual[i], dg)} ${unit}`,
       `${dot(C.kumo)}Kumo ${fmt(v.kumo.q50[i], dg)} (${fmt(v.kumo.q10[i], dg)}〜${fmt(v.kumo.q90[i], dg)})`,
+      `${dot(C.tabpfn)}TabPFN ${fmt(v.tabpfn[i], dg)}`,
       `${dot(C.lgbm)}LightGBM ${fmt(v.lgbm[i], dg)}`,
       ...extras.map((k) => `${dot(C.base)}${LABEL[k]} ${fmt(v[k][i], dg)}`),
     ];
@@ -368,7 +386,7 @@ function timeSeries(el, raw, { unit, extras = [], height = 300, title = "", smoo
     tip.show(rows.join("<br>"), e.clientX - r.left, e.clientY - r.top);
   });
   hit.addEventListener("pointerleave", () => { tip.hide(); cross.setAttribute("visibility", "hidden"); });
-  legend(el, [["actual", "実測"], ["kumo", "Kumo Tabular (中央値)"], ["band", "Kumo の 80% 予測区間"], ["lgbm", "LightGBM"], ...extras.map((k) => ["dash", LABEL[k]]), ...(ctx ? [["base", "コンテキストの実測"]] : [])]);
+  legend(el, [["actual", "実測"], ["kumo", "Kumo Tabular (中央値)"], ["band", "Kumo の 80% 予測区間"], ["tabpfn", "TabPFN v2 (中央値)"], ["lgbm", "LightGBM"], ...extras.map((k) => ["dash", LABEL[k]]), ...(ctx ? [["base", "コンテキストの実測"]] : [])]);
 }
 
 function legend(el, items) {
@@ -376,7 +394,7 @@ function legend(el, items) {
   div.className = "legend";
   div.innerHTML = items
     .map(([k, label]) => {
-      const color = { actual: C.actual, kumo: C.kumo, band: C.kumo, lgbm: C.lgbm, base: C.base, dash: C.base, aqua: C.aqua }[k];
+      const color = { actual: C.actual, kumo: C.kumo, band: C.kumo, lgbm: C.lgbm, tabpfn: C.tabpfn, base: C.base, dash: C.base }[k];
       return `<span><span class="swatch ${k === "band" ? "band" : ""} ${k === "dash" ? "dash" : ""}" style="background:${color}"></span>${label}</span>`;
     })
     .join("");
@@ -389,10 +407,11 @@ function curveChart(el, curve, field, { title, unit, yLabel, ref } = {}) {
   el.replaceChildren();
   const W = 480, H = 300, m = { l: 56, r: 16, t: 40, b: 40 };
   const ns = curve.map((c) => c.n);
-  const vals = curve.flatMap((c) => [c.kumo[field], c.lgbm[field]]).filter((v) => v != null);
+  const series = [["kumo", C.kumo], ["lgbm", C.lgbm], ["tabpfn", C.tabpfn]].filter(([k]) => curve.some((c) => c[k]?.[field] != null));
+  const vals = curve.flatMap((c) => series.map(([k]) => c[k][field])).filter((v) => v != null);
   if (ref != null) vals.push(ref);
   const yt = niceTicks(Math.min(0, ...vals), Math.max(...vals) * 1.05, 5);
-  const y0 = yt[0], y1 = yt.at(-1);
+  const y0 = yt[0], y1 = Math.max(yt.at(-1), Math.max(...vals) * 1.05);
   const lx0 = Math.log(ns[0]), lx1 = Math.log(ns.at(-1));
   const X = (n) => m.l + ((Math.log(n) - lx0) / (lx1 - lx0)) * (W - m.l - m.r);
   const Y = (v) => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
@@ -409,9 +428,8 @@ function curveChart(el, curve, field, { title, unit, yLabel, ref } = {}) {
     svgEl("text", { x: W - m.r, y: Y(ref) - 5, "text-anchor": "end" }, svg).textContent = "目標の 0.8";
   }
   const tip = tooltip(el);
-  for (const [k, color] of [["lgbm", C.lgbm], ["kumo", C.kumo]]) {
+  for (const [k, color] of series) {
     const pts = curve.filter((c) => c[k][field] != null);
-    if (!pts.length) continue;
     svgEl("path", { d: pts.map((c, i) => `${i ? "L" : "M"}${X(c.n)},${Y(c[k][field])}`).join(""), fill: "none", stroke: color, "stroke-width": 2 }, svg);
     for (const c of pts) {
       svgEl("circle", { cx: X(c.n), cy: Y(c[k][field]), r: 4.5, fill: color, stroke: "#fff", "stroke-width": 2 }, svg);
@@ -422,9 +440,8 @@ function curveChart(el, curve, field, { title, unit, yLabel, ref } = {}) {
       });
       h.addEventListener("pointerleave", () => tip.hide());
     }
-    const last = pts.at(-1);
-    svgEl("text", { x: X(last.n) - 6, y: Y(last[k][field]) + (k === "kumo" ? 16 : -10), "text-anchor": "end", fill: color, style: `fill:${C.actual}` }, svg).textContent = LABEL[k];
   }
+  if (series.length > 1) legend(el, series.map(([k]) => [k, LABEL[k]]));
 }
 
 // --- 散布図 (正解と予測) -------------------------------------------------------
@@ -448,7 +465,7 @@ function scatter(el, p, key, { title, unit, max }) {
   svgEl("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = `実際の運賃 (${unit})`;
   svgEl("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, svg).textContent = `予測 (${unit})`;
   svgEl("line", { x1: X(0), y1: Y(0), x2: X(max), y2: Y(max), stroke: C.base, "stroke-dasharray": "4 3" }, svg);
-  const color = key === "kumo" ? C.kumo : C.lgbm;
+  const color = C[key];
   const tip = tooltip(box);
   p.actual.forEach((a, i) => {
     const pr = p[key][i];
@@ -523,7 +540,7 @@ function baseballAcc(el, data) {
   el.replaceChildren();
   const ps = data.pitchers;
   const W = 1000, H = 300, m = { l: 44, r: 8, t: 14, b: 44 };
-  const series = [["kumo", C.kumo, "Kumo (本人の 300 球)"], ["lgbm", C.lgbm, "LightGBM (本人の 300 球)"], ["league", C.aqua, "Kumo (ほかの投手の 3,000 球)"], ["majority", C.base, "いつも最多の球種 (本人の 300 球で最多)"]];
+  const series = [["kumo", C.kumo, "Kumo (本人の 300 球)"], ["lgbm", C.lgbm, "LightGBM (本人の 300 球)"], ["tabpfn", C.tabpfn, "TabPFN v2 (本人の 300 球)"], ["league", C.league, "Kumo (ほかの投手の 3,000 球)"], ["majority", C.base, "いつも最多の球種 (本人の 300 球で最多)"]];
   const Y = (v) => m.t + (1 - v) * (H - m.t - m.b);
   const gw = (W - m.l - m.r) / ps.length, bw = Math.min(22, (gw - 16) / series.length);
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, el);
@@ -647,7 +664,8 @@ async function main() {
       metricsTable($('[data-metrics="japan"]'), day.metrics, "°C");
       const el = $('[data-chart="japan"]');
       el.replaceChildren();
-      japanMap(el, day, "kumo", "Kumo Tabular (緯度、経度、標高)");
+      japanMap(el, day, "kumo", "Kumo Tabular");
+      japanMap(el, day, "tabpfn", "TabPFN v2");
       japanMap(el, day, "idw", "近い 5 観測所の補間 (標高を使わない)");
     });
   }
@@ -655,7 +673,7 @@ async function main() {
     const cb = data.citibike;
     metricsTable($('[data-metrics="citibike"]'), cb.metrics, "回");
     curveChart($('[data-chart="citibike-curve"]'), cb.curve, "mae", { title: "平均絶対誤差 (回/日)", unit: "回" });
-    curveChart($('[data-chart="citibike-coverage"]'), cb.curve.map((c) => ({ ...c, lgbm: {} })), "coverage", { title: "Kumo の 80% 予測区間に入った割合", ref: 0.8 });
+    curveChart($('[data-chart="citibike-coverage"]'), cb.curve.map((c) => ({ ...c, lgbm: {} })), "coverage", { title: "80% 予測区間に入った割合", ref: 0.8 });
   }
   if (data["citibike-trend"]) {
     const d = data["citibike-trend"];
@@ -673,6 +691,7 @@ async function main() {
     metricsTable($('[data-metrics="chicago"]'), data.chicago.metrics, "ドル");
     const el = $('[data-chart="chicago"]');
     scatter(el, p, "kumo", { title: "Kumo Tabular (縦線は 80% 予測区間)", unit: "ドル", max: 80 });
+    scatter(el, p, "tabpfn", { title: "TabPFN v2", unit: "ドル", max: 80 });
     scatter(el, p, "lgbm", { title: "LightGBM", unit: "ドル", max: 80 });
   }
   if (data.baseball) {

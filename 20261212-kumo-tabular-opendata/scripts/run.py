@@ -16,6 +16,8 @@ from models import (
     kumo_regress,
     lgbm_classify,
     lgbm_regress,
+    tabpfn_classify,
+    tabpfn_regress,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,16 +47,18 @@ def save(key, payload):
     print(f"wrote {key}", {k: v for k, v in payload.get("metrics", {}).items()})
 
 
-def time_series(dates, y, kq, ks, lg, ls, extra=None):
-    """時系列の図に渡すデータ。"""
+def time_series(dates, y, kq, ks, tq, ts, lg, ls, extra=None):
+    """時系列の図に渡すデータ。TabPFN は中央値の線だけを描く。"""
     series = {
         "x": [d.strftime("%Y-%m-%d") for d in dates],
         "actual": r(y),
         "kumo": {"q10": r(kq[0.1]), "q50": r(kq[0.5]), "q90": r(kq[0.9])},
+        "tabpfn": r(tq[0.5]),
         "lgbm": r(lg),
     }
     metrics = {
         "kumo": reg_metrics(y, kq[0.5], kq, ks),
+        "tabpfn": reg_metrics(y, tq[0.5], tq, ts),
         "lgbm": reg_metrics(y, lg, seconds=ls),
     }
     for name, pred in (extra or {}).items():
@@ -88,12 +92,15 @@ def tokyo():
     qry = df[df.index >= "2024-01-01"]
     F = list(X.columns)
     kq, ks = kumo_regress(ctx[F], ctx[y.name], qry[F], SIZE)
+    tq, ts = tabpfn_regress(ctx[F], ctx[y.name], qry[F])
     lg, ls = lgbm_regress(ctx[F], ctx[y.name], qry[F])
     series, metrics = time_series(
         qry.index,
         qry[y.name].to_numpy(),
         kq,
         ks,
+        tq,
+        ts,
         lg,
         ls,
         {"persistence": qry["today_max_c"].to_numpy()},
@@ -132,6 +139,7 @@ def japan_map():
         ctx, qry = d[~is_query], d[is_query]
         F = ["lat", "lon", "elev"]
         kq, ks = kumo_regress(ctx[F], ctx.max_c, qry[F], SIZE)
+        tq, ts = tabpfn_regress(ctx[F], ctx.max_c, qry[F])
         lg, ls = lgbm_regress(ctx[F], ctx.max_c, qry[F])
         # 標高を使わない素朴な比較: 近い 5 観測所の距離の逆数で重み付け平均
         dist = np.hypot(
@@ -163,11 +171,13 @@ def japan_map():
                     "kumo": r(kq[0.5], 1),
                     "kumo_q10": r(kq[0.1], 1),
                     "kumo_q90": r(kq[0.9], 1),
+                    "tabpfn": r(tq[0.5], 1),
                     "lgbm": r(lg, 1),
                     "idw": r(idw, 1),
                 },
                 "metrics": {
                     "kumo": reg_metrics(y, kq[0.5], kq, ks),
+                    "tabpfn": reg_metrics(y, tq[0.5], tq, ts),
                     "lgbm": reg_metrics(y, lg, seconds=ls),
                     "idw": reg_metrics(y, idw),
                 },
@@ -212,17 +222,19 @@ def citibike():
     for n in [25, 50, 100, 200, 400, 800, len(pool)]:
         ctx = d.loc[pool[:n]]
         kq, ks = kumo_regress(ctx[F], ctx.trips, qry[F], SIZE)
+        tq, ts = tabpfn_regress(ctx[F], ctx.trips, qry[F])
         lg, ls = lgbm_regress(ctx[F], ctx.trips, qry[F])
         curve.append(
             {
                 "n": int(n),
                 "kumo": reg_metrics(y, kq[0.5], kq, ks),
+                "tabpfn": reg_metrics(y, tq[0.5], tq, ts),
                 "lgbm": reg_metrics(y, lg, seconds=ls),
             }
         )
         print(curve[-1])
     # 最も大きいコンテキストでの予測を、時系列にも描く
-    series, metrics = time_series(qry.date, y, kq, ks, lg, ls)
+    series, metrics = time_series(qry.date, y, kq, ks, tq, ts, lg, ls)
     save(
         "citibike",
         {
@@ -254,6 +266,7 @@ def citibike_trend():
     ctx = d[d.date < "2016-10-01"]
     qry = d[d.date >= "2017-04-01"]
     kq, ks = kumo_regress(ctx[F], ctx.trips, qry[F], SIZE)
+    tq, ts = tabpfn_regress(ctx[F], ctx.trips, qry[F])
     lg, ls = lgbm_regress(ctx[F], ctx.trips, qry[F])
     # 線形回帰 (外挿できる比較対象)
     from sklearn.linear_model import Ridge
@@ -268,7 +281,7 @@ def citibike_trend():
     )
     lin = Ridge(alpha=1.0).fit(Xl(ctx), ctx.trips).predict(Xl(qry))
     series, metrics = time_series(
-        qry.date, qry.trips.to_numpy(), kq, ks, lg, ls, {"linear": lin}
+        qry.date, qry.trips.to_numpy(), kq, ks, tq, ts, lg, ls, {"linear": lin}
     )
     series["context"] = {
         "x": [x.strftime("%Y-%m-%d") for x in ctx.date],
@@ -311,6 +324,7 @@ def iowa():
     qry = d[d.week >= "2024-01-01"]
     Xk = lambda t: t[F].assign(category=t.category.astype(str))  # noqa: E731
     kq, ks = kumo_regress(Xk(ctx), ctx.bottles, Xk(qry), SIZE)
+    tq, ts = tabpfn_regress(ctx[F], ctx.bottles, qry[F])
     lg, ls = lgbm_regress(ctx[F], ctx.bottles, qry[F])
     y = qry.bottles.to_numpy()
     cats = []
@@ -331,6 +345,7 @@ def iowa():
                         k: r(kq[lv][m], 0)
                         for k, lv in (("q10", 0.1), ("q50", 0.5), ("q90", 0.9))
                     },
+                    "tabpfn": r(tq[0.5][m], 0),
                     "lgbm": r(lg[m], 0),
                     "last_year": r(qry.bottles_52w_ago[m], 0),
                     "context": {
@@ -351,6 +366,7 @@ def iowa():
             "categories": cats,
             "metrics": {
                 "kumo": reg_metrics(y, kq[0.5], kq, ks),
+                "tabpfn": reg_metrics(y, tq[0.5], tq, ts),
                 "lgbm": reg_metrics(y, lg, seconds=ls),
                 "last_year": reg_metrics(y, qry.bottles_52w_ago.to_numpy()),
             },
@@ -378,6 +394,7 @@ def chicago():
     perm = rng.permutation(len(d))
     ctx, qry = d.loc[perm[:2000]], d.loc[perm[2000:3500]]
     kq, ks = kumo_regress(ctx[F], ctx.fare, qry[F], SIZE)
+    tq, ts = tabpfn_regress(ctx[F], ctx.fare, qry[F])
     lg, ls = lgbm_regress(ctx[F], ctx.fare, qry[F])
     lq10, _ = lgbm_regress(ctx[F], ctx.fare, qry[F], alpha=0.1)
     lq90, _ = lgbm_regress(ctx[F], ctx.fare, qry[F], alpha=0.9)
@@ -398,9 +415,14 @@ def chicago():
                 "kumo": r(kq[0.5]),
                 "kumo_q10": r(kq[0.1]),
                 "kumo_q90": r(kq[0.9]),
+                "tabpfn": r(tq[0.5]),
                 "lgbm": r(lg),
             },
-            "metrics": {"kumo": reg_metrics(y, kq[0.5], kq, ks), "lgbm": m_l},
+            "metrics": {
+                "kumo": reg_metrics(y, kq[0.5], kq, ks),
+                "tabpfn": reg_metrics(y, tq[0.5], tq, ts),
+                "lgbm": m_l,
+            },
         },
     )
 
@@ -419,7 +441,7 @@ def baseball():
     top = d.pitcherId.value_counts().index[:8]
     NCTX = 300
     pitchers = []
-    rows = {"kumo": [], "lgbm": [], "league": [], "majority": []}
+    rows = {"kumo": [], "tabpfn": [], "lgbm": [], "league": [], "majority": []}
     for pid in top:
         p = d[d.pitcherId == pid]
         ctx, qry = p.iloc[:NCTX], p.iloc[NCTX:]
@@ -428,10 +450,12 @@ def baseball():
         )
         y = qry.pitchType.to_numpy()
         kp, ks = kumo_classify(ctx[F], ctx.pitchType, qry[F], SIZE)
+        tp, _ = tabpfn_classify(ctx[F], ctx.pitchType, qry[F])
         lp, _ = lgbm_classify(ctx[F], ctx.pitchType, qry[F])
         gp, gs = kumo_classify(others[F], others.pitchType, qry[F], SIZE)
         preds = {
             "kumo": kp.columns[kp.to_numpy().argmax(1)].to_numpy(),
+            "tabpfn": tp.columns[tp.to_numpy().argmax(1)].to_numpy(),
             "lgbm": lp.columns[lp.to_numpy().argmax(1)].to_numpy(),
             "league": gp.columns[gp.to_numpy().argmax(1)].to_numpy(),
             # コンテキストで最も多い球種を毎回答える
