@@ -5,9 +5,10 @@
   --line: #2a2d3a;
   --text: #e8e9ef;
   --muted: #9a9db0;
-  --genre: #f5b14c;
-  --voice: #4fd1c5;
-  --mood: #f17bb8;
+  /* 軸の色。1 つ目、2 つ目、3 つ目の軸の順 */
+  --c0: #f5b14c;
+  --c1: #4fd1c5;
+  --c2: #f17bb8;
   --radius: 12px;
   font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
   line-height: 1.7;
@@ -26,7 +27,7 @@ body {
 }
 
 a {
-  color: var(--voice);
+  color: var(--c1);
 }
 
 h1 {
@@ -45,6 +46,31 @@ h3 {
   color: var(--muted);
   font-weight: 600;
   margin: 20px 0 6px;
+}
+
+.pages {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.pages a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.pages a:hover {
+  color: var(--text);
+}
+
+.pages a[aria-current="page"] {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--panel);
 }
 
 .page-header p {
@@ -123,14 +149,15 @@ section {
 
 .option:focus-visible,
 .play:focus-visible,
+.mute:focus-visible,
 input[type="range"]:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
-.axis[data-axis="genre"] { --axis: var(--genre); }
-.axis[data-axis="voice"] { --axis: var(--voice); }
-.axis[data-axis="mood"] { --axis: var(--mood); }
+[data-index="0"] { --axis: var(--c0); }
+[data-index="1"] { --axis: var(--c1); }
+[data-index="2"] { --axis: var(--c2); }
 
 /* プレーヤー */
 
@@ -197,6 +224,60 @@ input[type="range"]:focus-visible {
   color: var(--muted);
 }
 
+.volume {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mute {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.mute:hover {
+  color: var(--text);
+}
+
+.mute svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mute path:first-child {
+  fill: currentColor;
+}
+
+.mute .icon-sound,
+.mute .icon-muted {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.mute .icon-muted,
+.mute.muted .icon-sound {
+  display: none;
+}
+
+.mute.muted .icon-muted {
+  display: inline;
+}
+
+#volume {
+  width: 88px;
+  accent-color: var(--text);
+}
+
 .continuous {
   display: flex;
   align-items: center;
@@ -217,6 +298,12 @@ input[type="range"]:focus-visible {
   color: var(--muted);
 }
 
+/* 入力した説明文 (軸の切り替えの下) */
+
+.axes h3 {
+  margin-top: 20px;
+}
+
 /* 曲の情報 */
 
 .track h3:first-of-type {
@@ -232,9 +319,6 @@ input[type="range"]:focus-visible {
   padding-bottom: 1px;
 }
 
-.fragment[data-axis="genre"] { --axis: var(--genre); }
-.fragment[data-axis="voice"] { --axis: var(--voice); }
-.fragment[data-axis="mood"] { --axis: var(--mood); }
 
 .note {
   font-size: 0.85rem;
@@ -301,10 +385,58 @@ input[type="range"]:focus-visible {
   #visualizer {
     height: 160px;
   }
+
+  .controls {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  #seek {
+    flex-basis: calc(100% - 62px);
+  }
+
+  .time {
+    margin-right: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .flash {
     animation: none;
   }
+}
+
+/* 楽譜 (abcjs が描く SVG)。線と音符は文字の色、コード名は 1 つ目の軸 (コード進行) の色にする */
+
+.notation {
+  color: var(--text);
+  margin: 8px 0;
+}
+
+.notation svg {
+  display: block;
+}
+
+.notation .abcjs-chord {
+  fill: var(--c0);
+  font-weight: 600;
+}
+
+.notation .abcjs-title {
+  display: none;
+}
+
+.abc-text summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.abc-text pre {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  padding: 12px 14px;
+  border-left: 3px solid var(--line);
+  margin: 8px 0 0;
 }

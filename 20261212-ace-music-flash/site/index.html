@@ -3,20 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ACE Music v1 Flash の組み合わせ試聴</title>
+  <title>説明文だけで作る | ACE Music v1 Flash の試聴</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="main.js"></script>
 </head>
 <body>
   <header class="page-header">
-    <h1>ACE Music v1 Flash の組み合わせ試聴</h1>
-    <p>ジャンル、声、雰囲気の組み合わせから説明文を作り、<a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash">ACE Music v1 Flash</a> で 30 秒の曲を生成しました。全曲で同じシードを使っているので、軸を切り替えると説明文の違いだけを聴き比べられます。</p>
+    <nav class="pages" aria-label="ページ">
+      <a href="index.html" aria-current="page">説明文だけで作る</a>
+      <a href="score.html">きらきら星の楽譜で作る</a>
+    </nav>
+    <h1>説明文だけで作る</h1>
+    <p>ジャンル、声、雰囲気の組み合わせから説明文を作り、<a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash">ACE Music v1 Flash</a> で 30 秒の曲を生成しました。メロディやコードはモデルが自分で決めています。全曲で同じシードを使っているので、軸を切り替えると説明文の違いだけを聴き比べられます。</p>
   </header>
 
   <main>
     <section class="axes" aria-labelledby="axes-heading">
       <h2 id="axes-heading" class="visually-hidden">組み合わせ</h2>
       <div id="axes"></div>
+      <h3>入力した説明文</h3>
+      <p id="caption" class="caption" lang="en"></p>
     </section>
 
     <section class="player" aria-label="プレーヤー">
@@ -27,6 +33,12 @@
         </button>
         <input id="seek" type="range" min="0" max="30" step="0.01" value="0" aria-label="再生位置" disabled>
         <span id="time" class="time">0:00 / 0:00</span>
+        <div class="volume">
+          <button id="mute" type="button" class="mute" aria-label="ミュート" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9z"/><path class="icon-sound" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="icon-muted" d="M16 9l6 6M22 9l-6 6"/></svg>
+          </button>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+        </div>
       </div>
       <label class="continuous">
         <input id="continuous" type="checkbox" checked>
@@ -38,9 +50,6 @@
 
     <section class="track" aria-labelledby="track-heading">
       <h2 id="track-heading">選んだ曲</h2>
-      <h3>入力した説明文</h3>
-      <p id="caption" class="caption"></p>
-
       <h3>モデルのプラン</h3>
       <p class="note">言語モデルが音を作る前に書いたプランです。入力した説明文と食い違うことがあります。</p>
       <dl id="plan" class="facts"></dl>

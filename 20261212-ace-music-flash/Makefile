@@ -17,7 +17,7 @@ MODEL_FLAGS := --backend mlx --models models --bits 16 --draft-text 0 --draft-mu
 AXES := genre voice mood
 COMPOSE_ARGS = $(foreach a,$(AXES),$(if $($(a)),--$(a) $($(a)))) --seed $(SEED)
 
-.PHONY: setup download run song batch site serve axes clean
+.PHONY: setup download run song batch score site serve axes clean
 
 # ACE Music のコードを固定したコミットで取得し、MLX 用の Python 環境を作る
 setup: $(PYTHON)
@@ -51,6 +51,11 @@ song:
 batch: $(PYTHON)
 	$(PYTHON) batch.py $(MODEL_FLAGS) \
 		--lyrics $(BATCH_LYRICS) --duration $(DURATION) --seed $(SEED) --out runs/batch \
+		$(if $(LIMIT),--limit $(LIMIT))
+
+# きらきら星のメロディを固定した楽譜で、コード進行、歌詞、スタイルを切り替えて生成する。結果は runs/score/
+score: $(PYTHON)
+	$(PYTHON) score_demo.py $(MODEL_FLAGS) --duration $(DURATION) --seed $(SEED) --out runs/score \
 		$(if $(LIMIT),--limit $(LIMIT))
 
 # runs/batch の結果を MP3 に変換し、site/data.json を書く
