@@ -3,13 +3,14 @@
 どのモデルも fit と predict を分けず、コンテキスト (学習データ) とクエリを一度に受け取る。
 """
 
+import os
 import time
 import warnings
 
-import lightgbm  # noqa: F401  torch より先に読み込む
 import numpy as np
 import pandas as pd
-import torch
+import torch  # lightgbm より先に読み込む。逆の順だと TabPFN の推論が segfault する
+import lightgbm  # noqa: F401, E402
 
 import sdm
 
@@ -93,3 +94,40 @@ def lgbm_classify(X_ctx, y_ctx, X_query):
     return pd.DataFrame(m.predict_proba(X_query), columns=m.classes_), (
         time.perf_counter() - t0
     )
+
+
+# TabPFN は v2 の重みを使う。v2.5 以降は Prior Labs のアカウントでライセンスに同意し、
+# TABPFN_TOKEN を設定しないと重みを取得できない。TABPFN_VERSION で切り替えられる
+TABPFN_VERSION = os.environ.get("TABPFN_VERSION", "v2")
+TABPFN_DEVICE = os.environ.get("TABPFN_DEVICE", DEVICE)
+
+
+def _tabpfn(cls):
+    from tabpfn.constants import ModelVersion
+
+    return cls.create_default_for_version(
+        ModelVersion(TABPFN_VERSION),
+        device=TABPFN_DEVICE,
+        random_state=SEED,
+        ignore_pretraining_limits=True,
+    )
+
+
+def tabpfn_regress(X_ctx, y_ctx, X_query, levels=(0.1, 0.5, 0.9)):
+    """分位点を返す。戻り値は {水準: [n_query]} と秒数。"""
+    from tabpfn import TabPFNRegressor
+
+    t0 = time.perf_counter()
+    m = _tabpfn(TabPFNRegressor).fit(X_ctx, np.asarray(y_ctx, dtype=np.float64))
+    q = m.predict(X_query, output_type="quantiles", quantiles=list(levels))
+    return dict(zip(levels, q)), time.perf_counter() - t0
+
+
+def tabpfn_classify(X_ctx, y_ctx, X_query):
+    """クラス確率の DataFrame (列はクラスのラベル) と秒数を返す。"""
+    from tabpfn import TabPFNClassifier
+
+    t0 = time.perf_counter()
+    m = _tabpfn(TabPFNClassifier).fit(X_ctx, pd.Series(y_ctx).astype(str))
+    p = m.predict_proba(X_query)
+    return pd.DataFrame(p, columns=m.classes_), time.perf_counter() - t0
