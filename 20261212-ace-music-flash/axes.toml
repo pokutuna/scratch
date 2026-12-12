@@ -1,0 +1,50 @@
+# 説明文 (caption) を組み立てる軸。compose.py が各軸から 1 つずつ選び、この順につなげる
+# ガイド (vendor/ACE-Music-V1-Flash/docs/PROMPTING.md) で効きやすいとされる順:
+# ジャンル、声、楽器、雰囲気と展開、音作り
+# 値は聴いて分かる音の描写にする。アーティスト名や、ほかの軸と矛盾する語は書かない
+# 組み合わせが多くなりすぎるので、ジャンルからある程度決まる楽器と音作りの軸はコメントにしてある。
+# 戻すときはコメントを外し、Makefile の AXES にも足す
+
+[genre]
+city-pop = "1980s Japanese city pop with a groovy, polished band sound"
+bossa-nova = "Bossa nova with a gentle syncopated nylon-string groove"
+# synthwave = "Synthwave with a steady four-on-the-floor pulse and retro analog synths"
+chiptune = "Chiptune built from square-wave leads, arpeggios and noise-channel drums"
+# lofi-hiphop = "Lo-fi hip hop with a lazy swung boom-bap beat"
+post-rock = "Post-rock with long crescendos and layered tremolo-picked guitars"
+# honky-tonk = "Classic honky tonk country with a shuffling two-step rhythm"
+# drum-and-bass = "Liquid drum and bass with fast breakbeats and a deep rolling bassline"
+
+[voice]
+instrumental = "Instrumental, no vocals"
+female-soft = "Soft, airy female vocal, close-miked and intimate"
+# female-belt = "Powerful female vocal, belted chorus with stacked harmonies"
+male-tenor = "Clean male tenor vocal, smooth and warm"
+# male-low = "Deep male baritone vocal, relaxed and half-spoken in the verses"
+# choir = "Small mixed choir singing in unison, opening into harmony on the hook"
+
+# [instruments]
+# piano-trio = "Featuring acoustic piano, upright bass and brushed drums"
+# rhodes-brass = "Featuring Rhodes electric piano, slap bass and bright brass stabs"
+# strings = "Featuring a string quartet with pizzicato verses and legato swells"
+# shakuhachi = "Featuring a breathy shakuhachi lead over koto plucks"
+# pedal-steel = "Featuring pedal steel guitar swells and a twangy telecaster"
+# modular = "Featuring bubbling modular synth sequences and a sub bass"
+# accordion = "Featuring a wheezing accordion melody and a nylon-string guitar"
+
+[mood]
+# nostalgic = "Nostalgic and bittersweet, like a summer night drive"
+euphoric = "Euphoric and uplifting, building to a big final chorus"
+melancholic = "Melancholic and slow-burning, with a quiet, sparse ending"
+# 明るい・暗いとは別の路線。不協和音と急な無音で、不穏な空気にする
+eerie = "Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere"
+# playful = "Playful and bouncy, with sudden stops and call-and-response hooks"
+# tense = "Tense and driving, steadily rising in energy"
+# calm = "Calm and meditative, keeping a low, even energy throughout"
+
+# [production]
+# glossy = "Glossy, wide modern mix with crisp drums"
+# lofi-tape = "Warm lo-fi tape sound with vinyl crackle and soft saturation"
+# live-room = "Dry live-room recording, as if the band plays in one room"
+# cavernous = "Spacious mix with long reverb tails"
+# gritty = "Gritty, distorted and compressed, loud and in-your-face"

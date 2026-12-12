@@ -1,0 +1,821 @@
+{
+ "settings": {
+  "model": "ACE-Music/ACE-Music-V1-Flash",
+  "code_commit": "54cc0996633b726a1d01c7cec9e05816ef9b758e",
+  "backend": "mlx",
+  "lm_precision": "BF16",
+  "drafter": false,
+  "seed": 42,
+  "duration": 30.0,
+  "sampler": "ab3, 15 steps",
+  "lyrics_file": "ja.txt",
+  "lyrics": "[Verse]\n信号が青に変わるまで\n窓の外 街の灯を数えてる\n言いかけたことばはそのまま\nラジオの声にまぎれてく\n\n[Chorus]\nまだ帰らないで 夜は始まったばかり\nふたりの影が 角を曲がるまで\n",
+  "machine": "Apple M1 Max, 32 GB"
+ },
+ "axes": {
+  "genre": [
+   {
+    "key": "city-pop",
+    "text": "1980s Japanese city pop with a groovy, polished band sound"
+   },
+   {
+    "key": "bossa-nova",
+    "text": "Bossa nova with a gentle syncopated nylon-string groove"
+   },
+   {
+    "key": "chiptune",
+    "text": "Chiptune built from square-wave leads, arpeggios and noise-channel drums"
+   },
+   {
+    "key": "post-rock",
+    "text": "Post-rock with long crescendos and layered tremolo-picked guitars"
+   }
+  ],
+  "voice": [
+   {
+    "key": "instrumental",
+    "text": "Instrumental, no vocals"
+   },
+   {
+    "key": "female-soft",
+    "text": "Soft, airy female vocal, close-miked and intimate"
+   },
+   {
+    "key": "male-tenor",
+    "text": "Clean male tenor vocal, smooth and warm"
+   }
+  ],
+  "mood": [
+   {
+    "key": "euphoric",
+    "text": "Euphoric and uplifting, building to a big final chorus"
+   },
+   {
+    "key": "melancholic",
+    "text": "Melancholic and slow-burning, with a quiet, sparse ending"
+   },
+   {
+    "key": "eerie",
+    "text": "Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere"
+   }
+  ]
+ },
+ "tracks": {
+  "city-pop_instrumental_euphoric": {
+   "name": "city-pop_instrumental_euphoric",
+   "genre": "city-pop",
+   "voice": "instrumental",
+   "mood": "euphoric",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Instrumental, no vocals. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 46.9,
+   "first_audio": 39.0,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 120,
+    "keyscale": "F major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An explosive instrumental funk-fusion track driven by a tight, punchy drum machine groove with classic gated reverb on the snare. A relentlessly funky slap bass line provides the core rhythmic foundation, while clean electric guitars play syncopated chord stabs and intricate melodic fills. Bright synth brass hits punctuate the arrangement, complemented by shimmering keyboard pads that add harmonic depth. The piece is structured like an energetic jam session, featuring dynamic guitar solos full of fast runs and expressive bends, all layered over the infectious, high-energy groove characteristic of late '80s/early '90s Japanese city pop or video game music.",
+   "audio": "audio/city-pop_instrumental_euphoric.mp3"
+  },
+  "city-pop_instrumental_melancholic": {
+   "name": "city-pop_instrumental_melancholic",
+   "genre": "city-pop",
+   "voice": "instrumental",
+   "mood": "melancholic",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Instrumental, no vocals. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 39.9,
+   "first_audio": 31.5,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 125,
+    "keyscale": "F major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An energetic and polished instrumental track rooted in late 80s/early 90s Japanese city pop and video game music aesthetics. The song is driven by a punchy drum machine with gated reverb on the snare and an active, funky slap bass synth line that propels the groove forward. Bright FM synthesizer brass stabs deliver catchy melodic hooks over shimmering chord pads. A clean electric guitar adds rhythmic texture before breaking out into a brief, melodic solo filled with classic rock-style bends and runs. The production is crisp and vibrant, capturing a retro, feel-good atmosphere perfect for dancing or driving.",
+   "audio": "audio/city-pop_instrumental_melancholic.mp3"
+  },
+  "city-pop_female-soft_euphoric": {
+   "name": "city-pop_female-soft_euphoric",
+   "genre": "city-pop",
+   "voice": "female-soft",
+   "mood": "euphoric",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Soft, airy female vocal, close-miked and intimate. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 47.5,
+   "first_audio": 39.5,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 120,
+    "keyscale": "F major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "An energetic city pop track driven by a funky slap bassline and crisp drum machine beats with prominent gated reverb on the snare. Bright synth brass stabs punctuate the rhythm alongside clean electric guitar chords. A powerful female lead vocal soars over the arrangement, delivering an emotional performance that builds into a soaring chorus. The song features brief instrumental breaks showcasing melodic synth lines before ending abruptly after a final chordal flourish.",
+   "audio": "audio/city-pop_female-soft_euphoric.mp3"
+  },
+  "city-pop_female-soft_melancholic": {
+   "name": "city-pop_female-soft_melancholic",
+   "genre": "city-pop",
+   "voice": "female-soft",
+   "mood": "melancholic",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Soft, airy female vocal, close-miked and intimate. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 43.9,
+   "first_audio": 34.4,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 120,
+    "keyscale": "D minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "A smooth city pop track with strong acid jazz influences, opening with layered female vocal harmonies over a tight rhythm section. The groove is established by an active slap bassline and crisp drums before settling into a sophisticated verse led by clean electric guitar chords and atmospheric synth pads. A clear, melodic Japanese lead vocal carries the narrative. The chorus introduces rich backing vocals that echo key phrases, enhancing the nostalgic feel. The arrangement features brief instrumental breaks highlighting the interplay between the funky bass and shimmering keyboards, maintaining a relaxed yet groovy atmosphere throughout its short runtime which ends on a final chordal flourish followed by silence.",
+   "audio": "audio/city-pop_female-soft_melancholic.mp3"
+  },
+  "city-pop_male-tenor_euphoric": {
+   "name": "city-pop_male-tenor_euphoric",
+   "genre": "city-pop",
+   "voice": "male-tenor",
+   "mood": "euphoric",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Clean male tenor vocal, smooth and warm. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 44.9,
+   "first_audio": 35.6,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 120,
+    "keyscale": "F major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "An energetic slice of Japanese city pop with strong funk and disco influences from the late '80s or early '90s. The track is driven by a punchy drum machine beat featuring prominent gated reverb on the snare, and a funky slap bass synth line that provides a solid groove. Bright, brassy synth stabs punctuate the arrangement alongside clean electric guitar chords adding rhythmic texture. A powerful male lead vocal delivers an enthusiastic performance, supported by layered harmonies and expressive ad-libs during the soaring chorus sections.",
+   "audio": "audio/city-pop_male-tenor_euphoric.mp3"
+  },
+  "city-pop_male-tenor_melancholic": {
+   "name": "city-pop_male-tenor_melancholic",
+   "genre": "city-pop",
+   "voice": "male-tenor",
+   "mood": "melancholic",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Clean male tenor vocal, smooth and warm. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 46.0,
+   "first_audio": 36.6,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 125,
+    "keyscale": "D major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "A classic Japanese City Pop arrangement driven by an iconic 80s drum machine beat featuring a prominent gated reverb snare. A funky slap bass synth provides a bouncy low-end groove alongside bright digital piano chords with a glassy FM tone. The smooth male lead vocal delivers a nostalgic melody over lush synth pads that swell into the chorus. The track features brief instrumental breaks highlighting the core rhythm section and ends on a final sustained chord followed by a gentle arpeggiated synth flourish fading to silence.",
+   "audio": "audio/city-pop_male-tenor_melancholic.mp3"
+  },
+  "bossa-nova_instrumental_euphoric": {
+   "name": "bossa-nova_instrumental_euphoric",
+   "genre": "bossa-nova",
+   "voice": "instrumental",
+   "mood": "euphoric",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Instrumental, no vocals. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 47.5,
+   "first_audio": 37.0,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "D major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An instrumental Bossa Nova piece with a relaxed, sophisticated lounge feel. A nylon-string acoustic guitar leads with intricate chord melodies and smooth, flowing lines over a steady shaker rhythm and a warm, walking upright bass line that provides a solid groove. The arrangement is clean and spacious, evoking a classic Brazilian cafe atmosphere. Midway through, an elegant piano enters, adding harmonic depth and brief melodic flourishes before taking on more prominent arpeggiated figures during a gentle breakdown section where the texture thins to just chords and subtle percussion. The full ensemble returns for a final statement before fading out gracefully.",
+   "audio": "audio/bossa-nova_instrumental_euphoric.mp3"
+  },
+  "bossa-nova_instrumental_melancholic": {
+   "name": "bossa-nova_instrumental_melancholic",
+   "genre": "bossa-nova",
+   "voice": "instrumental",
+   "mood": "melancholic",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Instrumental, no vocals. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 44.1,
+   "first_audio": 34.9,
+   "audio_seconds": 25.7,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "F major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An instrumental Bossa Nova piece led by an intricately played nylon-string acoustic guitar that handles both chordal accompaniment and melodic lead lines. A subtle shaker provides a steady rhythmic pulse throughout. The arrangement begins with a solo guitar intro before introducing light hand percussion like bongos or congas to establish a relaxed, swaying groove. Around the halfway mark, the track shifts into a more contemplative section where arpeggiated chords create a brief waltz-like feel over sustained notes before returning to its original Bossa Nova rhythm for the conclusion.",
+   "audio": "audio/bossa-nova_instrumental_melancholic.mp3"
+  },
+  "bossa-nova_female-soft_euphoric": {
+   "name": "bossa-nova_female-soft_euphoric",
+   "genre": "bossa-nova",
+   "voice": "female-soft",
+   "mood": "euphoric",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Soft, airy female vocal, close-miked and intimate. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 49.0,
+   "first_audio": 38.5,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "B♭ major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A gentle bossa nova-inspired arrangement opens with breathy female vocalizations over a nylon-string acoustic guitar playing classic chord voicings. A smooth electric bass provides a warm foundation alongside light shaker percussion. The lead vocal is soft, clear, and intimate sung entirely in Japanese. The track briefly transitions into an atmospheric interlude where lush synth pads swell underneath dreamy vocals before concluding on a final sustained note followed by an unexpected dial tone sound effect that cuts to silence.",
+   "audio": "audio/bossa-nova_female-soft_euphoric.mp3"
+  },
+  "bossa-nova_female-soft_melancholic": {
+   "name": "bossa-nova_female-soft_melancholic",
+   "genre": "bossa-nova",
+   "voice": "female-soft",
+   "mood": "melancholic",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Soft, airy female vocal, close-miked and intimate. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 49.7,
+   "first_audio": 38.9,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "B minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "A gentle bossa nova-inspired arrangement carried by an intricate nylon-string acoustic guitar playing both chords and melodic fills with a characteristic Latin groove. A smooth electric bass line underpins the harmony while light shaker percussion provides a steady rhythmic pulse. The lead vocal is performed by a female singer with a soft, breathy delivery in Japanese, conveying a melancholic yet soothing feeling reminiscent of an anime soundtrack or cafe music. The track maintains its relaxed feel throughout before ending on a final chord followed by an unexpected dial tone sound effect that cuts off abruptly.",
+   "audio": "audio/bossa-nova_female-soft_melancholic.mp3"
+  },
+  "bossa-nova_male-tenor_euphoric": {
+   "name": "bossa-nova_male-tenor_euphoric",
+   "genre": "bossa-nova",
+   "voice": "male-tenor",
+   "mood": "euphoric",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Clean male tenor vocal, smooth and warm. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 53.0,
+   "first_audio": 41.7,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "D major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A smooth bossa nova arrangement opens with layered male vocal harmonies scatting over clean nylon-string guitar chords and light bongo percussion. A relaxed, walking upright bass line establishes an intimate, late-night lounge feel. The lead male vocal is gentle and conversational, delivering lyrics about a quiet, rainy night scene before a brief moment of silence creates dynamic tension. The track concludes abruptly with a final chord and a single spoken word phrase followed by one last brief musical phrase.",
+   "audio": "audio/bossa-nova_male-tenor_euphoric.mp3"
+  },
+  "bossa-nova_male-tenor_melancholic": {
+   "name": "bossa-nova_male-tenor_melancholic",
+   "genre": "bossa-nova",
+   "voice": "male-tenor",
+   "mood": "melancholic",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Clean male tenor vocal, smooth and warm. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 55.3,
+   "first_audio": 42.9,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "D major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "A gentle bossa nova arrangement carried by two clean acoustic guitars—one strumming warm chords while the other weaves melodic fills. A smooth male vocal sings in Japanese with an intimate, conversational delivery over a subtle bassline and light percussion featuring brushes on snare hits. The track includes brief instrumental passages highlighting the guitar interplay before concluding abruptly after a short chordal flourish.",
+   "audio": "audio/bossa-nova_male-tenor_melancholic.mp3"
+  },
+  "chiptune_instrumental_euphoric": {
+   "name": "chiptune_instrumental_euphoric",
+   "genre": "chiptune",
+   "voice": "instrumental",
+   "mood": "euphoric",
+   "caption": "Chiptune built from square-wave leads, arpeggios and noise-channel drums. Instrumental, no vocals. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 58.3,
+   "first_audio": 45.3,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 176,
+    "keyscale": "F major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An intense blast of high-energy chiptune metal that fuses frantic 8-bit arpeggios with heavily distorted power-chord guitar riffs. The track is propelled by a relentless drum machine executing rapid-fire double-kick patterns and complex fills. Layered square wave synth leads deliver virtuosic melodies reminiscent of classic video game soundtracks, while synthesized bass provides a driving low-end foundation. The structure shifts dynamically between full-throttle sections combining all elements and brief melodic breakdowns featuring cleaner piano-like synths before slamming back into energetic climaxes complete with blistering guitar licks and intricate synth solos.",
+   "audio": "audio/chiptune_instrumental_euphoric.mp3"
+  },
+  "chiptune_instrumental_melancholic": {
+   "name": "chiptune_instrumental_melancholic",
+   "genre": "chiptune",
+   "voice": "instrumental",
+   "mood": "melancholic",
+   "caption": "Chiptune built from square-wave leads, arpeggios and noise-channel drums. Instrumental, no vocals. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 57.4,
+   "first_audio": 45.2,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 176,
+    "keyscale": "E minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An intense fusion of chiptune and metalcore kicks off with frantic 8-bit synth arpeggios before exploding into a full-throttle assault. Heavily distorted guitars trade blows with fast-paced square wave melodies over hyper-speed programmed drums featuring rapid-fire double bass patterns and blast beats. The track is structured like an epic video game boss battle theme, moving through multiple high-energy sections that build tension before dropping into brief melodic interludes or crushing guitar-driven riffs. A notable moment includes a soaring lead synthesizer melody mimicking a shredding guitar solo, further amplifying the aggressive yet playful energy which culminates in a final burst of speed and fades out on lingering chiptune elements.",
+   "audio": "audio/chiptune_instrumental_melancholic.mp3"
+  },
+  "chiptune_female-soft_euphoric": {
+   "name": "chiptune_female-soft_euphoric",
+   "genre": "chiptune",
+   "voice": "female-soft",
+   "mood": "euphoric",
+   "caption": "Chiptune built from square-wave leads, arpeggios and noise-channel drums. Soft, airy female vocal, close-miked and intimate. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 55.8,
+   "first_audio": 43.7,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 176,
+    "keyscale": "E♭ major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "An explosive burst of high-energy J-pop with strong chiptune influences. The track kicks off instantly with bright, plucky synth arpeggios and heavily processed female vocal chops used as rhythmic accents over a driving electronic drum machine beat. A clear, energetic Japanese lead vocal enters, carrying an anthemic melody through the verse. The chorus elevates the energy further into an instrumental drop where layered synths and powerful drums create a vibrant wall of sound before ending abruptly on a final chord stab followed by silence.",
+   "audio": "audio/chiptune_female-soft_euphoric.mp3"
+  },
+  "chiptune_female-soft_melancholic": {
+   "name": "chiptune_female-soft_melancholic",
+   "genre": "chiptune",
+   "voice": "female-soft",
+   "mood": "melancholic",
+   "caption": "Chiptune built from square-wave leads, arpeggios and noise-channel drums. Soft, airy female vocal, close-miked and intimate. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 60.5,
+   "first_audio": 46.4,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "F major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "A dreamy indie pop track built on shimmering, clean electric guitar arpeggios treated with light delay and chorus effects. A simple drum machine pattern provides a steady, gentle groove alongside a soft synth bassline that anchors the harmony. The lead vocal is performed by a female singer in Japanese, whose delivery is breathy and clear, conveying an introspective and slightly melancholic mood. The song begins with atmospheric 'ooh' vocals before settling into its verse-chorus structure, culminating in a brief instrumental section highlighting more intricate guitar interplay before fading out.",
+   "audio": "audio/chiptune_female-soft_melancholic.mp3"
+  },
+  "chiptune_male-tenor_euphoric": {
+   "name": "chiptune_male-tenor_euphoric",
+   "genre": "chiptune",
+   "voice": "male-tenor",
+   "mood": "euphoric",
+   "caption": "Chiptune built from square-wave leads, arpeggios and noise-channel drums. Clean male tenor vocal, smooth and warm. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 62.3,
+   "first_audio": 47.4,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 176,
+    "keyscale": "E major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "An explosive burst of high-energy J-rock with strong chiptune influences. The track kicks off instantly with bright, 8-bit style synth arpeggios layered over driving power chords from an overdriven electric guitar and a powerful rock drum beat. A clear male tenor vocal delivers an emotional melody at the forefront of the mix. The arrangement is dense and dynamic, packed with fast-paced melodic lines that feel straight out of an anime opening or video game theme song.",
+   "audio": "audio/chiptune_male-tenor_euphoric.mp3"
+  },
+  "chiptune_male-tenor_melancholic": {
+   "name": "chiptune_male-tenor_melancholic",
+   "genre": "chiptune",
+   "voice": "male-tenor",
+   "mood": "melancholic",
+   "caption": "Chiptune built from square-wave leads, arpeggios and noise-channel drums. Clean male tenor vocal, smooth and warm. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 62.6,
+   "first_audio": 49.3,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "E minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "The track opens with an atmospheric intro featuring layered male vocal harmonies over a clean electric piano progression. A gentle Japanese lead vocal enters for the verse, supported by a simple drum machine beat and arpeggiated synth keys that create a nostalgic mood. The arrangement abruptly shifts into a high-energy J-rock section driven by a heavily distorted power-chord guitar riff and powerful drums. Following a brief return to the opening's calm feel, the song explodes into a melodic and technically proficient shred-style guitar solo before concluding on another burst of heavy guitars and fading out with sustained chords.",
+   "audio": "audio/chiptune_male-tenor_melancholic.mp3"
+  },
+  "post-rock_instrumental_euphoric": {
+   "name": "post-rock_instrumental_euphoric",
+   "genre": "post-rock",
+   "voice": "instrumental",
+   "mood": "euphoric",
+   "caption": "Post-rock with long crescendos and layered tremolo-picked guitars. Instrumental, no vocals. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 60.0,
+   "first_audio": 47.1,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 167,
+    "keyscale": "E major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An instrumental post-rock track that builds from an atmospheric intro into an intense wall of sound. It begins with clean, arpeggiated electric guitars drenched in delay and reverb, creating a spacious soundscape over subtle synth pads. The arrangement gradually intensifies until it erupts at 0:45 with heavily distorted, down-tuned rhythm guitars playing powerful chords alongside driving, energetic rock drums and crashing cymbals. The song navigates dynamic shifts between these loud, cathartic sections featuring melodic lead guitar lines soaked in effects, and quieter passages where the initial clean arpeggios resurface. A massive crescendo starts around 2:14, layering multiple distorted guitars before culminating in one final explosive section which then fades back to the opening ambient textures for the outro.",
+   "audio": "audio/post-rock_instrumental_euphoric.mp3"
+  },
+  "post-rock_instrumental_melancholic": {
+   "name": "post-rock_instrumental_melancholic",
+   "genre": "post-rock",
+   "voice": "instrumental",
+   "mood": "melancholic",
+   "caption": "Post-rock with long crescendos and layered tremolo-picked guitars. Instrumental, no vocals. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 64.3,
+   "first_audio": 48.9,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 150,
+    "keyscale": "E minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An instrumental post-rock piece that builds from an atmospheric intro into an intense wall of sound. It begins with clean, arpeggiated electric guitars drenched in delay and reverb, creating a spacious soundscape alongside melodic lead lines and subtle bass. The arrangement gradually intensifies, introducing more guitar layers before erupting at 1:24 into a powerful section driven by heavily distorted, fuzzy power chords, crashing cymbals, and driving drums. This dynamic peak is followed by a brief return to the cleaner introductory theme before launching into another massive crescendo characterized by chugging, palm-muted guitar riffs and soaring leads, culminating in an explosive finish which then fades back into its initial ambient texture for the outro.",
+   "audio": "audio/post-rock_instrumental_melancholic.mp3"
+  },
+  "post-rock_female-soft_euphoric": {
+   "name": "post-rock_female-soft_euphoric",
+   "genre": "post-rock",
+   "voice": "female-soft",
+   "mood": "euphoric",
+   "caption": "Post-rock with long crescendos and layered tremolo-picked guitars. Soft, airy female vocal, close-miked and intimate. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 57.4,
+   "first_audio": 45.4,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "E♭ major",
+    "timesignature": "3",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "The track opens with interlocking clean electric guitars playing arpeggiated lines drenched in delay, creating an atmospheric, spacious soundscape reminiscent of shoegaze or post-rock. A soft, breathy female vocal enters over a steady bassline and gentle drums. The arrangement builds into a more emotionally charged chorus where the vocals become stronger and layered harmonies emerge alongside slightly more driven guitar chords. Following a brief return to the opening atmospheric texture, the song erupts at its midpoint into a powerful instrumental section characterized by heavily distorted power-chord guitars and crashing cymbals, before coming to an abrupt end after a final sustained chord.",
+   "audio": "audio/post-rock_female-soft_euphoric.mp3"
+  },
+  "post-rock_female-soft_melancholic": {
+   "name": "post-rock_female-soft_melancholic",
+   "genre": "post-rock",
+   "voice": "female-soft",
+   "mood": "melancholic",
+   "caption": "Post-rock with long crescendos and layered tremolo-picked guitars. Soft, airy female vocal, close-miked and intimate. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 58.5,
+   "first_audio": 45.1,
+   "audio_seconds": 29.4,
+   "plan": {
+    "bpm": 143,
+    "keyscale": "E♭ major",
+    "timesignature": "3",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "The track opens with an atmospheric soundscape built on clean, arpeggiated electric guitars drenched in spacious reverb and delay, creating an introspective mood. A soft, breathy female vocal enters, singing gently over a simple bassline and subtle percussion. The arrangement gradually builds until it erupts into a powerful chorus where distorted power-chord guitars and driving drums take over, transforming the song's dynamic from ambient to anthemic alternative rock. Following the intense peak, the energy recedes back to its initial gentle state for a brief moment before concluding with fading guitar textures.",
+   "audio": "audio/post-rock_female-soft_melancholic.mp3"
+  },
+  "post-rock_male-tenor_euphoric": {
+   "name": "post-rock_male-tenor_euphoric",
+   "genre": "post-rock",
+   "voice": "male-tenor",
+   "mood": "euphoric",
+   "caption": "Post-rock with long crescendos and layered tremolo-picked guitars. Clean male tenor vocal, smooth and warm. Euphoric and uplifting, building to a big final chorus.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 65.3,
+   "first_audio": 51.6,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "E major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "The track opens with interlocking clean electric guitars playing bright arpeggios and melodic lines, creating an atmospheric soundscape reminiscent of J-rock or post-rock. A full band enters at 0:12 with crisp acoustic drums, a solid bassline, and layered guitars supporting a clear, earnest male vocal performance characteristic of Japanese indie rock. The arrangement builds into an anthemic chorus where the vocals become more powerful and emotive over driving chords. Following the first chorus, the song launches into a high-energy instrumental section dominated by heavily distorted, rhythmic guitar chugging that functions like a wall-of-sound riff before transitioning back to another verse and ending on an abrupt final chord.",
+   "audio": "audio/post-rock_male-tenor_euphoric.mp3"
+  },
+  "post-rock_male-tenor_melancholic": {
+   "name": "post-rock_male-tenor_melancholic",
+   "genre": "post-rock",
+   "voice": "male-tenor",
+   "mood": "melancholic",
+   "caption": "Post-rock with long crescendos and layered tremolo-picked guitars. Clean male tenor vocal, smooth and warm. Melancholic and slow-burning, with a quiet, sparse ending.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 64.6,
+   "first_audio": 50.3,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "E♭ major",
+    "timesignature": "3",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "The track opens with an atmospheric soundscape built on clean electric guitars drenched in shimmering reverb and delay, creating spacious arpeggios over a steady bassline. A gentle male vocal enters for the verse, singing softly in Japanese with an introspective tone against a sparse indie rock arrangement. The song then builds into an anthemic chorus where distorted power-chord guitars erupt alongside more forceful drums and soaring vocals that push into an emotional higher register. This dynamic shift between quiet verses and powerful choruses defines the structure before concluding with sustained guitar chords that fade back into the initial ambient texture.",
+   "audio": "audio/post-rock_male-tenor_melancholic.mp3"
+  },
+  "city-pop_instrumental_eerie": {
+   "name": "city-pop_instrumental_eerie",
+   "genre": "city-pop",
+   "voice": "instrumental",
+   "mood": "eerie",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Instrumental, no vocals. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 64.2,
+   "first_audio": 52.7,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 120,
+    "keyscale": "E♭ major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An explosive instrumental funk-fusion track driven by a tight, syncopated rhythm section featuring a punchy slap bassline and crisp drumming with prominent cowbell hits. The arrangement is dense, layering clean funky guitar chords, bright synth brass stabs, and virtuosic lead lines from both an overdriven electric guitar and a nimble synthesizer. The piece transitions through various high-energy sections filled with rapid-fire melodic exchanges between instruments, including brief solo breaks for fiery guitar licks and flashy keyboard runs reminiscent of late '80s video game music. A short breakdown around the midpoint features cascading piano arpeggios before launching back into the main groove.",
+   "audio": "audio/city-pop_instrumental_eerie.mp3"
+  },
+  "city-pop_female-soft_eerie": {
+   "name": "city-pop_female-soft_eerie",
+   "genre": "city-pop",
+   "voice": "female-soft",
+   "mood": "eerie",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Soft, airy female vocal, close-miked and intimate. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 53.7,
+   "first_audio": 41.7,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 120,
+    "keyscale": "B♭ minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A smooth city pop track built on a foundation of a funky, melodic electric bassline and crisp electronic drums with a prominent gated reverb snare. Clean digital piano chords provide harmonic color, while atmospheric synth pads swell during the pre-chorus to build tension. The lead female vocal is clear and breathy, sung in Japanese and layered with airy harmonies and expressive ad-libs that float over the groovy arrangement before an abrupt ending marked by a single chime hit.",
+   "audio": "audio/city-pop_female-soft_eerie.mp3"
+  },
+  "city-pop_male-tenor_eerie": {
+   "name": "city-pop_male-tenor_eerie",
+   "genre": "city-pop",
+   "voice": "male-tenor",
+   "mood": "eerie",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Clean male tenor vocal, smooth and warm. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 55.1,
+   "first_audio": 42.4,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 120,
+    "keyscale": "F major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "An energetic Japanese City Pop track driven by an iconic 80s drum machine beat with prominent gated reverb on the snare. A funky, melodic synth bassline propels the song forward alongside clean electric guitar chords and bright synthesizer stabs. The powerful male lead vocal carries a dramatic melody through the verses before launching into a catchy chorus punctuated by punchy brass hits and brief falsetto ad-libs. The arrangement includes short instrumental breaks featuring keyboard flourishes and culminates in a soaring final chord followed by an abrupt stop and a whispered spoken word phrase.",
+   "audio": "audio/city-pop_male-tenor_eerie.mp3"
+  },
+  "bossa-nova_instrumental_eerie": {
+   "name": "bossa-nova_instrumental_eerie",
+   "genre": "bossa-nova",
+   "voice": "instrumental",
+   "mood": "eerie",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Instrumental, no vocals. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 55.1,
+   "first_audio": 42.6,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 143,
+    "keyscale": "F major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An instrumental Bossa Nova piece with a relaxed, sophisticated lounge feel. A nylon-string acoustic guitar leads with intricate chord voicings and melodic lines over an upright bass playing smooth walking patterns. The rhythm is carried by light, brushed drums providing a gentle swing groove on cymbals and snare. An electric piano adds harmonic color and occasional soloistic flourishes throughout the arrangement. The track maintains a consistent, mellow dynamic until the very end, where it transitions into a brief atmospheric outro featuring dreamy vibraphone-like tones before resolving to a final sustained synth pad that fades out completely.",
+   "audio": "audio/bossa-nova_instrumental_eerie.mp3"
+  },
+  "bossa-nova_female-soft_eerie": {
+   "name": "bossa-nova_female-soft_eerie",
+   "genre": "bossa-nova",
+   "voice": "female-soft",
+   "mood": "eerie",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Soft, airy female vocal, close-miked and intimate. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 55.1,
+   "first_audio": 43.1,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 143,
+    "keyscale": "B♭ major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A gentle bossa nova-inspired arrangement carried by an intricate nylon-string guitar playing arpeggiated chords with a classic 'la pompe' rhythm pattern. A smooth electric bass provides a warm foundation alongside subtle shaker percussion creating a light, swaying groove. The track features an airy, breathy female vocal singing softly in Japanese, beginning with wordless scatting before settling into its main verse-chorus structure. The song concludes abruptly after the final lyric, followed by a brief instrumental flourish from the full ensemble which then fades out quickly.",
+   "audio": "audio/bossa-nova_female-soft_eerie.mp3"
+  },
+  "bossa-nova_male-tenor_eerie": {
+   "name": "bossa-nova_male-tenor_eerie",
+   "genre": "bossa-nova",
+   "voice": "male-tenor",
+   "mood": "eerie",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Clean male tenor vocal, smooth and warm. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 57.0,
+   "first_audio": 44.5,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "F# minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A warm and intimate bossa nova arrangement featuring an intricately played nylon-string acoustic guitar that weaves through gentle chord progressions with characteristic arpeggios. A smooth, melodic bassline provides a fluid foundation alongside subtle hand percussion like bongos or congas creating a relaxed groove. The lead vocal is male, delivered in a soft, breathy tone singing in Japanese. The track begins with layered 'ooh' harmonies before settling into its verse-chorus structure, punctuated by brief instrumental passages highlighting the expressive guitar work which includes percussive body slaps.",
+   "audio": "audio/bossa-nova_male-tenor_eerie.mp3"
+  },
+  "chiptune_instrumental_eerie": {
+   "name": "chiptune_instrumental_eerie",
+   "genre": "chiptune",
+   "voice": "instrumental",
+   "mood": "eerie",
+   "caption": "Chiptune built from square-wave leads, arpeggios and noise-channel drums. Instrumental, no vocals. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 57.8,
+   "first_audio": 45.7,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 188,
+    "keyscale": "F minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An intense fusion of chiptune and metalcore kicks off with frantic 8-bit synth arpeggios before exploding into an aggressive main section driven by heavily distorted, palm-muted guitars playing tight, syncopated djent-style riffs. A powerful drum machine provides a relentless foundation with rapid-fire double bass patterns. The track is purely instrumental, structured like a video game boss battle theme with distinct sections that trade between crushing guitar-led passages and melodic Nintendocore synth leads. The arrangement features dynamic shifts from full-throttle riffing to brief atmospheric breakdowns where the synths take center stage, culminating in a final burst of energy before ending abruptly on a fading arpeggio.",
+   "audio": "audio/chiptune_instrumental_eerie.mp3"
+  },
+  "chiptune_female-soft_eerie": {
+   "name": "chiptune_female-soft_eerie",
+   "genre": "chiptune",
+   "voice": "female-soft",
+   "mood": "eerie",
+   "caption": "Chiptune built from square-wave leads, arpeggios and noise-channel drums. Soft, airy female vocal, close-miked and intimate. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 61.4,
+   "first_audio": 48.7,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 176,
+    "keyscale": "E♭ minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "The track opens with an intimate, music-box-like arpeggiated synth melody before erupting into a high-energy chiptune and J-rock hybrid arrangement at 0:10. A driving electronic drum beat propels the song forward, supporting layers of bright square-wave synths and fast-paced melodic lines reminiscent of classic video game soundtracks. The clear female vocal enters over this dense digital soundscape, delivering a catchy pop melody typical of anime theme music. The energy intensifies dramatically around 0:47 with powerful chord stabs and soaring vocals leading into a brief but intense instrumental break filled with glitchy fills and rapid-fire synth runs. Following a sudden breakdown that returns to the initial gentle melody for a moment of reflection, the track rebuilds into its most intense section featuring prominent chiptune leads and dynamic synth textures, concluding abruptly after a final energetic burst.",
+   "audio": "audio/chiptune_female-soft_eerie.mp3"
+  },
+  "chiptune_male-tenor_eerie": {
+   "name": "chiptune_male-tenor_eerie",
+   "genre": "chiptune",
+   "voice": "male-tenor",
+   "mood": "eerie",
+   "caption": "Chiptune built from square-wave leads, arpeggios and noise-channel drums. Clean male tenor vocal, smooth and warm. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 61.0,
+   "first_audio": 47.6,
+   "audio_seconds": 29.9,
+   "plan": {
+    "bpm": 176,
+    "keyscale": "E minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "An explosive fusion of J-rock and chiptune, this track launches with a barrage of 8-bit synth arpeggios before erupting into a full-band assault driven by overdriven power-chord guitars and frantic double-bass drumming. A high-energy male vocal delivers an anthemic melody over the dense instrumental wall. The song features complex call-and-response sections between shredding guitar licks and hyperactive synthesizer leads, culminating in a virtuosic solo that blends shredding guitar work with rapid-fire video game-style synth runs. The overall mood is exhilarating, intense, and reminiscent of a final boss battle theme from a Japanese RPG or anime.",
+   "audio": "audio/chiptune_male-tenor_eerie.mp3"
+  },
+  "post-rock_instrumental_eerie": {
+   "name": "post-rock_instrumental_eerie",
+   "genre": "post-rock",
+   "voice": "instrumental",
+   "mood": "eerie",
+   "caption": "Post-rock with long crescendos and layered tremolo-picked guitars. Instrumental, no vocals. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": false,
+   "status": "complete",
+   "seconds": 64.2,
+   "first_audio": 50.6,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 167,
+    "keyscale": "F minor",
+    "timesignature": "6",
+    "duration": 30,
+    "language": "unknown"
+   },
+   "plan_caption": "An instrumental post-rock piece that builds from an atmospheric intro into explosive, high-gain sections. It opens with clean, arpeggiated electric guitars drenched in delay and reverb, creating a spacious soundscape alongside a solid bassline and steady drums. The track erupts at its first chorus with heavily distorted power-chord riffs and crashing cymbals. Following this peak intensity, it drops back to a more contemplative bridge featuring melodic guitar interplay before launching into another powerful section filled with intricate lead guitar fills and driving rhythms. A brief ambient breakdown offers a moment of respite before a final crescendo unleashes a shredding, technical guitar solo over churning rhythms, concluding abruptly on a sustained chord followed by fading amplifier hum.",
+   "audio": "audio/post-rock_instrumental_eerie.mp3"
+  },
+  "post-rock_female-soft_eerie": {
+   "name": "post-rock_female-soft_eerie",
+   "genre": "post-rock",
+   "voice": "female-soft",
+   "mood": "eerie",
+   "caption": "Post-rock with long crescendos and layered tremolo-picked guitars. Soft, airy female vocal, close-miked and intimate. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 65.1,
+   "first_audio": 50.9,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "G minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "The track opens with an atmospheric soundscape built on clean, arpeggiated electric guitars drenched in spacious reverb and delay, creating shimmering textures reminiscent of post-rock or shoegaze. A soft, breathy female vocal enters, delivering lyrics in Japanese with an introspective quality over a steady bassline and subtle drumming. The song abruptly explodes into a powerful chorus where distorted power-chord guitars and forceful drums drive the energy forward; the vocals become more intense and strained to match. Following this peak intensity, the arrangement recedes back into its initial dreamy state for a brief instrumental section before concluding with a final whispered phrase that fades out alongside the lingering guitar notes.",
+   "audio": "audio/post-rock_female-soft_eerie.mp3"
+  },
+  "post-rock_male-tenor_eerie": {
+   "name": "post-rock_male-tenor_eerie",
+   "genre": "post-rock",
+   "voice": "male-tenor",
+   "mood": "eerie",
+   "caption": "Post-rock with long crescendos and layered tremolo-picked guitars. Clean male tenor vocal, smooth and warm. Eerie and unsettling, with dissonant intervals, sudden silences and a hollow, haunted atmosphere.",
+   "lyrics": true,
+   "status": "complete",
+   "seconds": 66.1,
+   "first_audio": 51.9,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 158,
+    "keyscale": "E minor",
+    "timesignature": "4",
+    "duration": 30,
+    "language": "ja"
+   },
+   "plan_caption": "The track opens with an atmospheric soundscape built on clean electric guitars drenched in spacious reverb and delay, creating a melancholic, ambient rock feel reminiscent of post-rock or shoegaze. A soft, breathy male vocal enters with a gentle delivery over arpeggiated guitar lines. The song employs a dramatic dynamic shift at its midpoint, exploding into a powerful chorus where heavily distorted power-chord guitars and crashing cymbals drive the energy forward. The vocals intensify to match the surge in distortion. Following this peak, the track collapses back into a quiet interlude before launching into another intense instrumental section characterized by driving rhythms and layered guitar textures, concluding abruptly after a final burst of noise fades out.",
+   "audio": "audio/post-rock_male-tenor_eerie.mp3"
+  }
+ }
+}

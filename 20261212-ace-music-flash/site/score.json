@@ -1,0 +1,957 @@
+{
+ "settings": {
+  "model": "ACE-Music/ACE-Music-V1-Flash",
+  "code_commit": "54cc0996633b726a1d01c7cec9e05816ef9b758e",
+  "backend": "mlx",
+  "lm_precision": "BF16",
+  "drafter": false,
+  "sampler": "ab3, 15 steps",
+  "machine": "Apple M1 Max, 32 GB",
+  "seed": 42,
+  "duration": 30.0,
+  "tempo": 100,
+  "melody": "Twinkle, Twinkle, Little Star",
+  "scores": {
+   "original": "X:1\nT:Twinkle, Twinkle, Little Star\nM:4/4\nL:1/16\nQ:1/4=100\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\n\"C\"c4c4g4g4|\"F\"a4a4\"C\"g8|\"F\"f4f4\"C\"e4e4|\"G\"d4d4\"C\"c8|\nV: Ins\nZ4|\nV: Vocal\n\"C\"g4g4\"F\"f4f4|\"C\"e4e4\"G\"d8|\"C\"g4g4\"F\"f4f4|\"C\"e4e4\"G\"d8|\nV: Ins\nZ4|\nV: Vocal\n\"C\"c4c4g4g4|\"F\"a4a4\"C\"g8|\"F\"f4f4\"C\"e4e4|\"G\"d4d4\"C\"c8|\nV: Ins\nZ4|\n",
+   "canon": "X:1\nT:Twinkle, Twinkle, Little Star\nM:4/4\nL:1/16\nQ:1/4=100\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\n\"C\"c4c4\"G\"g4g4|\"Am\"a4a4\"Em\"g8|\"F\"f4f4\"C\"e4e4|\"F\"d4d4\"G\"c8|\nV: Ins\nZ4|\nV: Vocal\n\"C\"g4g4\"G\"f4f4|\"Am\"e4e4\"Em\"d8|\"F\"g4g4\"C\"f4f4|\"F\"e4e4\"G\"d8|\nV: Ins\nZ4|\nV: Vocal\n\"C\"c4c4\"G\"g4g4|\"Am\"a4a4\"Em\"g8|\"F\"f4f4\"C\"e4e4|\"G\"d4d4\"C\"c8|\nV: Ins\nZ4|\n",
+   "oudou": "X:1\nT:Twinkle, Twinkle, Little Star\nM:4/4\nL:1/16\nQ:1/4=100\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\n\"F\"c4c4\"G\"g4g4|\"Em\"a4a4\"Am\"g8|\"F\"f4f4\"G\"e4e4|\"Em\"d4d4\"Am\"c8|\nV: Ins\nZ4|\nV: Vocal\n\"F\"g4g4\"G\"f4f4|\"Em\"e4e4\"Am\"d8|\"F\"g4g4\"G\"f4f4|\"Em\"e4e4\"Am\"d8|\nV: Ins\nZ4|\nV: Vocal\n\"F\"c4c4\"G\"g4g4|\"Em\"a4a4\"Am\"g8|\"F\"f4f4\"G\"e4e4|\"G\"d4d4\"C\"c8|\nV: Ins\nZ4|\n",
+   "komuro": "X:1\nT:Twinkle, Twinkle, Little Star\nM:4/4\nL:1/16\nQ:1/4=100\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\n\"Am\"c4c4g4g4|\"F\"a4a4g8|\"G\"f4f4e4e4|\"C\"d4d4c8|\nV: Ins\nZ4|\nV: Vocal\n\"Am\"g4g4f4f4|\"F\"e4e4d8|\"G\"g4g4f4f4|\"C\"e4e4d8|\nV: Ins\nZ4|\nV: Vocal\n\"Am\"c4c4g4g4|\"F\"a4a4g8|\"G\"f4f4e4e4|\"C\"d4d4c8|\nV: Ins\nZ4|\n",
+   "marunouchi": "X:1\nT:Twinkle, Twinkle, Little Star\nM:4/4\nL:1/16\nQ:1/4=100\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\n\"Fmaj7\"c4c4g4g4|\"E7\"a4a4g8|\"Am7\"f4f4e4e4|\"Gm7\"d4d4\"C7\"c8|\nV: Ins\nZ4|\nV: Vocal\n\"Fmaj7\"g4g4f4f4|\"E7\"e4e4d8|\"Am7\"g4g4f4f4|\"Gm7\"e4e4\"C7\"d8|\nV: Ins\nZ4|\nV: Vocal\n\"Fmaj7\"c4c4g4g4|\"E7\"a4a4g8|\"Am7\"f4f4e4e4|\"Gm7\"d4d4\"C7\"c8|\nV: Ins\nZ4|\n",
+   "jazz": "X:1\nT:Twinkle, Twinkle, Little Star\nM:4/4\nL:1/16\nQ:1/4=100\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% verse\nV: Vocal\n\"Cmaj7\"c4c4\"Am7\"g4g4|\"Dm7\"a4a4\"G7\"g8|\"Dm7\"f4f4\"Cmaj7\"e4e4|\"G7\"d4d4\"C6\"c8|\nV: Ins\nZ4|\nV: Vocal\n\"Em7\"g4g4\"Dm7\"f4f4|\"Cmaj7\"e4e4\"D7\"d8|\"Em7\"g4g4\"Dm7\"f4f4|\"Cmaj7\"e4e4\"G7\"d8|\nV: Ins\nZ4|\nV: Vocal\n\"Cmaj7\"c4c4\"A7\"g4g4|\"Dm7\"a4a4\"G7\"g8|\"Fmaj7\"f4f4\"Em7\"e4e4|\"G7\"d4d4\"C6\"c8|\nV: Ins\nZ4|\n"
+  },
+  "voice": "Soft, airy female vocal, close-miked and intimate",
+  "lyrics": "[Verse]\nTwinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.\nTwinkle, twinkle, little star,\nHow I wonder what you are!\n"
+ },
+ "axes": {
+  "chords": [
+   {
+    "key": "original",
+    "text": null
+   },
+   {
+    "key": "canon",
+    "text": null
+   },
+   {
+    "key": "oudou",
+    "text": null
+   },
+   {
+    "key": "komuro",
+    "text": null
+   },
+   {
+    "key": "marunouchi",
+    "text": null
+   },
+   {
+    "key": "jazz",
+    "text": null
+   }
+  ],
+  "style": [
+   {
+    "key": "city-pop",
+    "text": "1980s Japanese city pop with a groovy, polished band sound"
+   },
+   {
+    "key": "bossa-nova",
+    "text": "Bossa nova with a gentle syncopated nylon-string groove"
+   },
+   {
+    "key": "chiptune",
+    "text": "Energetic 8-bit video game chiptune with bright square-wave leads, rapid arpeggios and crunchy noise-channel drums"
+   },
+   {
+    "key": "heavy-metal",
+    "text": "Heavy metal with chugging distorted guitars and double-kick drums"
+   },
+   {
+    "key": "reggae",
+    "text": "Roots reggae with offbeat guitar skanks and a deep, laid-back bassline"
+   },
+   {
+    "key": "orchestral",
+    "text": "Cinematic orchestral score with sweeping strings, brass and timpani"
+   },
+   {
+    "key": "honky-tonk",
+    "text": "Classic honky tonk country with a shuffling two-step rhythm"
+   },
+   {
+    "key": "drum-and-bass",
+    "text": "Hard-hitting drum and bass with frantic double-time breakbeats, a growling reese bassline and dark synth stabs"
+   }
+  ]
+ },
+ "captionAxes": [
+  "style"
+ ],
+ "captionFixed": "Soft, airy female vocal, close-miked and intimate",
+ "tracks": {
+  "original_city-pop": {
+   "name": "original_city-pop",
+   "chords": "original",
+   "style": "city-pop",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 58,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A quintessential 80s synth-pop track driven by a punchy drum machine with heavy gated reverb on the snare and an active, sequenced FM synth bassline. Bright digital synthesizer chords and stabs create a vibrant harmonic landscape, while layered female vocals deliver a catchy melody in English before transitioning into a brief, whispered phrase at the end. The production is clean yet distinctly retro, capturing a nostalgic, upbeat, and dreamy new wave atmosphere from the very beginning.",
+   "audio": "audio/score/original_city-pop.mp3"
+  },
+  "original_bossa-nova": {
+   "name": "original_bossa-nova",
+   "chords": "original",
+   "style": "bossa-nova",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 59.1,
+   "audio_seconds": 29.3,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A gentle bossa nova-inspired arrangement featuring a nylon-string acoustic guitar playing warm chords over light shakers and subtle hand percussion. A soft female vocal delivers an ethereal melody with layered harmonies that float on airy reverb. The track maintains a dreamy and soothing atmosphere throughout its short duration before concluding abruptly with a surprising, dissonant synth chord.",
+   "audio": "audio/score/original_bossa-nova.mp3"
+  },
+  "original_honky-tonk": {
+   "name": "original_honky-tonk",
+   "chords": "original",
+   "style": "honky-tonk",
+   "caption": "Classic honky tonk country with a shuffling two-step rhythm. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 55.1,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A bright and whimsical country-western track driven by a twangy electric guitar playing classic rockabilly licks with prominent string bends. A clear female lead vocal delivers an uplifting melody over a steady rhythm section of bass and drums that provides a shuffle groove. The arrangement features two distinct instrumental breaks showcasing virtuosic 'chicken pickin'' style guitar solos, reinforcing the song's joyful and vintage western swing character before ending on a final chordal flourish.",
+   "audio": "audio/score/original_honky-tonk.mp3"
+  },
+  "original_heavy-metal": {
+   "name": "original_heavy-metal",
+   "chords": "original",
+   "style": "heavy-metal",
+   "caption": "Heavy metal with chugging distorted guitars and double-kick drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 61.1,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an atmospheric intro featuring clean electric guitars playing arpeggiated chords drenched in delay and reverb, creating a spacious soundscape for a breathy, ethereal female vocal melody. At 0:18, the song abruptly transitions into a high-energy metalcore assault, driven by heavily distorted power-chord guitar riffs, aggressive drumming with prominent double-kick patterns, and intense screamed vocals layered over the initial melodic singing. The dynamic shifts again at the end, returning to a softer section where whispered vocals float over ambient textures before concluding on a sustained synth pad that fades out.",
+   "audio": "audio/score/original_heavy-metal.mp3"
+  },
+  "original_reggae": {
+   "name": "original_reggae",
+   "chords": "original",
+   "style": "reggae",
+   "caption": "Roots reggae with offbeat guitar skanks and a deep, laid-back bassline. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 66.9,
+   "audio_seconds": 29.7,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A classic reggae track built on an infectious one-drop drum groove with prominent rimshots soaked in spring reverb. A clean electric guitar plays tight upstroke 'skank' chords alongside a warm organ providing harmonic padding. The bassline is round and melodic, driving the song's steady rhythm. A soulful female lead vocal glides over the top, delivering a romantic and sweet melody supported by airy backing harmonies that echo key phrases. The production has a vintage feel, utilizing spacious dub effects to create depth and atmosphere before ending abruptly after a final echoed vocal phrase fades into silence.",
+   "audio": "audio/score/original_reggae.mp3"
+  },
+  "original_orchestral": {
+   "name": "original_orchestral",
+   "chords": "original",
+   "style": "orchestral",
+   "caption": "Cinematic orchestral score with sweeping strings, brass and timpani. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 66.5,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A delicate music box-like synth melody opens into an ethereal soundscape led by layered female vocal harmonies singing wordless 'oohs' and 'aahs'. The lead female vocal enters with a clear, gentle delivery over subtle string pads. A dramatic shift occurs at 0:37 when powerful cinematic percussion—punchy toms and cymbals—drives the track forward as lush orchestral strings swell underneath. The arrangement builds to an epic climax featuring soaring choir vocals before ending on a final, resonant chord that fades back into silence.",
+   "audio": "audio/score/original_orchestral.mp3"
+  },
+  "canon_city-pop": {
+   "name": "canon_city-pop",
+   "chords": "canon",
+   "style": "city-pop",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 62.6,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A quintessential 80s synth-pop track driven by a punchy drum machine with heavy gated reverb on the snare and an active, sequenced FM synth bassline. Bright digital synthesizer chords and stabs create a vibrant harmonic landscape, while layered female vocals deliver a catchy melody in English before transitioning into a brief, whispered phrase at the end. The production is clean yet distinctly retro, capturing a nostalgic, upbeat, and dreamy new wave atmosphere from the very beginning.",
+   "audio": "audio/score/canon_city-pop.mp3"
+  },
+  "canon_bossa-nova": {
+   "name": "canon_bossa-nova",
+   "chords": "canon",
+   "style": "bossa-nova",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 59.7,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A gentle bossa nova-inspired arrangement featuring a nylon-string acoustic guitar playing warm chords over light shakers and subtle hand percussion. A soft female vocal delivers an ethereal melody with layered harmonies that float on airy reverb. The track maintains a dreamy and soothing atmosphere throughout its short duration before concluding abruptly with a surprising, dissonant synth chord.",
+   "audio": "audio/score/canon_bossa-nova.mp3"
+  },
+  "canon_heavy-metal": {
+   "name": "canon_heavy-metal",
+   "chords": "canon",
+   "style": "heavy-metal",
+   "caption": "Heavy metal with chugging distorted guitars and double-kick drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 59,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an atmospheric intro featuring clean electric guitars playing arpeggiated chords drenched in delay and reverb, creating a spacious soundscape for a breathy, ethereal female vocal melody. At 0:18, the song abruptly transitions into a high-energy metalcore assault, driven by heavily distorted power-chord guitar riffs, aggressive drumming with prominent double-kick patterns, and intense screamed vocals layered over the initial melodic singing. The dynamic shifts again at the end, returning to a softer section where whispered vocals float over ambient textures before concluding on a sustained synth pad that fades out.",
+   "audio": "audio/score/canon_heavy-metal.mp3"
+  },
+  "canon_reggae": {
+   "name": "canon_reggae",
+   "chords": "canon",
+   "style": "reggae",
+   "caption": "Roots reggae with offbeat guitar skanks and a deep, laid-back bassline. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 60.7,
+   "audio_seconds": 29.9,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A classic reggae track built on an infectious one-drop drum groove with prominent rimshots soaked in spring reverb. A clean electric guitar plays tight upstroke 'skank' chords alongside a warm organ providing harmonic padding. The bassline is round and melodic, driving the song's steady rhythm. A soulful female lead vocal glides over the top, delivering a romantic and sweet melody supported by airy backing harmonies that echo key phrases. The production has a vintage feel, utilizing spacious dub effects to create depth and atmosphere before ending abruptly after a final echoed vocal phrase fades into silence.",
+   "audio": "audio/score/canon_reggae.mp3"
+  },
+  "canon_orchestral": {
+   "name": "canon_orchestral",
+   "chords": "canon",
+   "style": "orchestral",
+   "caption": "Cinematic orchestral score with sweeping strings, brass and timpani. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 64.1,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A delicate music box-like synth melody opens into an ethereal soundscape led by layered female vocal harmonies singing wordless 'oohs' and 'aahs'. The lead female vocal enters with a clear, gentle delivery over subtle string pads. A dramatic shift occurs at 0:37 when powerful cinematic percussion—punchy toms and cymbals—drives the track forward as lush orchestral strings swell underneath. The arrangement builds to an epic climax featuring soaring choir vocals before ending on a final, resonant chord that fades back into silence.",
+   "audio": "audio/score/canon_orchestral.mp3"
+  },
+  "canon_honky-tonk": {
+   "name": "canon_honky-tonk",
+   "chords": "canon",
+   "style": "honky-tonk",
+   "caption": "Classic honky tonk country with a shuffling two-step rhythm. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 73.5,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A bright and whimsical country-western track driven by a twangy electric guitar playing classic rockabilly licks with prominent string bends. A clear female lead vocal delivers an uplifting melody over a steady rhythm section of bass and drums that provides a shuffle groove. The arrangement features two distinct instrumental breaks showcasing virtuosic 'chicken pickin'' style guitar solos, reinforcing the song's joyful and vintage western swing character before ending on a final chordal flourish.",
+   "audio": "audio/score/canon_honky-tonk.mp3"
+  },
+  "oudou_city-pop": {
+   "name": "oudou_city-pop",
+   "chords": "oudou",
+   "style": "city-pop",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 67.1,
+   "audio_seconds": 29.9,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A quintessential 80s synth-pop track driven by a punchy drum machine with heavy gated reverb on the snare and an active, sequenced FM synth bassline. Bright digital synthesizer chords and stabs create a vibrant harmonic landscape, while layered female vocals deliver a catchy melody in English before transitioning into a brief, whispered phrase at the end. The production is clean yet distinctly retro, capturing a nostalgic, upbeat, and dreamy new wave atmosphere from the very beginning.",
+   "audio": "audio/score/oudou_city-pop.mp3"
+  },
+  "oudou_bossa-nova": {
+   "name": "oudou_bossa-nova",
+   "chords": "oudou",
+   "style": "bossa-nova",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 67.4,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A gentle bossa nova-inspired arrangement featuring a nylon-string acoustic guitar playing warm chords over light shakers and subtle hand percussion. A soft female vocal delivers an ethereal melody with layered harmonies that float on airy reverb. The track maintains a dreamy and soothing atmosphere throughout its short duration before concluding abruptly with a surprising, dissonant synth chord.",
+   "audio": "audio/score/oudou_bossa-nova.mp3"
+  },
+  "oudou_heavy-metal": {
+   "name": "oudou_heavy-metal",
+   "chords": "oudou",
+   "style": "heavy-metal",
+   "caption": "Heavy metal with chugging distorted guitars and double-kick drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 74,
+   "audio_seconds": 29.3,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an atmospheric intro featuring clean electric guitars playing arpeggiated chords drenched in delay and reverb, creating a spacious soundscape for a breathy, ethereal female vocal melody. At 0:18, the song abruptly transitions into a high-energy metalcore assault, driven by heavily distorted power-chord guitar riffs, aggressive drumming with prominent double-kick patterns, and intense screamed vocals layered over the initial melodic singing. The dynamic shifts again at the end, returning to a softer section where whispered vocals float over ambient textures before concluding on a sustained synth pad that fades out.",
+   "audio": "audio/score/oudou_heavy-metal.mp3"
+  },
+  "oudou_reggae": {
+   "name": "oudou_reggae",
+   "chords": "oudou",
+   "style": "reggae",
+   "caption": "Roots reggae with offbeat guitar skanks and a deep, laid-back bassline. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 78.3,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A classic reggae track built on an infectious one-drop drum groove with prominent rimshots soaked in spring reverb. A clean electric guitar plays tight upstroke 'skank' chords alongside a warm organ providing harmonic padding. The bassline is round and melodic, driving the song's steady rhythm. A soulful female lead vocal glides over the top, delivering a romantic and sweet melody supported by airy backing harmonies that echo key phrases. The production has a vintage feel, utilizing spacious dub effects to create depth and atmosphere before ending abruptly after a final echoed vocal phrase fades into silence.",
+   "audio": "audio/score/oudou_reggae.mp3"
+  },
+  "oudou_orchestral": {
+   "name": "oudou_orchestral",
+   "chords": "oudou",
+   "style": "orchestral",
+   "caption": "Cinematic orchestral score with sweeping strings, brass and timpani. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 69.6,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A delicate music box-like synth melody opens into an ethereal soundscape led by layered female vocal harmonies singing wordless 'oohs' and 'aahs'. The lead female vocal enters with a clear, gentle delivery over subtle string pads. A dramatic shift occurs at 0:37 when powerful cinematic percussion—punchy toms and cymbals—drives the track forward as lush orchestral strings swell underneath. The arrangement builds to an epic climax featuring soaring choir vocals before ending on a final, resonant chord that fades back into silence.",
+   "audio": "audio/score/oudou_orchestral.mp3"
+  },
+  "oudou_honky-tonk": {
+   "name": "oudou_honky-tonk",
+   "chords": "oudou",
+   "style": "honky-tonk",
+   "caption": "Classic honky tonk country with a shuffling two-step rhythm. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 66.8,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A bright and whimsical country-western track driven by a twangy electric guitar playing classic rockabilly licks with prominent string bends. A clear female lead vocal delivers an uplifting melody over a steady rhythm section of bass and drums that provides a shuffle groove. The arrangement features two distinct instrumental breaks showcasing virtuosic 'chicken pickin'' style guitar solos, reinforcing the song's joyful and vintage western swing character before ending on a final chordal flourish.",
+   "audio": "audio/score/oudou_honky-tonk.mp3"
+  },
+  "komuro_city-pop": {
+   "name": "komuro_city-pop",
+   "chords": "komuro",
+   "style": "city-pop",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 65.2,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A quintessential 80s synth-pop track driven by a punchy drum machine with heavy gated reverb on the snare and an active, sequenced FM synth bassline. Bright digital synthesizer chords and stabs create a vibrant harmonic landscape, while layered female vocals deliver a catchy melody in English before transitioning into a brief, whispered phrase at the end. The production is clean yet distinctly retro, capturing a nostalgic, upbeat, and dreamy new wave atmosphere from the very beginning.",
+   "audio": "audio/score/komuro_city-pop.mp3"
+  },
+  "komuro_bossa-nova": {
+   "name": "komuro_bossa-nova",
+   "chords": "komuro",
+   "style": "bossa-nova",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 63.3,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A gentle bossa nova-inspired arrangement featuring a nylon-string acoustic guitar playing warm chords over light shakers and subtle hand percussion. A soft female vocal delivers an ethereal melody with layered harmonies that float on airy reverb. The track maintains a dreamy and soothing atmosphere throughout its short duration before concluding abruptly with a surprising, dissonant synth chord.",
+   "audio": "audio/score/komuro_bossa-nova.mp3"
+  },
+  "komuro_heavy-metal": {
+   "name": "komuro_heavy-metal",
+   "chords": "komuro",
+   "style": "heavy-metal",
+   "caption": "Heavy metal with chugging distorted guitars and double-kick drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 63,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an atmospheric intro featuring clean electric guitars playing arpeggiated chords drenched in delay and reverb, creating a spacious soundscape for a breathy, ethereal female vocal melody. At 0:18, the song abruptly transitions into a high-energy metalcore assault, driven by heavily distorted power-chord guitar riffs, aggressive drumming with prominent double-kick patterns, and intense screamed vocals layered over the initial melodic singing. The dynamic shifts again at the end, returning to a softer section where whispered vocals float over ambient textures before concluding on a sustained synth pad that fades out.",
+   "audio": "audio/score/komuro_heavy-metal.mp3"
+  },
+  "komuro_reggae": {
+   "name": "komuro_reggae",
+   "chords": "komuro",
+   "style": "reggae",
+   "caption": "Roots reggae with offbeat guitar skanks and a deep, laid-back bassline. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 58.9,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A classic reggae track built on an infectious one-drop drum groove with prominent rimshots soaked in spring reverb. A clean electric guitar plays tight upstroke 'skank' chords alongside a warm organ providing harmonic padding. The bassline is round and melodic, driving the song's steady rhythm. A soulful female lead vocal glides over the top, delivering a romantic and sweet melody supported by airy backing harmonies that echo key phrases. The production has a vintage feel, utilizing spacious dub effects to create depth and atmosphere before ending abruptly after a final echoed vocal phrase fades into silence.",
+   "audio": "audio/score/komuro_reggae.mp3"
+  },
+  "komuro_orchestral": {
+   "name": "komuro_orchestral",
+   "chords": "komuro",
+   "style": "orchestral",
+   "caption": "Cinematic orchestral score with sweeping strings, brass and timpani. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 58.4,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A delicate music box-like synth melody opens into an ethereal soundscape led by layered female vocal harmonies singing wordless 'oohs' and 'aahs'. The lead female vocal enters with a clear, gentle delivery over subtle string pads. A dramatic shift occurs at 0:37 when powerful cinematic percussion—punchy toms and cymbals—drives the track forward as lush orchestral strings swell underneath. The arrangement builds to an epic climax featuring soaring choir vocals before ending on a final, resonant chord that fades back into silence.",
+   "audio": "audio/score/komuro_orchestral.mp3"
+  },
+  "komuro_honky-tonk": {
+   "name": "komuro_honky-tonk",
+   "chords": "komuro",
+   "style": "honky-tonk",
+   "caption": "Classic honky tonk country with a shuffling two-step rhythm. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 55.7,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A bright and whimsical country-western track driven by a twangy electric guitar playing classic rockabilly licks with prominent string bends. A clear female lead vocal delivers an uplifting melody over a steady rhythm section of bass and drums that provides a shuffle groove. The arrangement features two distinct instrumental breaks showcasing virtuosic 'chicken pickin'' style guitar solos, reinforcing the song's joyful and vintage western swing character before ending on a final chordal flourish.",
+   "audio": "audio/score/komuro_honky-tonk.mp3"
+  },
+  "marunouchi_city-pop": {
+   "name": "marunouchi_city-pop",
+   "chords": "marunouchi",
+   "style": "city-pop",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 47.9,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A quintessential 80s synth-pop track driven by a punchy drum machine with heavy gated reverb on the snare and an active, sequenced FM synth bassline. Bright digital synthesizer chords and stabs create a vibrant harmonic landscape, while layered female vocals deliver a catchy melody in English before transitioning into a brief, whispered phrase at the end. The production is clean yet distinctly retro, capturing a nostalgic, upbeat, and dreamy new wave atmosphere from the very beginning.",
+   "audio": "audio/score/marunouchi_city-pop.mp3"
+  },
+  "marunouchi_bossa-nova": {
+   "name": "marunouchi_bossa-nova",
+   "chords": "marunouchi",
+   "style": "bossa-nova",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 46.7,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A gentle bossa nova-inspired arrangement featuring a nylon-string acoustic guitar playing warm chords over light shakers and subtle hand percussion. A soft female vocal delivers an ethereal melody with layered harmonies that float on airy reverb. The track maintains a dreamy and soothing atmosphere throughout its short duration before concluding abruptly with a surprising, dissonant synth chord.",
+   "audio": "audio/score/marunouchi_bossa-nova.mp3"
+  },
+  "marunouchi_heavy-metal": {
+   "name": "marunouchi_heavy-metal",
+   "chords": "marunouchi",
+   "style": "heavy-metal",
+   "caption": "Heavy metal with chugging distorted guitars and double-kick drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 47.6,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an atmospheric intro featuring clean electric guitars playing arpeggiated chords drenched in delay and reverb, creating a spacious soundscape for a breathy, ethereal female vocal melody. At 0:18, the song abruptly transitions into a high-energy metalcore assault, driven by heavily distorted power-chord guitar riffs, aggressive drumming with prominent double-kick patterns, and intense screamed vocals layered over the initial melodic singing. The dynamic shifts again at the end, returning to a softer section where whispered vocals float over ambient textures before concluding on a sustained synth pad that fades out.",
+   "audio": "audio/score/marunouchi_heavy-metal.mp3"
+  },
+  "marunouchi_reggae": {
+   "name": "marunouchi_reggae",
+   "chords": "marunouchi",
+   "style": "reggae",
+   "caption": "Roots reggae with offbeat guitar skanks and a deep, laid-back bassline. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 46.4,
+   "audio_seconds": 29.4,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A classic reggae track built on an infectious one-drop drum groove with prominent rimshots soaked in spring reverb. A clean electric guitar plays tight upstroke 'skank' chords alongside a warm organ providing harmonic padding. The bassline is round and melodic, driving the song's steady rhythm. A soulful female lead vocal glides over the top, delivering a romantic and sweet melody supported by airy backing harmonies that echo key phrases. The production has a vintage feel, utilizing spacious dub effects to create depth and atmosphere before ending abruptly after a final echoed vocal phrase fades into silence.",
+   "audio": "audio/score/marunouchi_reggae.mp3"
+  },
+  "marunouchi_orchestral": {
+   "name": "marunouchi_orchestral",
+   "chords": "marunouchi",
+   "style": "orchestral",
+   "caption": "Cinematic orchestral score with sweeping strings, brass and timpani. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 47.1,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A delicate music box-like synth melody opens into an ethereal soundscape led by layered female vocal harmonies singing wordless 'oohs' and 'aahs'. The lead female vocal enters with a clear, gentle delivery over subtle string pads. A dramatic shift occurs at 0:37 when powerful cinematic percussion—punchy toms and cymbals—drives the track forward as lush orchestral strings swell underneath. The arrangement builds to an epic climax featuring soaring choir vocals before ending on a final, resonant chord that fades back into silence.",
+   "audio": "audio/score/marunouchi_orchestral.mp3"
+  },
+  "marunouchi_honky-tonk": {
+   "name": "marunouchi_honky-tonk",
+   "chords": "marunouchi",
+   "style": "honky-tonk",
+   "caption": "Classic honky tonk country with a shuffling two-step rhythm. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 45.7,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A bright and whimsical country-western track driven by a twangy electric guitar playing classic rockabilly licks with prominent string bends. A clear female lead vocal delivers an uplifting melody over a steady rhythm section of bass and drums that provides a shuffle groove. The arrangement features two distinct instrumental breaks showcasing virtuosic 'chicken pickin'' style guitar solos, reinforcing the song's joyful and vintage western swing character before ending on a final chordal flourish.",
+   "audio": "audio/score/marunouchi_honky-tonk.mp3"
+  },
+  "jazz_city-pop": {
+   "name": "jazz_city-pop",
+   "chords": "jazz",
+   "style": "city-pop",
+   "caption": "1980s Japanese city pop with a groovy, polished band sound. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 46,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A quintessential 80s synth-pop track driven by a punchy drum machine with heavy gated reverb on the snare and an active, sequenced FM synth bassline. Bright digital synthesizer chords and stabs create a vibrant harmonic landscape, while layered female vocals deliver a catchy melody in English before transitioning into a brief, whispered phrase at the end. The production is clean yet distinctly retro, capturing a nostalgic, upbeat, and dreamy new wave atmosphere from the very beginning.",
+   "audio": "audio/score/jazz_city-pop.mp3"
+  },
+  "jazz_bossa-nova": {
+   "name": "jazz_bossa-nova",
+   "chords": "jazz",
+   "style": "bossa-nova",
+   "caption": "Bossa nova with a gentle syncopated nylon-string groove. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 44,
+   "audio_seconds": 28.9,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A gentle bossa nova-inspired arrangement featuring a nylon-string acoustic guitar playing warm chords over light shakers and subtle hand percussion. A soft female vocal delivers an ethereal melody with layered harmonies that float on airy reverb. The track maintains a dreamy and soothing atmosphere throughout its short duration before concluding abruptly with a surprising, dissonant synth chord.",
+   "audio": "audio/score/jazz_bossa-nova.mp3"
+  },
+  "jazz_heavy-metal": {
+   "name": "jazz_heavy-metal",
+   "chords": "jazz",
+   "style": "heavy-metal",
+   "caption": "Heavy metal with chugging distorted guitars and double-kick drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 45.7,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an atmospheric intro featuring clean electric guitars playing arpeggiated chords drenched in delay and reverb, creating a spacious soundscape for a breathy, ethereal female vocal melody. At 0:18, the song abruptly transitions into a high-energy metalcore assault, driven by heavily distorted power-chord guitar riffs, aggressive drumming with prominent double-kick patterns, and intense screamed vocals layered over the initial melodic singing. The dynamic shifts again at the end, returning to a softer section where whispered vocals float over ambient textures before concluding on a sustained synth pad that fades out.",
+   "audio": "audio/score/jazz_heavy-metal.mp3"
+  },
+  "jazz_reggae": {
+   "name": "jazz_reggae",
+   "chords": "jazz",
+   "style": "reggae",
+   "caption": "Roots reggae with offbeat guitar skanks and a deep, laid-back bassline. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 46.1,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A classic reggae track built on an infectious one-drop drum groove with prominent rimshots soaked in spring reverb. A clean electric guitar plays tight upstroke 'skank' chords alongside a warm organ providing harmonic padding. The bassline is round and melodic, driving the song's steady rhythm. A soulful female lead vocal glides over the top, delivering a romantic and sweet melody supported by airy backing harmonies that echo key phrases. The production has a vintage feel, utilizing spacious dub effects to create depth and atmosphere before ending abruptly after a final echoed vocal phrase fades into silence.",
+   "audio": "audio/score/jazz_reggae.mp3"
+  },
+  "jazz_orchestral": {
+   "name": "jazz_orchestral",
+   "chords": "jazz",
+   "style": "orchestral",
+   "caption": "Cinematic orchestral score with sweeping strings, brass and timpani. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 45.6,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A delicate music box-like synth melody opens into an ethereal soundscape led by layered female vocal harmonies singing wordless 'oohs' and 'aahs'. The lead female vocal enters with a clear, gentle delivery over subtle string pads. A dramatic shift occurs at 0:37 when powerful cinematic percussion—punchy toms and cymbals—drives the track forward as lush orchestral strings swell underneath. The arrangement builds to an epic climax featuring soaring choir vocals before ending on a final, resonant chord that fades back into silence.",
+   "audio": "audio/score/jazz_orchestral.mp3"
+  },
+  "jazz_honky-tonk": {
+   "name": "jazz_honky-tonk",
+   "chords": "jazz",
+   "style": "honky-tonk",
+   "caption": "Classic honky tonk country with a shuffling two-step rhythm. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 45.7,
+   "audio_seconds": 30,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A bright and whimsical country-western track driven by a twangy electric guitar playing classic rockabilly licks with prominent string bends. A clear female lead vocal delivers an uplifting melody over a steady rhythm section of bass and drums that provides a shuffle groove. The arrangement features two distinct instrumental breaks showcasing virtuosic 'chicken pickin'' style guitar solos, reinforcing the song's joyful and vintage western swing character before ending on a final chordal flourish.",
+   "audio": "audio/score/jazz_honky-tonk.mp3"
+  },
+  "original_chiptune": {
+   "name": "original_chiptune",
+   "chords": "original",
+   "style": "chiptune",
+   "caption": "Energetic 8-bit video game chiptune with bright square-wave leads, rapid arpeggios and crunchy noise-channel drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 55.1,
+   "audio_seconds": 29.6,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A high-energy chiptune track driven by rapid-fire 8-bit synth arpeggios and punchy electronic drums that create an immediate sense of speed. A bright, youthful female vocal with an anime-like quality delivers a catchy melody over the frenetic digital landscape. The production is clean and compressed, emphasizing the playful yet powerful sound palette characteristic of video game music or kawaii future bass.",
+   "audio": "audio/score/original_chiptune.mp3"
+  },
+  "original_drum-and-bass": {
+   "name": "original_drum-and-bass",
+   "chords": "original",
+   "style": "drum-and-bass",
+   "caption": "Hard-hitting drum and bass with frantic double-time breakbeats, a growling reese bassline and dark synth stabs. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 45.9,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an ethereal atmosphere, featuring breathy female vocals floating over shimmering synth pads drenched in cavernous reverb. A sudden transition at 0:19 unleashes an aggressive hybrid trap drop, driven by a powerful kick drum, sharp snares, and a distorted, growling synth bass that carries a rhythmic motif. The vocal style shifts to a more direct yet still processed delivery before cutting off into a brief breakdown where only the reverberant vocals remain. This leads into another hard-hitting instrumental section characterized by its relentless energy and punchy sound design.",
+   "audio": "audio/score/original_drum-and-bass.mp3"
+  },
+  "canon_chiptune": {
+   "name": "canon_chiptune",
+   "chords": "canon",
+   "style": "chiptune",
+   "caption": "Energetic 8-bit video game chiptune with bright square-wave leads, rapid arpeggios and crunchy noise-channel drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 50.0,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A high-energy chiptune track driven by rapid-fire 8-bit synth arpeggios and punchy electronic drums that create an immediate sense of speed. A bright, youthful female vocal with an anime-like quality delivers a catchy melody over the frenetic digital landscape. The production is clean and compressed, emphasizing the playful yet powerful sound palette characteristic of video game music or kawaii future bass.",
+   "audio": "audio/score/canon_chiptune.mp3"
+  },
+  "canon_drum-and-bass": {
+   "name": "canon_drum-and-bass",
+   "chords": "canon",
+   "style": "drum-and-bass",
+   "caption": "Hard-hitting drum and bass with frantic double-time breakbeats, a growling reese bassline and dark synth stabs. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 53.8,
+   "audio_seconds": 29.4,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an ethereal atmosphere, featuring breathy female vocals floating over shimmering synth pads drenched in cavernous reverb. A sudden transition at 0:19 unleashes an aggressive hybrid trap drop, driven by a powerful kick drum, sharp snares, and a distorted, growling synth bass that carries a rhythmic motif. The vocal style shifts to a more direct yet still processed delivery before cutting off into a brief breakdown where only the reverberant vocals remain. This leads into another hard-hitting instrumental section characterized by its relentless energy and punchy sound design.",
+   "audio": "audio/score/canon_drum-and-bass.mp3"
+  },
+  "oudou_chiptune": {
+   "name": "oudou_chiptune",
+   "chords": "oudou",
+   "style": "chiptune",
+   "caption": "Energetic 8-bit video game chiptune with bright square-wave leads, rapid arpeggios and crunchy noise-channel drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 93.4,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A high-energy chiptune track driven by rapid-fire 8-bit synth arpeggios and punchy electronic drums that create an immediate sense of speed. A bright, youthful female vocal with an anime-like quality delivers a catchy melody over the frenetic digital landscape. The production is clean and compressed, emphasizing the playful yet powerful sound palette characteristic of video game music or kawaii future bass.",
+   "audio": "audio/score/oudou_chiptune.mp3"
+  },
+  "oudou_drum-and-bass": {
+   "name": "oudou_drum-and-bass",
+   "chords": "oudou",
+   "style": "drum-and-bass",
+   "caption": "Hard-hitting drum and bass with frantic double-time breakbeats, a growling reese bassline and dark synth stabs. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 49.6,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an ethereal atmosphere, featuring breathy female vocals floating over shimmering synth pads drenched in cavernous reverb. A sudden transition at 0:19 unleashes an aggressive hybrid trap drop, driven by a powerful kick drum, sharp snares, and a distorted, growling synth bass that carries a rhythmic motif. The vocal style shifts to a more direct yet still processed delivery before cutting off into a brief breakdown where only the reverberant vocals remain. This leads into another hard-hitting instrumental section characterized by its relentless energy and punchy sound design.",
+   "audio": "audio/score/oudou_drum-and-bass.mp3"
+  },
+  "komuro_chiptune": {
+   "name": "komuro_chiptune",
+   "chords": "komuro",
+   "style": "chiptune",
+   "caption": "Energetic 8-bit video game chiptune with bright square-wave leads, rapid arpeggios and crunchy noise-channel drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 46.6,
+   "audio_seconds": 29.1,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A high-energy chiptune track driven by rapid-fire 8-bit synth arpeggios and punchy electronic drums that create an immediate sense of speed. A bright, youthful female vocal with an anime-like quality delivers a catchy melody over the frenetic digital landscape. The production is clean and compressed, emphasizing the playful yet powerful sound palette characteristic of video game music or kawaii future bass.",
+   "audio": "audio/score/komuro_chiptune.mp3"
+  },
+  "komuro_drum-and-bass": {
+   "name": "komuro_drum-and-bass",
+   "chords": "komuro",
+   "style": "drum-and-bass",
+   "caption": "Hard-hitting drum and bass with frantic double-time breakbeats, a growling reese bassline and dark synth stabs. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 48.8,
+   "audio_seconds": 29.9,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an ethereal atmosphere, featuring breathy female vocals floating over shimmering synth pads drenched in cavernous reverb. A sudden transition at 0:19 unleashes an aggressive hybrid trap drop, driven by a powerful kick drum, sharp snares, and a distorted, growling synth bass that carries a rhythmic motif. The vocal style shifts to a more direct yet still processed delivery before cutting off into a brief breakdown where only the reverberant vocals remain. This leads into another hard-hitting instrumental section characterized by its relentless energy and punchy sound design.",
+   "audio": "audio/score/komuro_drum-and-bass.mp3"
+  },
+  "marunouchi_chiptune": {
+   "name": "marunouchi_chiptune",
+   "chords": "marunouchi",
+   "style": "chiptune",
+   "caption": "Energetic 8-bit video game chiptune with bright square-wave leads, rapid arpeggios and crunchy noise-channel drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 53.4,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A high-energy chiptune track driven by rapid-fire 8-bit synth arpeggios and punchy electronic drums that create an immediate sense of speed. A bright, youthful female vocal with an anime-like quality delivers a catchy melody over the frenetic digital landscape. The production is clean and compressed, emphasizing the playful yet powerful sound palette characteristic of video game music or kawaii future bass.",
+   "audio": "audio/score/marunouchi_chiptune.mp3"
+  },
+  "marunouchi_drum-and-bass": {
+   "name": "marunouchi_drum-and-bass",
+   "chords": "marunouchi",
+   "style": "drum-and-bass",
+   "caption": "Hard-hitting drum and bass with frantic double-time breakbeats, a growling reese bassline and dark synth stabs. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 60.8,
+   "audio_seconds": 29.8,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an ethereal atmosphere, featuring breathy female vocals floating over shimmering synth pads drenched in cavernous reverb. A sudden transition at 0:19 unleashes an aggressive hybrid trap drop, driven by a powerful kick drum, sharp snares, and a distorted, growling synth bass that carries a rhythmic motif. The vocal style shifts to a more direct yet still processed delivery before cutting off into a brief breakdown where only the reverberant vocals remain. This leads into another hard-hitting instrumental section characterized by its relentless energy and punchy sound design.",
+   "audio": "audio/score/marunouchi_drum-and-bass.mp3"
+  },
+  "jazz_chiptune": {
+   "name": "jazz_chiptune",
+   "chords": "jazz",
+   "style": "chiptune",
+   "caption": "Energetic 8-bit video game chiptune with bright square-wave leads, rapid arpeggios and crunchy noise-channel drums. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 58.9,
+   "audio_seconds": 30.0,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "A high-energy chiptune track driven by rapid-fire 8-bit synth arpeggios and punchy electronic drums that create an immediate sense of speed. A bright, youthful female vocal with an anime-like quality delivers a catchy melody over the frenetic digital landscape. The production is clean and compressed, emphasizing the playful yet powerful sound palette characteristic of video game music or kawaii future bass.",
+   "audio": "audio/score/jazz_chiptune.mp3"
+  },
+  "jazz_drum-and-bass": {
+   "name": "jazz_drum-and-bass",
+   "chords": "jazz",
+   "style": "drum-and-bass",
+   "caption": "Hard-hitting drum and bass with frantic double-time breakbeats, a growling reese bassline and dark synth stabs. Soft, airy female vocal, close-miked and intimate.",
+   "status": "complete",
+   "seconds": 63.2,
+   "audio_seconds": 29.7,
+   "plan": {
+    "bpm": 100,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 30,
+    "language": null
+   },
+   "plan_caption": "The track opens with an ethereal atmosphere, featuring breathy female vocals floating over shimmering synth pads drenched in cavernous reverb. A sudden transition at 0:19 unleashes an aggressive hybrid trap drop, driven by a powerful kick drum, sharp snares, and a distorted, growling synth bass that carries a rhythmic motif. The vocal style shifts to a more direct yet still processed delivery before cutting off into a brief breakdown where only the reverberant vocals remain. This leads into another hard-hitting instrumental section characterized by its relentless energy and punchy sound design.",
+   "audio": "audio/score/jazz_drum-and-bass.mp3"
+  }
+ }
+}

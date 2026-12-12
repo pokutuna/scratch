@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>きらきら星の楽譜で作る | ACE Music v1 Flash の試聴</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
+  <script type="module" src="score.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <nav class="pages" aria-label="ページ">
+      <a href="index.html">説明文だけで作る</a>
+      <a href="score.html" aria-current="page">きらきら星の楽譜で作る</a>
+    </nav>
+    <h1>きらきら星の楽譜で作る</h1>
+    <p><a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash">ACE Music v1 Flash</a> は、音を作る前に楽譜 (ABC 記法のメロディとコード) を書き、それに従って曲を作ります。ここでは楽譜をモデルに書かせず、きらきら星の楽譜と歌詞を渡しました。メロディ、歌詞、女声の指定は全曲で同じで、コード進行とスタイルだけを切り替えています。シードも全曲で同じです。</p>
+  </header>
+
+  <main>
+    <section class="axes" aria-labelledby="axes-heading">
+      <h2 id="axes-heading" class="visually-hidden">組み合わせ</h2>
+      <div id="axes"></div>
+      <h3>入力した説明文</h3>
+      <p id="caption" class="caption" lang="en"></p>
+    </section>
+
+    <section class="player" aria-label="プレーヤー">
+      <canvas id="visualizer" aria-hidden="true"></canvas>
+      <div class="controls">
+        <button id="play" type="button" class="play" aria-label="再生" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <input id="seek" type="range" min="0" max="30" step="0.01" value="0" aria-label="再生位置" disabled>
+        <span id="time" class="time">0:00 / 0:00</span>
+        <div class="volume">
+          <button id="mute" type="button" class="mute" aria-label="ミュート" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9z"/><path class="icon-sound" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="icon-muted" d="M16 9l6 6M22 9l-6 6"/></svg>
+          </button>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+        </div>
+      </div>
+      <label class="continuous">
+        <input id="continuous" type="checkbox" checked>
+        終わったら次の組み合わせを再生する
+      </label>
+      <p id="missing" class="missing" hidden>この組み合わせはまだ生成していません。</p>
+      <audio id="audio" preload="auto"></audio>
+    </section>
+
+    <section class="track" aria-labelledby="track-heading">
+      <h2 id="track-heading">選んだ曲</h2>
+      <h3>渡した楽譜</h3>
+      <p id="chords-note" class="note"></p>
+      <div id="notation" class="notation"></div>
+      <details class="abc-text">
+        <summary>ABC 記法のテキスト</summary>
+        <pre id="abc" lang="en"></pre>
+      </details>
+
+      <h3>モデルのプラン</h3>
+      <p class="note">言語モデルが音を作る前に書いたプランです。BPM、キー、拍子は楽譜の値がそのまま入ります。</p>
+      <dl id="plan" class="facts"></dl>
+      <p id="plan-caption" class="plan-caption" lang="en"></p>
+
+      <h3>歌詞</h3>
+      <pre id="lyrics" class="lyrics"></pre>
+
+      <h3>生成時間</h3>
+      <dl id="timing" class="facts"></dl>
+    </section>
+
+    <section class="settings" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">共通の設定</h2>
+      <dl id="settings" class="facts"></dl>
+    </section>
+  </main>
+</body>
+</html>
