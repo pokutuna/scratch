@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumo Tabular の決定境界ギャラリー</title>
+<style>
+  :root {
+    --bg: #fbfbfa;
+    --fg: #1d1d1f;
+    --muted: #6b6b70;
+    --line: #e2e2e0;
+    --panel: #fff;
+    --accent: #2f5fb3;
+    --hl: #d6336c;
+    --c0: 47 95 179;
+    --c1: 226 125 52;
+    --c2: 62 150 92;
+    --c3: 150 88 168;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: 0.01em; }
+  h2 { font-size: 19px; margin: 48px 0 8px; }
+  h3 { font-size: 15px; margin: 0 0 6px; }
+  p, li { max-width: 48em; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .note { color: var(--muted); font-size: 13px; }
+  a { color: var(--accent); }
+  code { font-size: 0.9em; background: #efefec; padding: 1px 4px; border-radius: 3px; }
+
+  .controls {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+    padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tabs button {
+    font: inherit; font-size: 14px; padding: 4px 12px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--fg);
+  }
+  .tabs button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: #fff; }
+  .toggles { display: flex; gap: 14px; font-size: 14px; color: var(--muted); }
+  .toggles label { cursor: pointer; }
+
+  /* ギャラリー */
+  .gallery-wrap { overflow-x: auto; margin-top: 16px; }
+  table.gallery { border-collapse: collapse; }
+  table.gallery th { font-size: 13px; font-weight: 600; padding: 4px 6px; text-align: center; white-space: nowrap; }
+  table.gallery th.row-head { text-align: right; padding-right: 12px; color: var(--muted); font-weight: 500; }
+  table.gallery th.row-head button {
+    font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; cursor: pointer; border-radius: 4px;
+  }
+  table.gallery tr.selected th.row-head button { color: var(--fg); font-weight: 700; background: #efefec; }
+  table.gallery td { padding: 4px 6px 12px; vertical-align: top; }
+  .cell canvas {
+    display: block;
+    width: clamp(100px, calc((100vw - 150px) / 6 - 12px), 156px);
+    aspect-ratio: 1;
+    border: 1px solid var(--line); border-radius: 4px; background: var(--panel);
+  }
+  .metrics { font-size: 12px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.4; }
+  .metrics .best { color: var(--fg); font-weight: 700; }
+  .legend { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
+
+  /* 入力 */
+  .io { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(230px, 1fr) minmax(300px, 1.4fr); gap: 16px; margin-top: 12px; }
+  @media (max-width: 1000px) { .io { grid-template-columns: 1fr 1fr; } .io .box:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .io { grid-template-columns: 1fr; } }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; min-width: 0; }
+  .box .note { margin: 6px 0 0; }
+  .table-scroll { max-height: 300px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; }
+  table.data { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.data th, table.data td { padding: 2px 8px; text-align: right; white-space: nowrap; }
+  table.data th { position: sticky; top: 0; background: #f4f4f2; font-weight: 600; }
+  table.data td:first-child, table.data th:first-child { color: var(--muted); text-align: right; }
+  table.data tbody tr:hover, table.data tbody tr.hl { background: #fdeef3; }
+  table.data tr.ellipsis td { text-align: center; color: var(--muted); }
+  pre.code {
+    margin: 0; padding: 10px 12px; background: #1f2124; color: #e8e8e6; border-radius: 4px;
+    font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto;
+  }
+  pre.code .c { color: #8b949e; }
+
+  .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+  .member h3 { display: flex; justify-content: space-between; gap: 8px; }
+  .member h3 .idx { color: var(--muted); font-weight: 500; }
+  .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; min-height: 22px; }
+  .badge { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; background: #efefec; color: #444; }
+  .member .plots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .member canvas { width: 100%; aspect-ratio: 1; display: block; border: 1px solid var(--line); border-radius: 4px; }
+  .member .cap { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+
+  .notes ul { padding-left: 1.2em; }
+  .loading { color: var(--muted); padding: 40px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kumo Tabular の決定境界ギャラリー</h1>
+  <p class="lead">
+    表データの基盤モデル <a href="https://huggingface.co/nvidia/Kumo-Tabular">NVIDIA Kumo Tabular</a> は、ラベル付きの行を「コンテキスト」として渡すだけで、学習せずに新しい行のラベルを予測する。
+    2 次元の合成データで、その予測が平面上にどんな境界を引くかを、LightGBM、SVM、k-NN などと並べて描いた。
+    何をどう渡しているかは、ギャラリーの下の「<a href="#inputs">モデルに渡した入力</a>」で見られる。
+    実際の公開データ (気温、シェアサイクル、タクシーの運賃、野球の球種など) で予測させたものは「<a href="../20261212-kumo-tabular-opendata/">Kumo Tabular で公開データを予測する</a>」にある。
+  </p>
+
+  <div class="controls">
+    <div class="tabs" id="tabs" role="group" aria-label="データセット"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="show-points" checked> コンテキストの点</label>
+      <label><input type="checkbox" id="show-conf" checked> 確信度の濃淡</label>
+    </div>
+  </div>
+
+  <p class="legend" id="legend"></p>
+  <div class="gallery-wrap"><div id="gallery" class="loading">読み込み中…</div></div>
+  <p class="note">行の見出し (20 行など) を押すと、下の「モデルに渡した入力」がその行数に切り替わる。</p>
+
+  <section id="inputs">
+    <h2>モデルに渡した入力</h2>
+    <p>
+      ギャラリーの 1 パネルは、モデルを 1 回呼び出した結果。
+      ラベル付きの点 (コンテキスト) と、予測したい点 (クエリ) を同じ呼び出しで渡し、返ってきたクラス確率で格子を塗っている。
+      表の行にマウスを載せると、ギャラリーと前処理の図でその点が強調される。
+    </p>
+    <div class="tabs" id="size-tabs" role="group" aria-label="コンテキストの行数"></div>
+
+    <div class="io">
+      <div class="box">
+        <h3>① コンテキスト</h3>
+        <div class="table-scroll"><table class="data" id="ctx-table"></table></div>
+        <p class="note" id="ctx-note"></p>
+      </div>
+      <div class="box">
+        <h3>② クエリ</h3>
+        <div class="table-scroll"><table class="data" id="query-table"></table></div>
+        <p class="note" id="query-note"></p>
+      </div>
+      <div class="box">
+        <h3>③ 呼び出し</h3>
+        <pre class="code" id="call"></pre>
+        <p class="note">
+          Kumo Tabular と TabICLv2 はこの形で呼んだ。LightGBM などは同じコンテキストで <code>fit</code> し、同じクエリを <code>predict_proba</code> した。
+          クエリどうしは互いを参照しないので、16,400 行をまとめて渡しても 1 行ずつ渡しても結果は変わらない。
+        </p>
+      </div>
+    </div>
+
+    <h2>モデルの前で行われる前処理</h2>
+    <p>
+      structured-data-models は、コンテキストとクエリをそのままモデルに入れるのではなく、既定の前処理 (recipe) をかけてから渡す。
+      前処理はアンサンブルの 8 メンバーごとに違い、モデルは 8 通りに変形された表をそれぞれ読み、最後に 8 つのクラス確率を平均する。
+    </p>
+    <ul>
+      <li>各列を標準化したあと、メンバーごとに 4 種類の変換 (変換なし、PowerTransform、RobustScale して ±3 で飽和、RankGaussian) を順番に割り当てる。</li>
+      <li>列の並びと符号をランダムに入れ替える。モデルは列を位置で区別するので、x1 と x2 のどちらが列 0 に入るかで見え方が変わる。</li>
+      <li>クラスの番号を巡回的にずらす。どのクラスが 0 番かにモデルが依存しないようにするため。</li>
+      <li>変換のパラメータ (平均、分散、順位など) はコンテキストだけから決め、クエリには同じ変換を当てはめる。</li>
+    </ul>
+    <p class="note">
+      左の図は前処理後のコンテキスト (横軸が列 0、縦軸が列 1、色は元のクラス)。右の図は、元の座標の値 (横軸、ギャラリーの描画範囲) が変換後の値 (縦軸) にどう写るか。
+      下端の目盛りはコンテキストの点の位置。同じ seed で前処理だけを再現して描いた。
+    </p>
+    <div class="members" id="members"></div>
+
+    <h3 style="margin-top:28px">変換を差し替えると</h3>
+    <p>
+      三日月の 20 行で、8 メンバーに割り当てる変換の候補だけを差し替えて、Kumo Tabular (large) の境界を描き直した (<code>scripts/ablation.py</code>)。
+      点線はコンテキストの各軸の最小値と最大値。
+    </p>
+    <img src="images/recipe-ablation.png" alt="既定、RankGaussian を除く、RankGaussian だけ、変換なしだけの 4 通りの決定境界" style="width:100%;max-width:1100px;border:1px solid var(--line);border-radius:4px;background:#fff">
+    <ul>
+      <li>RankGaussian だけにすると、境界は軸に沿った階段になる。RankGaussian は値を順位に置き換えるので、隣り合う 2 点の間はどこでも同じ値に写り、点のない範囲では予測が変わらない。</li>
+      <li>既定の境界の角張りは 8 メンバー中 2 メンバーの RankGaussian から来ていて、RankGaussian を除くと「変換なし」だけのときに近い滑らかな曲線になる。</li>
+      <li>ただし、コンテキストの範囲の外 (点線の外側) に伸びる縦横の筋は、変換なしでも残る。これはモデル自身が列ごとに値を扱う傾向から来ていると思われる。</li>
+    </ul>
+  </section>
+
+  <section class="notes">
+    <h2>見方</h2>
+    <ul>
+      <li>行はコンテキスト (学習データ) の行数、列はモデル。小さいコンテキストは大きいものの先頭の行で、20 行は 100 行に、100 行は 500 行に含まれる。</li>
+      <li>色は予測したクラス、濃さは確信度 (最も高いクラスの確率)。確率が 1/クラス数 のとき白、1 のとき最も濃い。</li>
+      <li>各パネルの下の数字は、同じ分布から別に作った 2,000 点での正解率 (acc) と log loss、予測にかかった秒数。各行で最も良い値を太字にしている。</li>
+    </ul>
+
+    <h2>設定</h2>
+    <ul>
+      <li>Kumo Tabular (large / small) と TabICLv2 は <a href="https://github.com/NVIDIA/structured-data-models">structured-data-models</a> 0.3.0 の既定の前処理で、アンサンブル数 8、seed 0。Apple M1 Max の MPS で動かした。</li>
+      <li>秒数は格子 14,400 点と評価用 2,000 点をまとめて予測した時間。基盤モデルはモデルの読み込みを含まず、ほかのモデルは学習を含む。</li>
+      <li>LightGBM は <code>min_child_samples=5</code> (既定の 20 では 20 行のとき木が分岐しない)、ほかは既定値。SVM (RBF) と k-NN は特徴量を標準化している。</li>
+      <li>ハイパーパラメータの探索はどのモデルもしていない。</li>
+    </ul>
+
+    <h2>気づいたこと</h2>
+    <ul>
+      <li><b>20 行でも元の形に沿った曲線を引く。</b> 三日月、同心円、渦巻きでは、Kumo Tabular は 20 点から三日月の噛み合わせや円を描き、正解率も 6 モデルで最も高いか 2 番目だった。SVM も滑らかだが形を丸くならしてしまい、LightGBM と k-NN は点の近くだけを区切る。</li>
+      <li><b>軸に沿った筋と段差が出る。</b> 点の少ないところで縦横の筋や階段が見える。段差の多くは前処理の RankGaussian から来ていて、変換を差し替えると消える (上の「変換を差し替えると」)。同じライブラリの TabICLv2 は筋がさらに強く、同心円や XOR の 20 行では格子状の模様になった。</li>
+      <li><b>モデルの大きさが効いたのは市松模様。</b> 100 行で large は 0.830、small は 0.742 で、large だけが格子らしい形を描いた。ほかのデータセットでは large と small の差は小さく、渦巻きの 20 行では small のほうが良かった。</li>
+      <li><b>ノイズの多いデータで確率が控えめになる。</b> ラベルを 20% 反転した三日月では、基盤モデルは薄い色 (低い確信度) で塗り、500 行での log loss は 0.53 前後と SVM と同程度だった。LightGBM (0.83) と k-NN (1.19) は反転したラベルに合わせて細かく区切り、確信度を高く出しすぎた。重なりのある 4 クラスでも、100 行以上での log loss は Kumo Tabular large が最も小さかった。</li>
+      <li><b>軸に平行な境界は木が強い。</b> XOR は LightGBM が 100 行で正解率 1.000 になった。Kumo Tabular は 20 行で 0.885、500 行で 0.997。</li>
+      <li><b>予測は重い。</b> 16,400 点の予測に、MPS で large は 30〜60 秒、small は 7〜17 秒かかった。LightGBM などは学習込みで 0.5 秒未満。</li>
+    </ul>
+  </section>
+</main>
+
+<script type="module">
+const css = getComputedStyle(document.documentElement);
+const CLASS_RGB = ["--c0", "--c1", "--c2", "--c3"].map((v) => css.getPropertyValue(v).trim().split(/\s+/).map(Number));
+const HL = css.getPropertyValue("--hl").trim();
+const PANEL_PX = 312; // ギャラリーの canvas の内部解像度 (表示の 2 倍)
+const NUM_TEST = 2000;
+
+const state = { key: null, data: null, inputs: null, size: 20, hover: null, showPoints: true, showConf: true };
+const cache = new Map();
+
+const rgb = (k, a = 1) => `rgb(${CLASS_RGB[k].join(" ")} / ${a})`;
+const fmt = (v, d = 3) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+const el = (tag, props = {}, ...children) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...children);
+  return e;
+};
+
+function decodeGrid(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+// 点を描く。強調する点は最後に大きく描く
+function drawPoints(ctx, pts, labels, toPx, radius, hover) {
+  for (let i = 0; i < pts.length; i++) {
+    if (i === hover) continue;
+    const [px, py] = toPx(pts[i]);
+    ctx.beginPath();
+    ctx.arc(px, py, radius, 0, Math.PI * 2);
+    ctx.fillStyle = rgb(labels[i]);
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(255,255,255,0.9)";
+    ctx.stroke();
+  }
+  if (hover != null && hover < pts.length) {
+    const [px, py] = toPx(pts[hover]);
+    ctx.beginPath();
+    ctx.arc(px, py, radius * 1.9 + 3, 0, Math.PI * 2);
+    ctx.fillStyle = rgb(labels[hover]);
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = HL;
+    ctx.stroke();
+  }
+}
+
+// --- ギャラリー -------------------------------------------------------------
+
+function drawPanel(canvas, panel, n) {
+  const data = state.data;
+  const ctx = canvas.getContext("2d");
+  const g = data.grid;
+  const cells = (panel._cells ??= decodeGrid(panel.grid));
+  const img = new ImageData(g, g);
+  for (let r = 0; r < g; r++) {
+    for (let c = 0; c < g; c++) {
+      const v = cells[r * g + c];
+      const [cr, cg, cb] = CLASS_RGB[v >> 6];
+      const a = state.showConf ? 0.08 + 0.62 * ((v & 63) / 63) : 0.45;
+      // 格子の行 0 は y の最小値なので、画像では下端に置く
+      const i = ((g - 1 - r) * g + c) * 4;
+      img.data[i] = 255 + (cr - 255) * a;
+      img.data[i + 1] = 255 + (cg - 255) * a;
+      img.data[i + 2] = 255 + (cb - 255) * a;
+      img.data[i + 3] = 255;
+    }
+  }
+  const off = new OffscreenCanvas(g, g);
+  off.getContext("2d").putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(off, 0, 0, PANEL_PX, PANEL_PX);
+
+  if (!state.showPoints) return;
+  const [x0, x1, y0, y1] = data.extent;
+  const toPx = ([x, y]) => [((x - x0) / (x1 - x0)) * PANEL_PX, (1 - (y - y0) / (y1 - y0)) * PANEL_PX];
+  const radius = n <= 20 ? 6 : n <= 100 ? 4.5 : 3;
+  const hover = n === state.size ? state.hover : null;
+  drawPoints(ctx, data.points.x.slice(0, n), data.points.y, toPx, radius, hover);
+}
+
+function renderLegend() {
+  const data = state.data;
+  document.getElementById("legend").replaceChildren(
+    `${data.title}、${data.num_classes} クラス: `,
+    ...Array.from({ length: data.num_classes }, (_, k) =>
+      el("span", {}, el("span", { className: "dot", style: `background:${rgb(k)};margin:0 4px 0 8px` }), `クラス ${k}`),
+    ),
+  );
+}
+
+function renderGallery() {
+  const data = state.data;
+  const table = el("table", { className: "gallery" });
+  const head = table.createTHead().insertRow();
+  head.append(el("th"), ...data.models.map((m) => el("th", { textContent: m.label })));
+
+  const body = table.createTBody();
+  for (const n of data.sizes) {
+    const tr = body.insertRow();
+    tr.dataset.size = n;
+    if (n === state.size) tr.className = "selected";
+    const btn = el("button", { textContent: `${n} 行`, title: "この行数の入力を下に表示する" });
+    btn.addEventListener("click", () => {
+      selectSize(n);
+      document.getElementById("inputs").scrollIntoView({ behavior: "smooth" });
+    });
+    tr.append(el("th", { className: "row-head" }, btn));
+
+    const panels = data.models.map((m) => data.panels[`${m.key}/${n}`]);
+    const bestAcc = Math.max(...panels.map((p) => p.acc));
+    const bestLl = Math.min(...panels.map((p) => p.logloss));
+    data.models.forEach((m, j) => {
+      const p = panels[j];
+      const canvas = el("canvas", { width: PANEL_PX, height: PANEL_PX });
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", `${m.label}、${n} 行、正解率 ${p.acc}`);
+      const met = el("div", { className: "metrics" });
+      met.innerHTML =
+        `acc <span class="${p.acc === bestAcc ? "best" : ""}">${p.acc.toFixed(3)}</span> · ` +
+        `logloss <span class="${p.logloss === bestLl ? "best" : ""}">${p.logloss.toFixed(3)}</span><br>` +
+        `${p.seconds < 1 ? p.seconds.toFixed(2) : p.seconds.toFixed(1)} 秒`;
+      tr.insertCell().append(canvas, met);
+      tr.lastChild.className = "cell";
+      canvas._panel = p;
+      canvas._n = n;
+      drawPanel(canvas, p, n);
+    });
+  }
+  const root = document.getElementById("gallery");
+  root.className = "";
+  root.replaceChildren(table);
+}
+
+// 強調する点が変わったときは、選択中の行数のパネルだけ描き直す
+function redrawGalleryRow() {
+  for (const c of document.querySelectorAll(`#gallery tr[data-size="${state.size}"] canvas`)) drawPanel(c, c._panel, c._n);
+}
+
+// --- 入力 -----------------------------------------------------------------
+
+function renderSizeTabs() {
+  const tabs = document.getElementById("size-tabs");
+  tabs.replaceChildren(
+    el("span", { className: "note", textContent: "コンテキストの行数:" }),
+    ...state.data.sizes.map((n) => {
+      const b = el("button", { textContent: `${n} 行` });
+      b.setAttribute("aria-pressed", String(n === state.size));
+      b.addEventListener("click", () => selectSize(n));
+      return b;
+    }),
+  );
+}
+
+function renderContextTable() {
+  const data = state.data;
+  const n = state.size;
+  const table = document.getElementById("ctx-table");
+  const head = el("thead", {}, el("tr", {}, ...["#", "x1", "x2", "target"].map((t) => el("th", { textContent: t }))));
+  const body = el("tbody");
+  for (let i = 0; i < n; i++) {
+    const [x, y] = data.points.x[i];
+    const label = data.points.y[i];
+    const tr = el(
+      "tr",
+      {},
+      el("td", { textContent: i }),
+      el("td", { textContent: fmt(x) }),
+      el("td", { textContent: fmt(y) }),
+      el("td", {}, el("span", { className: "dot", style: `background:${rgb(label)};margin-right:6px` }), String(label)),
+    );
+    tr.addEventListener("mouseenter", () => setHover(i));
+    tr.addEventListener("mouseleave", () => setHover(null));
+    body.append(tr);
+  }
+  table.replaceChildren(head, body);
+  const counts = Array.from({ length: data.num_classes }, (_, k) => data.points.y.slice(0, n).filter((v) => v === k).length);
+  document.getElementById("ctx-note").textContent =
+    `${n} 行 × 3 列。x1、x2 を x_context に、target を y_context に渡す。target はカテゴリとして扱う。クラスごとの行数: ${counts.join(" / ")}`;
+}
+
+function renderQueryTable() {
+  const data = state.data;
+  const [x0, x1, y0, y1] = data.extent;
+  const g = data.grid;
+  const at = (i) => [x0 + ((i % g) / (g - 1)) * (x1 - x0), y0 + (Math.floor(i / g) / (g - 1)) * (y1 - y0)];
+  const rows = [0, 1, 2, 3, null, g - 1, g, null, g * g - 1];
+  const head = el("thead", {}, el("tr", {}, ...["#", "x1", "x2"].map((t) => el("th", { textContent: t }))));
+  const body = el(
+    "tbody",
+    {},
+    ...rows.map((i) =>
+      i == null
+        ? el("tr", { className: "ellipsis" }, el("td", { colSpan: 3, textContent: "⋮" }))
+        : el("tr", {}, el("td", { textContent: i }), ...at(i).map((v) => el("td", { textContent: fmt(v) }))),
+    ),
+    el("tr", { className: "ellipsis" }, el("td", { colSpan: 3, textContent: `+ 評価用 ${NUM_TEST.toLocaleString()} 行` })),
+  );
+  document.getElementById("query-table").replaceChildren(head, body);
+  document.getElementById("query-note").textContent =
+    `描画範囲 x1 ∈ [${x0}, ${x1}]、x2 ∈ [${y0}, ${y1}] を ${g}×${g} に区切った格子 ${(g * g).toLocaleString()} 行と、` +
+    `同じ分布から別に作った評価用の ${NUM_TEST.toLocaleString()} 行。target の列はない。`;
+}
+
+function renderCall() {
+  const n = state.size;
+  const total = state.data.grid ** 2 + NUM_TEST;
+  document.getElementById("call").innerHTML = [
+    `model = sdm.models.KumoTabular(task="classification", size="large")`,
+    `probs = model(`,
+    `    x_context=ctx.drop_columns("target"),  <span class="c"># [${n}, 2]</span>`,
+    `    y_context=ctx[:, "target"],            <span class="c"># [${n}, 1]</span>`,
+    `    x_query=query,                         <span class="c"># [${total.toLocaleString()}, 2]</span>`,
+    `    num_estimators=8,`,
+    `    generator=torch.Generator("mps").manual_seed(0),`,
+    `)  <span class="c"># [${total.toLocaleString()}, ${state.data.num_classes}] クラス確率</span>`,
+  ].join("\n");
+}
+
+function drawScatter(canvas, member, n) {
+  const W = canvas.width;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, W, W);
+  const pts = member.context;
+  const lim = Math.max(2, ...pts.flat().map(Math.abs)) * 1.1;
+  const toPx = ([a, b]) => [((a + lim) / (2 * lim)) * W, (1 - (b + lim) / (2 * lim)) * W];
+  ctx.strokeStyle = "#e6e6e3";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, W);
+  ctx.moveTo(0, W / 2); ctx.lineTo(W, W / 2);
+  ctx.stroke();
+  const radius = n <= 20 ? 6 : n <= 100 ? 4.5 : 3;
+  drawPoints(ctx, pts, state.data.points.y, toPx, radius, state.hover);
+}
+
+function drawCurves(canvas, member) {
+  const W = canvas.width;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, W, W);
+  const [x0, x1, y0, y1] = state.data.extent;
+  const all = [...member.curves.x1, ...member.curves.x2];
+  const lim = Math.max(2, ...all.map(Math.abs)) * 1.1;
+  const py = (v) => (1 - (v + lim) / (2 * lim)) * (W - 24) + 4;
+  ctx.strokeStyle = "#e6e6e3";
+  ctx.beginPath();
+  ctx.moveTo(0, py(0)); ctx.lineTo(W, py(0));
+  ctx.stroke();
+
+  const n = state.size;
+  const axes = [
+    ["x1", x0, x1, 0, "#1d1d1f"],
+    ["x2", y0, y1, 1, "#9a9aa0"],
+  ];
+  for (const [axis, lo, hi, dim, color] of axes) {
+    const curve = member.curves[axis];
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    curve.forEach((v, i) => {
+      const x = (i / (curve.length - 1)) * W;
+      i ? ctx.lineTo(x, py(v)) : ctx.moveTo(x, py(v));
+    });
+    ctx.stroke();
+    // 下端の目盛り: コンテキストの点の、この軸での位置
+    const tickY = dim === 0 ? W - 18 : W - 9;
+    for (let i = 0; i < n; i++) {
+      const v = state.data.points.x[i][dim];
+      const x = ((v - lo) / (hi - lo)) * W;
+      ctx.strokeStyle = i === state.hover ? HL : color;
+      ctx.lineWidth = i === state.hover ? 4 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, tickY); ctx.lineTo(x, tickY + 7);
+      ctx.stroke();
+    }
+  }
+}
+
+function renderMembers() {
+  const root = document.getElementById("members");
+  const members = state.inputs?.[String(state.size)];
+  if (!members) {
+    root.replaceChildren(el("p", { className: "note", textContent: "このデータセットの前処理のデータがない。" }));
+    return;
+  }
+  root.replaceChildren(
+    ...members.map((m, i) => {
+      const badges = [];
+      if (m.mapping.x1.column === 1) badges.push("x1 と x2 の列を入れ替え");
+      for (const a of ["x1", "x2"]) if (m.mapping[a].flipped) badges.push(`${a} の符号を反転`);
+      if (m.label_shift) badges.push(`クラス番号を +${m.label_shift}`);
+      const scatter = el("canvas", { width: 260, height: 260 });
+      const curves = el("canvas", { width: 260, height: 260 });
+      scatter._member = curves._member = m;
+      const box = el(
+        "div",
+        { className: "box member" },
+        el("h3", {}, el("span", { textContent: m.transform }), el("span", { className: "idx", textContent: `メンバー ${i}` })),
+        el("div", { className: "badges" }, ...(badges.length ? badges : ["変形はこの変換だけ"]).map((t) => el("span", { className: "badge", textContent: t }))),
+        el(
+          "div",
+          { className: "plots" },
+          el("div", {}, scatter, el("div", { className: "cap", textContent: "前処理後のコンテキスト" })),
+          el("div", {}, curves, el("div", { className: "cap", innerHTML: "元の値 → 変換後<br><b>━</b> x1 <span style='color:#9a9aa0'><b>━</b> x2</span>" })),
+        ),
+      );
+      drawScatter(scatter, m, state.size);
+      drawCurves(curves, m);
+      return box;
+    }),
+  );
+}
+
+function redrawMembers() {
+  for (const c of document.querySelectorAll("#members canvas")) {
+    const m = c._member;
+    if (c.nextSibling?.textContent === "前処理後のコンテキスト") drawScatter(c, m, state.size);
+    else drawCurves(c, m);
+  }
+}
+
+function setHover(i) {
+  if (state.hover === i) return;
+  state.hover = i;
+  for (const tr of document.querySelectorAll("#ctx-table tbody tr")) tr.classList.remove("hl");
+  if (i != null) document.querySelectorAll("#ctx-table tbody tr")[i]?.classList.add("hl");
+  redrawGalleryRow();
+  redrawMembers();
+}
+
+function renderInputs() {
+  renderSizeTabs();
+  renderContextTable();
+  renderQueryTable();
+  renderCall();
+  renderMembers();
+}
+
+function selectSize(n) {
+  state.size = n;
+  state.hover = null;
+  renderGallery();
+  renderInputs();
+}
+
+// --- データセットの切り替え -----------------------------------------------------
+
+async function load(key) {
+  if (!cache.has(key)) {
+    const [data, inputs] = await Promise.all([
+      fetch(`data/${key}.json`).then((r) => r.json()),
+      fetch(`data/inputs/${key}.json`).then((r) => (r.ok ? r.json() : null)),
+    ]);
+    cache.set(key, { data, inputs });
+  }
+  return cache.get(key);
+}
+
+async function select(key) {
+  state.key = key;
+  for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-pressed", String(b.dataset.key === key));
+  const { data, inputs } = await load(key);
+  if (state.key !== key) return;
+  Object.assign(state, { data, inputs, hover: null });
+  if (!data.sizes.includes(state.size)) state.size = data.sizes[0];
+  history.replaceState(null, "", `#${key}`);
+  renderLegend();
+  renderGallery();
+  renderInputs();
+}
+
+async function main() {
+  const index = await (await fetch("data/index.json")).json();
+  document.getElementById("tabs").append(
+    ...index.map((d) => {
+      const b = el("button", { textContent: d.title });
+      b.dataset.key = d.key;
+      b.addEventListener("click", () => select(d.key));
+      return b;
+    }),
+  );
+  document.getElementById("show-points").addEventListener("change", (e) => {
+    state.showPoints = e.target.checked;
+    renderGallery();
+  });
+  document.getElementById("show-conf").addEventListener("change", (e) => {
+    state.showConf = e.target.checked;
+    renderGallery();
+  });
+  const fromHash = location.hash.slice(1);
+  await select(index.some((d) => d.key === fromHash) ? fromHash : index[0].key);
+}
+
+main();
+</script>
+</body>
+</html>

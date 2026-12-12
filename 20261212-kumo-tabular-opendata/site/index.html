@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumo Tabular で公開データを予測する</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --bg: #fafaf8;
+    --text: #191919;
+    --muted: #666666;
+    --grid: #ececea;
+    --line: #dddddb;
+    --actual: #191919;
+    --kumo: #257de0;
+    --lgbm: #f47230;
+    --aqua: #00b894;
+    --base: #9c9c9c;
+    --pos: #d6453d;
+    --neg: #2f6fd0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.75 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 56px 0 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h2 .no { color: var(--muted); font-weight: 500; margin-right: 6px; }
+  p, li { max-width: 46em; }
+  a { color: var(--kumo); }
+  code { font-size: 0.9em; background: #efefec; padding: 1px 4px; border-radius: 3px; }
+  .lead { color: var(--muted); }
+  .toc { columns: 2; column-gap: 32px; padding-left: 1.2em; }
+  @media (max-width: 640px) { .toc { columns: 1; } }
+  .setup { color: var(--muted); font-size: 14px; margin: 4px 0 12px; }
+  .finding { background: var(--surface); border-left: 3px solid var(--kumo); padding: 8px 14px; margin: 12px 0; max-width: 46em; }
+  .finding p { margin: 4px 0; }
+
+  table.metrics { border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; margin: 8px 0 12px; }
+  table.metrics th, table.metrics td { padding: 3px 14px 3px 0; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  table.metrics th:first-child, table.metrics td:first-child { text-align: left; }
+  table.metrics th { font-weight: 600; color: var(--muted); }
+  table.metrics td.best { font-weight: 700; }
+  .swatch { display: inline-block; width: 14px; height: 3px; vertical-align: 4px; margin-right: 6px; border-radius: 2px; }
+  .swatch.band { height: 10px; vertical-align: -1px; opacity: .25; }
+  .swatch.dash { background: repeating-linear-gradient(90deg, var(--base) 0 4px, transparent 4px 7px) !important; }
+
+  .chart { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 4px 4px; margin: 8px 0; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .chart .title { font-size: 12.5px; fill: var(--text); font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); margin: 4px 0; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .row2 { grid-template-columns: 1fr; } }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tabs button { font: inherit; font-size: 13px; padding: 2px 12px; cursor: pointer; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); }
+  .tabs button[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+  .tip { position: absolute; pointer-events: none; background: rgba(25,25,25,.92); color: #fff; font-size: 12px; line-height: 1.5;
+    padding: 6px 9px; border-radius: 4px; white-space: nowrap; z-index: 5; display: none; font-variant-numeric: tabular-nums; }
+  .tip b { font-weight: 600; }
+  .tip .k { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  .note { color: var(--muted); font-size: 13px; }
+  details { margin: 8px 0; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kumo Tabular で公開データを予測する</h1>
+  <p class="lead">
+    表データの基盤モデル <a href="https://huggingface.co/nvidia/Kumo-Tabular">NVIDIA Kumo Tabular</a> は、正解の付いた行を「コンテキスト」として渡すだけで、学習せずに新しい行を予測する。
+    BigQuery の公開データセットなどから 7 つの予測問題を作り、正解と予測を並べた。比べる相手は、同じコンテキストで学習させた LightGBM。
+    2 次元の合成データでどんな境界を引くかは「<a href="../20261212-kumo-tabular-boundary/">Kumo Tabular の決定境界ギャラリー</a>」で描いた。
+  </p>
+  <ul class="toc" id="toc"></ul>
+  <p class="note">
+    Kumo Tabular は large (215M パラメータ)、アンサンブル数 8、seed 0 で、Apple M1 Max の MPS で動かした。
+    回帰では 999 個の分位点が返るので、中央値を予測値に、10% と 90% の分位点の間を「80% の予測区間」として描いている。
+    「区間に入った割合」が 0.8 に近いほど、区間の幅が適切。LightGBM は既定値に近い設定 (<code>min_child_samples=5</code>) で、どちらもハイパーパラメータを調整していない。
+  </p>
+
+  <section id="tokyo">
+    <h2><span class="no">1</span>東京の明日の最高気温</h2>
+    <p class="setup">NOAA GSOD (BigQuery <code>noaa_gsod</code>) の東京の観測所。今日の気温、露点、気圧、風速、降水量、昨日の最高気温、日付 (季節) から、明日の最高気温を当てる。コンテキストは 2015〜2022 年、当てるのは 2024 年。</p>
+    <div data-metrics="tokyo"></div>
+    <div class="chart" data-chart="tokyo"></div>
+    <div class="finding" data-finding="tokyo"></div>
+  </section>
+
+  <section id="japan">
+    <h2><span class="no">2</span>観測所を隠して、その日の最高気温を当てる</h2>
+    <p class="setup">同じ日の日本の観測所 (約 250 か所) のうち 7 割をコンテキストにし、残り 3 割の最高気温を、緯度、経度、標高の 3 列だけから当てる。富士山頂 (標高 3,777 m) は必ず当てる側に入れた。比べる相手として、近い 5 観測所の距離で重み付けした平均 (標高を使わない補間) も載せた。</p>
+    <div class="tabs" data-days></div>
+    <div data-metrics="japan"></div>
+    <div class="row2" data-chart="japan"></div>
+    <div class="finding" data-finding="japan"></div>
+  </section>
+
+  <section id="citibike">
+    <h2><span class="no">3</span>シェアサイクルの利用回数: コンテキストは何行あればいいか</h2>
+    <p class="setup">ニューヨークの Citi Bike (BigQuery <code>new_york_citibike</code>、2013 年 7 月〜2018 年 5 月) の日別の利用回数を、曜日、日付、セントラルパークの気温、降水量、積雪、風速から当てる。日付をばらばらに分けて 400 日を当て、コンテキストの行数を 25 から約 1,200 まで増やした。</p>
+    <div data-metrics="citibike"></div>
+    <div class="row2">
+      <div class="chart" data-chart="citibike-curve"></div>
+      <div class="chart" data-chart="citibike-coverage"></div>
+    </div>
+    <div class="finding" data-finding="citibike"></div>
+  </section>
+
+  <section id="citibike-trend">
+    <h2><span class="no">4</span>シェアサイクルの利用回数: 未来を当てる</h2>
+    <p class="setup">同じデータで、2016 年 9 月までをコンテキストにして、2017 年 4 月から 2018 年 5 月までを当てる (公開データには、その間の半年の記録がない)。利用回数は年々増えている。特徴量に「開始からの日数」を入れ、比べる相手に外挿ができる線形回帰 (リッジ回帰) も加えた。図の線は前後 7 日の移動平均で、表の誤差は日ごとの値で計算している。</p>
+    <div data-metrics="citibike-trend"></div>
+    <div class="chart" data-chart="citibike-trend"></div>
+    <div class="finding" data-finding="citibike-trend"></div>
+  </section>
+
+  <section id="iowa">
+    <h2><span class="no">5</span>アイオワ州の酒類の週ごとの販売本数</h2>
+    <p class="setup">アイオワ州の酒類販売 (BigQuery <code>iowa_liquor_sales</code>) を、販売本数の多い 8 カテゴリについて週ごとに集計した。カテゴリ、年の何週目か、年、その週の営業日数、平均価格、52 週前の販売本数から、2024 年の販売本数を当てる。コンテキストは 2019〜2023 年。比べる相手に「52 週前と同じ」も載せた。</p>
+    <div data-metrics="iowa"></div>
+    <div class="tabs" data-cats></div>
+    <div class="chart" data-chart="iowa"></div>
+    <div class="finding" data-finding="iowa"></div>
+  </section>
+
+  <section id="chicago">
+    <h2><span class="no">6</span>シカゴのタクシーの運賃</h2>
+    <p class="setup">シカゴのタクシー (BigQuery <code>chicago_taxi_trips</code>、2022 年の約 1% の標本) の運賃を、距離、乗車時間、乗車と降車の地区、時刻、曜日から当てる。コンテキストは 2,000 乗車、当てるのは別の 1,500 乗車。LightGBM の区間は、分位点を目的関数にしたモデルを 10% と 90% で 2 つ学習させて作った。</p>
+    <div data-metrics="chicago"></div>
+    <div class="row2" data-chart="chicago"></div>
+    <div class="finding" data-finding="chicago"></div>
+  </section>
+
+  <section id="baseball">
+    <h2><span class="no">7</span>MLB の投手ごとの球種</h2>
+    <p class="setup">MLB 2016 年の投球 (BigQuery <code>baseball</code>)。球速、ストライクゾーンの位置、ボールとストライクとアウトの数、打者が左打ちかから、球種 (速球、スライダー、カーブなど) を当てる。投球数の多い 8 投手それぞれについて、シーズン最初の 300 球をコンテキストにし、残りを当てる。比べる相手は、同じ 300 球で学習した LightGBM と、ほかの投手の 3,000 球をコンテキストにした Kumo Tabular。</p>
+    <div data-metrics="baseball"></div>
+    <div class="chart" data-chart="baseball-acc"></div>
+    <div class="tabs" data-pitchers></div>
+    <div class="row2" data-chart="baseball-hist"></div>
+    <div class="finding" data-finding="baseball"></div>
+  </section>
+
+  <h2>データと実行</h2>
+  <ul>
+    <li>データは BigQuery の公開データセットから、クエリ 1 回のスキャンを 10 GB までに制限して取り出した。クエリは <a href="https://github.com/pokutuna/scratch/tree/main/20261212-kumo-tabular-opendata/sql">sql/</a> にある。</li>
+    <li>予測は <code>scripts/run.py</code>。モデルの読み込みを除いた予測の秒数を表に載せている。LightGBM の秒数は学習を含む。</li>
+  </ul>
+</main>
+
+<script type="module">
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const C = { actual: css("--actual"), kumo: css("--kumo"), lgbm: css("--lgbm"), aqua: css("--aqua"), base: css("--base"), grid: css("--grid"), pos: css("--pos"), neg: css("--neg") };
+const LABEL = {
+  kumo: "Kumo Tabular", lgbm: "LightGBM", persistence: "今日と同じ", idw: "近い観測所の補間",
+  linear: "線形回帰", last_year: "52 週前と同じ", league: "Kumo (ほかの投手)", majority: "いつも最多の球種",
+};
+const CATEGORICAL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+const NS = "http://www.w3.org/2000/svg";
+const FINDINGS = {
+  tokyo: `
+    <p>Kumo Tabular の誤差は 1.90°C で、LightGBM (1.98°C) と同程度。「明日も今日と同じ」(2.52°C) よりは 0.6°C ほど良い。2,900 日分の表を渡しただけで、学習の手順はない。</p>
+    <p>80% の予測区間に実測が入った割合は 0.81 で、区間の幅がほぼ言葉どおりだった。</p>`,
+  japan: `
+    <p>緯度、経度、標高の 3 列だけで、観測所の気温を夏 1.21°C、冬 1.15°C の誤差で当てた。近い観測所の補間 (1.54°C、1.87°C) より良い。差は標高から来ている。日光 (標高 1,294 m) は、補間では夏に 9.1°C、冬に 10.6°C 暑すぎたが、Kumo Tabular では 4.0°C と 2.4°C だった。</p>
+    <p>ただし富士山頂は外した。夏の実測 10.1°C に対して予測は 29.9°C、冬の実測 −20.5°C に対して 0.7°C。コンテキストで最も高い観測所は標高 1,005 m で、Kumo Tabular は 3,777 m の地点を「1,000 m くらいの山の観測所」として扱った。標高 100 m で 0.6°C 下がるという直線の関係を、範囲の外まで延ばすことはしない。富士山を除くと誤差は夏 0.94°C、冬 0.84°C。</p>`,
+  citibike: `
+    <p>どの行数でも Kumo Tabular のほうが誤差が小さい。Kumo の 50 行 (5,396 回) は LightGBM の 200 行 (5,451 回) と同じくらいで、Kumo の 200 行 (4,448 回) は LightGBM の 1,210 行 (4,519 回) より良い。</p>
+    <p>予測区間は 25 行のとき狭すぎ (0.69)、行が増えると 0.8 に近づく (1,210 行で 0.79)。</p>`,
+  "citibike-trend": `
+    <p>未来を当てると、Kumo Tabular が最も外した (日ごとの誤差 14,324 回。LightGBM は 9,611 回、線形回帰は 10,811 回)。利用回数は 2017 年も伸びたが、Kumo の中央値は過去の水準に引き戻され、2017 年の夏を大きく下回った。LightGBM は「開始からの日数」の最後の区間の値をそのまま使うので、少なくとも直近の水準は保った。</p>
+    <p>区間に入った割合は 0.92 と高いが、これは帯が広いためで、中央値は外れている。分からないことを帯の広さで示してはいるが、外挿はしない。<a href="../20261212-kumo-tabular-boundary/">決定境界の比較</a>で見た、コンテキストの外では平らになる性質と同じ。</p>`,
+  iowa: `
+    <p>8 カテゴリ合わせた誤差は Kumo Tabular 3,813 本、LightGBM 4,017 本、「52 週前と同じ」4,110 本。販売本数の平均に対して 1 割ほどの誤差で、差は小さい。カテゴリ名は文字列のまま渡しており、前処理で出現回数の列に置き換えられる。</p>
+    <p>80% の予測区間に入った割合は 0.86 で、やや広め。カテゴリによっては、2 月から 3 月の数週だけ帯が下に大きく広がった。営業日数は変わらない週で、理由は分からない。</p>`,
+  chicago: `
+    <p>差が最も大きく出た問題。誤差は Kumo Tabular 1.04 ドル、LightGBM 1.80 ドル。Kumo の点は対角線にぴったり並ぶが、LightGBM の点は太い帯になる。シカゴのタクシーの運賃はメーターの式 (初乗り + 距離 × 単価 + 時間 × 単価) で決まるので、正解は距離と時間の滑らかな関数に近い。木のモデルはこれを階段で近似するしかなく、2,000 行では段が粗い。</p>
+    <p>区間に入った割合も、Kumo は 0.81、LightGBM の分位点回帰は 0.67 だった。</p>`,
+  baseball: `
+    <p>投手ごとに 300 球のコンテキストを渡すだけで、平均の正解率は 0.908。LightGBM (0.885) より 8 投手すべてで高い。ほかの投手の 3,000 球を渡した Kumo は 0.749 で、行が 10 倍あっても本人の 300 球に負ける。Sale と Price で差が大きく、球種の組み合わせと球速の帯は投手ごとに違う。コンテキストを差し替えるだけで投手専用のモデルになる。</p>
+    <p>Verlander は 8 投手で最も低い (0.797)。球速の分布を並べると、Kumo は 89 mph 以上をすべて速球と答えているが、実際には 89〜90 mph の球の多くがスライダーだった。コンテキストにしたシーズン最初の 300 球では、スライダーの平均は 84.0 mph だったが、その後は 88.1 mph まで速くなっている (速球も 91.6 から 93.6 mph に)。春先の 300 球だけでは、季節が進んで球が速くなることは分からない。</p>`,
+};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const fmt = (v, d = 1) => (v == null ? "–" : Number(v).toLocaleString("ja-JP", { minimumFractionDigits: d, maximumFractionDigits: d }));
+function svgEl(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parent?.append(e);
+  return e;
+}
+function niceTicks(lo, hi, n = 5) {
+  const step0 = (hi - lo) / n;
+  const mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function tooltip(container) {
+  let tip = $(".tip", container);
+  if (!tip) { tip = document.createElement("div"); tip.className = "tip"; container.append(tip); }
+  return {
+    show(html, x, y) {
+      tip.innerHTML = html; tip.style.display = "block";
+      const w = tip.offsetWidth, cw = container.clientWidth;
+      tip.style.left = `${Math.min(Math.max(x + 12, 0), cw - w - 4)}px`;
+      tip.style.top = `${Math.max(y - tip.offsetHeight - 8, 0)}px`;
+    },
+    hide() { tip.style.display = "none"; },
+  };
+}
+const dot = (c) => `<span class="k" style="background:${c}"></span>`;
+
+// --- 指標の表 -------------------------------------------------------------
+
+function metricsTable(el, metrics, unit, extraCols = []) {
+  const keys = Object.keys(metrics);
+  const hasCov = keys.some((k) => metrics[k].coverage != null);
+  const hasAcc = keys.some((k) => metrics[k].accuracy != null);
+  const best = (field, better) => {
+    const vals = keys.map((k) => metrics[k][field]).filter((v) => v != null);
+    return better === "min" ? Math.min(...vals) : Math.max(...vals);
+  };
+  const t = document.createElement("table");
+  t.className = "metrics";
+  const head = ["", hasAcc ? "正解率" : `平均絶対誤差 (${unit})`];
+  if (hasCov) head.push("80% 区間に入った割合");
+  const hasSec = keys.some((k) => metrics[k].seconds != null);
+  if (hasSec) head.push("秒");
+  t.innerHTML = `<thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead>`;
+  const body = t.createTBody();
+  const bm = hasAcc ? best("accuracy", "max") : best("mae", "min");
+  for (const k of keys) {
+    const m = metrics[k];
+    const v = hasAcc ? m.accuracy : m.mae;
+    const tr = body.insertRow();
+    tr.innerHTML =
+      `<td>${LABEL[k] ?? k}</td>` +
+      `<td class="${v === bm ? "best" : ""}">${hasAcc ? fmt(v, 3) : fmt(v, v >= 100 ? 0 : 2)}</td>` +
+      (hasCov ? `<td>${m.coverage != null ? fmt(m.coverage, 2) : "–"}</td>` : "") +
+      (hasSec ? `<td>${m.seconds != null ? fmt(m.seconds, m.seconds < 1 ? 2 : 1) : "–"}</td>` : "");
+  }
+  el.replaceChildren(t);
+}
+
+// --- 時系列 ---------------------------------------------------------------
+
+function movingAverage(a, xs, k) {
+  if (k <= 1) return a;
+  const h = Math.floor(k / 2);
+  return a.map((_, i) => {
+    let sum = 0, n = 0;
+    for (let j = i - h; j <= i + h; j++) {
+      if (j < 0 || j >= a.length || a[j] == null || Math.abs(xs[j] - xs[i]) > h * 864e5 * 1.5) continue;
+      sum += a[j]; n++;
+    }
+    return n ? sum / n : null;
+  });
+}
+// 日付の間隔が普段の 3 倍より空いたところで線を切る
+function gapBreaks(xs) {
+  const steps = xs.slice(1).map((x, i) => x - xs[i]).sort((a, b) => a - b);
+  const typical = steps[Math.floor(steps.length / 2)] ?? 1;
+  return new Set(xs.map((x, i) => (i && x - xs[i - 1] > typical * 3 ? i : -1)).filter((i) => i > 0));
+}
+
+function timeSeries(el, raw, { unit, extras = [], height = 300, title = "", smooth = 1 } = {}) {
+  el.replaceChildren();
+  const qxs = raw.x.map((v) => new Date(v).getTime());
+  const sm = (a, xs = qxs) => movingAverage(a, xs, smooth);
+  const s = {
+    ...raw,
+    actual: sm(raw.actual),
+    lgbm: sm(raw.lgbm),
+    kumo: { q10: sm(raw.kumo.q10), q50: sm(raw.kumo.q50), q90: sm(raw.kumo.q90) },
+    ...Object.fromEntries(extras.map((k) => [k, sm(raw[k])])),
+    context: raw.context && { ...raw.context, actual: sm(raw.context.actual, raw.context.x.map((v) => new Date(v).getTime())) },
+  };
+  const W = 1000, H = height, m = { l: 56, r: 12, t: title ? 26 : 12, b: 26 };
+  const ctx = s.context;
+  const dates = [...(ctx?.x ?? []), ...s.x].map((d) => new Date(d).getTime());
+  const x0 = dates[0], x1 = dates.at(-1);
+  const all = [...s.actual, ...s.kumo.q10, ...s.kumo.q90, ...s.lgbm, ...(ctx?.actual ?? []), ...extras.flatMap((k) => s[k])].filter((v) => v != null);
+  const yt = niceTicks(Math.min(...all), Math.max(...all), 5);
+  const y0 = Math.min(yt[0], Math.min(...all)), y1 = Math.max(yt.at(-1), Math.max(...all));
+  const X = (t) => m.l + ((t - x0) / (x1 - x0)) * (W - m.l - m.r);
+  const Y = (v) => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, el);
+  if (title) svgEl("text", { x: m.l, y: 14, class: "title" }, svg).textContent = title;
+  for (const v of yt) {
+    svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: C.grid }, svg);
+    svgEl("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = fmt(v, 0);
+  }
+  // 年または月の目盛り
+  const spanDays = (x1 - x0) / 864e5;
+  const d = new Date(x0); d.setDate(1);
+  for (; d.getTime() <= x1; d.setMonth(d.getMonth() + 1)) {
+    const yearly = spanDays > 800;
+    if (yearly && d.getMonth() !== 0) continue;
+    if (!yearly && spanDays > 400 && d.getMonth() % 3 !== 0) continue;
+    if (d.getTime() < x0) continue;
+    const xx = X(d.getTime());
+    svgEl("line", { x1: xx, x2: xx, y1: H - m.b, y2: H - m.b + 4, stroke: C.base }, svg);
+    svgEl("text", { x: xx, y: H - 8, "text-anchor": "middle" }, svg).textContent = yearly ? `${d.getFullYear()}` : `${d.getMonth() + 1} 月`;
+  }
+  const qx = s.x.map((v) => new Date(v).getTime());
+  if (ctx) {
+    const cx = X(qx[0]);
+    const cEnd = X(new Date(ctx.x.at(-1)).getTime());
+    svgEl("rect", { x: m.l, y: m.t, width: cEnd - m.l, height: H - m.t - m.b, fill: "#f3f3f1" }, svg);
+    if (cx - cEnd > 30) svgEl("text", { x: (cx + cEnd) / 2, y: (m.t + H - m.b) / 2, "text-anchor": "middle" }, svg).textContent = "データなし";
+    svgEl("text", { x: m.l + 6, y: m.t + 14 }, svg).textContent = "コンテキスト";
+    svgEl("text", { x: cx + 6, y: m.t + 14 }, svg).textContent = "予測する期間";
+  }
+  const path = (xs, ys) => {
+    const br = gapBreaks(xs);
+    let p = "", pen = false;
+    ys.forEach((v, i) => {
+      if (v == null || br.has(i)) pen = false;
+      if (v == null) return;
+      p += `${pen ? "L" : "M"}${X(xs[i]).toFixed(1)},${Y(v).toFixed(1)}`;
+      pen = true;
+    });
+    return p;
+  };
+  // 80% の予測区間
+  const cuts = [0, ...gapBreaks(qx), qx.length];
+  let band = "";
+  for (let c = 0; c < cuts.length - 1; c++) {
+    const a = cuts[c], b = cuts[c + 1];
+    for (let i = a; i < b; i++) band += `${i === a ? "M" : "L"}${X(qx[i]).toFixed(1)},${Y(s.kumo.q90[i]).toFixed(1)}`;
+    for (let i = b - 1; i >= a; i--) band += `L${X(qx[i]).toFixed(1)},${Y(s.kumo.q10[i]).toFixed(1)}`;
+    band += "Z";
+  }
+  svgEl("path", { d: band, fill: C.kumo, opacity: 0.16 }, svg);
+  const thin = qx.length > 400;
+  if (ctx) svgEl("path", { d: path(ctx.x.map((v) => new Date(v).getTime()), ctx.actual), fill: "none", stroke: C.base, "stroke-width": thin ? 1 : 1.5 }, svg);
+  for (const k of extras) svgEl("path", { d: path(qx, s[k]), fill: "none", stroke: C.base, "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
+  svgEl("path", { d: path(qx, s.actual), fill: "none", stroke: C.actual, "stroke-width": thin ? 1.2 : 2 }, svg);
+  svgEl("path", { d: path(qx, s.lgbm), fill: "none", stroke: C.lgbm, "stroke-width": thin ? 1.2 : 2, opacity: 0.9 }, svg);
+  svgEl("path", { d: path(qx, s.kumo.q50), fill: "none", stroke: C.kumo, "stroke-width": thin ? 1.2 : 2 }, svg);
+
+  // ホバー: 十字線とツールチップ
+  const cross = svgEl("line", { y1: m.t, y2: H - m.b, stroke: C.base, "stroke-width": 1, visibility: "hidden" }, svg);
+  const tip = tooltip(el);
+  const hit = svgEl("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
+  hit.addEventListener("pointermove", (e) => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const t = x0 + ((p.x - m.l) / (W - m.l - m.r)) * (x1 - x0);
+    if (t < qx[0]) { tip.hide(); cross.setAttribute("visibility", "hidden"); return; }
+    let i = qx.findIndex((v) => v >= t); if (i < 0) i = qx.length - 1;
+    cross.setAttribute("x1", X(qx[i])); cross.setAttribute("x2", X(qx[i])); cross.setAttribute("visibility", "visible");
+    const v = smooth > 1 ? s : raw;
+    const dg = Math.abs(v.actual[i]) >= 100 ? 0 : 1;
+    const rows = [
+      `<b>${s.x[i]}</b>${smooth > 1 ? ` (前後 ${smooth} 日の平均)` : ""}`,
+      `${dot(C.actual)}実測 ${fmt(v.actual[i], dg)} ${unit}`,
+      `${dot(C.kumo)}Kumo ${fmt(v.kumo.q50[i], dg)} (${fmt(v.kumo.q10[i], dg)}〜${fmt(v.kumo.q90[i], dg)})`,
+      `${dot(C.lgbm)}LightGBM ${fmt(v.lgbm[i], dg)}`,
+      ...extras.map((k) => `${dot(C.base)}${LABEL[k]} ${fmt(v[k][i], dg)}`),
+    ];
+    const r = el.getBoundingClientRect();
+    tip.show(rows.join("<br>"), e.clientX - r.left, e.clientY - r.top);
+  });
+  hit.addEventListener("pointerleave", () => { tip.hide(); cross.setAttribute("visibility", "hidden"); });
+  legend(el, [["actual", "実測"], ["kumo", "Kumo Tabular (中央値)"], ["band", "Kumo の 80% 予測区間"], ["lgbm", "LightGBM"], ...extras.map((k) => ["dash", LABEL[k]]), ...(ctx ? [["base", "コンテキストの実測"]] : [])]);
+}
+
+function legend(el, items) {
+  const div = document.createElement("div");
+  div.className = "legend";
+  div.innerHTML = items
+    .map(([k, label]) => {
+      const color = { actual: C.actual, kumo: C.kumo, band: C.kumo, lgbm: C.lgbm, base: C.base, dash: C.base, aqua: C.aqua }[k];
+      return `<span><span class="swatch ${k === "band" ? "band" : ""} ${k === "dash" ? "dash" : ""}" style="background:${color}"></span>${label}</span>`;
+    })
+    .join("");
+  el.prepend(div);
+}
+
+// --- 学習曲線 --------------------------------------------------------------
+
+function curveChart(el, curve, field, { title, unit, yLabel, ref } = {}) {
+  el.replaceChildren();
+  const W = 480, H = 300, m = { l: 56, r: 16, t: 40, b: 40 };
+  const ns = curve.map((c) => c.n);
+  const vals = curve.flatMap((c) => [c.kumo[field], c.lgbm[field]]).filter((v) => v != null);
+  if (ref != null) vals.push(ref);
+  const yt = niceTicks(Math.min(0, ...vals), Math.max(...vals) * 1.05, 5);
+  const y0 = yt[0], y1 = yt.at(-1);
+  const lx0 = Math.log(ns[0]), lx1 = Math.log(ns.at(-1));
+  const X = (n) => m.l + ((Math.log(n) - lx0) / (lx1 - lx0)) * (W - m.l - m.r);
+  const Y = (v) => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, el);
+  svgEl("text", { x: m.l, y: 14, class: "title" }, svg).textContent = title;
+  for (const v of yt) {
+    svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: C.grid }, svg);
+    svgEl("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = fmt(v, field === "coverage" ? 1 : 0);
+  }
+  for (const n of ns) svgEl("text", { x: X(n), y: H - m.b + 16, "text-anchor": "middle" }, svg).textContent = n.toLocaleString();
+  svgEl("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = "コンテキストの行数 (対数目盛り)";
+  if (ref != null) {
+    svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(ref), y2: Y(ref), stroke: C.base, "stroke-dasharray": "4 3" }, svg);
+    svgEl("text", { x: W - m.r, y: Y(ref) - 5, "text-anchor": "end" }, svg).textContent = "目標の 0.8";
+  }
+  const tip = tooltip(el);
+  for (const [k, color] of [["lgbm", C.lgbm], ["kumo", C.kumo]]) {
+    const pts = curve.filter((c) => c[k][field] != null);
+    if (!pts.length) continue;
+    svgEl("path", { d: pts.map((c, i) => `${i ? "L" : "M"}${X(c.n)},${Y(c[k][field])}`).join(""), fill: "none", stroke: color, "stroke-width": 2 }, svg);
+    for (const c of pts) {
+      svgEl("circle", { cx: X(c.n), cy: Y(c[k][field]), r: 4.5, fill: color, stroke: "#fff", "stroke-width": 2 }, svg);
+      const h = svgEl("circle", { cx: X(c.n), cy: Y(c[k][field]), r: 12, fill: "transparent" }, svg);
+      h.addEventListener("pointerenter", (e) => {
+        const r = el.getBoundingClientRect();
+        tip.show(`<b>${c.n.toLocaleString()} 行</b><br>${dot(color)}${LABEL[k]} ${fmt(c[k][field], field === "coverage" ? 2 : 0)} ${unit ?? ""}`, e.clientX - r.left, e.clientY - r.top);
+      });
+      h.addEventListener("pointerleave", () => tip.hide());
+    }
+    const last = pts.at(-1);
+    svgEl("text", { x: X(last.n) - 6, y: Y(last[k][field]) + (k === "kumo" ? 16 : -10), "text-anchor": "end", fill: color, style: `fill:${C.actual}` }, svg).textContent = LABEL[k];
+  }
+}
+
+// --- 散布図 (正解と予測) -------------------------------------------------------
+
+function scatter(el, p, key, { title, unit, max }) {
+  const W = 480, H = 440, m = { l: 52, r: 12, t: 28, b: 40 };
+  const box = document.createElement("div");
+  box.className = "chart";
+  el.append(box);
+  const clamp = (v) => Math.max(0, Math.min(v, max));
+  const X = (v) => m.l + (clamp(v) / max) * (W - m.l - m.r);
+  const Y = (v) => m.t + (1 - clamp(v) / max) * (H - m.t - m.b);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+  svgEl("text", { x: m.l, y: 14, class: "title" }, svg).textContent = title;
+  for (const v of niceTicks(0, max, 5)) {
+    svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: C.grid }, svg);
+    svgEl("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: C.grid }, svg);
+    svgEl("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = v;
+    svgEl("text", { x: X(v), y: H - m.b + 16, "text-anchor": "middle" }, svg).textContent = v;
+  }
+  svgEl("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = `実際の運賃 (${unit})`;
+  svgEl("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, svg).textContent = `予測 (${unit})`;
+  svgEl("line", { x1: X(0), y1: Y(0), x2: X(max), y2: Y(max), stroke: C.base, "stroke-dasharray": "4 3" }, svg);
+  const color = key === "kumo" ? C.kumo : C.lgbm;
+  const tip = tooltip(box);
+  p.actual.forEach((a, i) => {
+    const pr = p[key][i];
+    if (key === "kumo") svgEl("line", { x1: X(a), x2: X(a), y1: Y(p.kumo_q10[i]), y2: Y(p.kumo_q90[i]), stroke: color, opacity: 0.12 }, svg);
+    const c = svgEl("circle", { cx: X(a), cy: Y(pr), r: 2.6, fill: color, opacity: 0.55 }, svg);
+    c.addEventListener("pointerenter", (e) => {
+      const r = box.getBoundingClientRect();
+      tip.show(
+        `<b>${fmt(p.miles[i], 1)} マイル、${fmt(p.minutes[i], 0)} 分</b><br>実際 $${fmt(a, 2)}<br>${dot(color)}予測 $${fmt(pr, 2)}` +
+          (key === "kumo" ? ` (${fmt(p.kumo_q10[i], 2)}〜${fmt(p.kumo_q90[i], 2)})` : ""),
+        e.clientX - r.left, e.clientY - r.top);
+      c.setAttribute("r", 5); c.setAttribute("opacity", 1);
+    });
+    c.addEventListener("pointerleave", () => { tip.hide(); c.setAttribute("r", 2.6); c.setAttribute("opacity", 0.55); });
+  });
+}
+
+// --- 地図 ---------------------------------------------------------------
+
+function japanMap(el, day, key, title) {
+  const box = document.createElement("div");
+  box.className = "chart";
+  el.append(box);
+  const W = 460, H = 520, m = 16;
+  const lon0 = 122.5, lon1 = 146.5, lat0 = 23.5, lat1 = 46;
+  const k = Math.cos((36 * Math.PI) / 180);
+  const sx = (W - 2 * m) / ((lon1 - lon0) * k), sy = (H - 2 * m - 20) / (lat1 - lat0);
+  const s = Math.min(sx, sy);
+  const X = (lon) => m + (lon - lon0) * k * s;
+  const Y = (lat) => 20 + m + (lat1 - lat) * s;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+  svgEl("text", { x: m, y: 14, class: "title" }, svg).textContent = title;
+  const c = day.context, q = day.query;
+  c.lat.forEach((lat, i) => svgEl("circle", { cx: X(c.lon[i]), cy: Y(lat), r: 2.2, fill: "#c9c9c6" }, svg));
+  const tip = tooltip(box);
+  const color = (err) => {
+    const t = Math.max(-1, Math.min(1, err / 6));
+    const [r0, g0, b0] = t > 0 ? [214, 69, 61] : [47, 111, 208];
+    const a = Math.abs(t);
+    return `rgb(${238 + (r0 - 238) * a} ${238 + (g0 - 238) * a} ${236 + (b0 - 236) * a})`;
+  };
+  const labels = [];
+  q.lat.forEach((lat, i) => {
+    const err = q[key][i] - q.actual[i];
+    const fuji = q.name[i] === "FUJISAN";
+    const cc = svgEl("circle", { cx: X(q.lon[i]), cy: Y(lat), r: fuji ? 7 : 5, fill: color(err), stroke: fuji ? C.actual : "#8a8a88", "stroke-width": fuji ? 1.5 : 0.6 }, svg);
+    if (fuji) labels.push([X(q.lon[i]), Y(lat), `富士山 ${err > 0 ? "+" : ""}${fmt(err, 1)}°C`]);
+    cc.addEventListener("pointerenter", (e) => {
+      const r = box.getBoundingClientRect();
+      tip.show(`<b>${q.name[i]}</b> (標高 ${fmt(q.elev[i], 0)} m)<br>実測 ${fmt(q.actual[i], 1)}°C<br>予測 ${fmt(q[key][i], 1)}°C (誤差 ${err > 0 ? "+" : ""}${fmt(err, 1)})`, e.clientX - r.left, e.clientY - r.top);
+    });
+    cc.addEventListener("pointerleave", () => tip.hide());
+  });
+  // 注記は点の上に、白い縁取りを付けて重ねる
+  for (const [x, y, t] of labels) {
+    svgEl("line", { x1: x, y1: y + 6, x2: x + 18, y2: y + 40, stroke: C.actual }, svg);
+    for (const halo of [true, false])
+      svgEl("text", { x: x + 20, y: y + 52, style: `fill:${C.actual};font-weight:600`, ...(halo ? { stroke: "#fff", "stroke-width": 4, "stroke-linejoin": "round" } : {}) }, svg).textContent = t;
+  }
+  // 凡例: 誤差の色
+  const lg = svgEl("g", { transform: `translate(${m}, 48)` }, svg);
+  [-6, -3, 0, 3, 6].forEach((v, i) => {
+    svgEl("rect", { x: i * 34, y: 0, width: 32, height: 10, fill: color(v), rx: 2 }, lg);
+    svgEl("text", { x: i * 34 + 16, y: 24, "text-anchor": "middle" }, lg).textContent = `${v > 0 ? "+" : ""}${v}`;
+  });
+  svgEl("text", { x: 0, y: -6 }, lg).textContent = "予測 − 実測 (°C)。灰色の点はコンテキスト";
+}
+
+// --- 野球 ---------------------------------------------------------------
+
+function baseballAcc(el, data) {
+  el.replaceChildren();
+  const ps = data.pitchers;
+  const W = 1000, H = 300, m = { l: 44, r: 8, t: 14, b: 44 };
+  const series = [["kumo", C.kumo, "Kumo (本人の 300 球)"], ["lgbm", C.lgbm, "LightGBM (本人の 300 球)"], ["league", C.aqua, "Kumo (ほかの投手の 3,000 球)"], ["majority", C.base, "いつも最多の球種 (本人の 300 球で最多)"]];
+  const Y = (v) => m.t + (1 - v) * (H - m.t - m.b);
+  const gw = (W - m.l - m.r) / ps.length, bw = Math.min(22, (gw - 16) / series.length);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, el);
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) {
+    svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: C.grid }, svg);
+    svgEl("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = v.toFixed(2);
+  }
+  const tip = tooltip(el);
+  ps.forEach((p, i) => {
+    const cx = m.l + gw * i + gw / 2;
+    svgEl("text", { x: cx, y: H - m.b + 16, "text-anchor": "middle", style: `fill:${C.actual}` }, svg).textContent = p.name.split(" ").at(-1);
+    svgEl("text", { x: cx, y: H - m.b + 31, "text-anchor": "middle" }, svg).textContent = `${p.types.length} 球種`;
+    series.forEach(([k, color, label], j) => {
+      const v = p.accuracy[k];
+      const x = cx + (j - (series.length - 1) / 2) * (bw + 2) - bw / 2;
+      const r = svgEl("path", { d: roundedBar(x, Y(v), bw, Y(0) - Y(v)), fill: color }, svg);
+      r.addEventListener("pointerenter", (e) => {
+        const b = el.getBoundingClientRect();
+        tip.show(`<b>${p.name}</b><br>${dot(color)}${label}<br>正解率 ${fmt(v, 3)}`, e.clientX - b.left, e.clientY - b.top);
+      });
+      r.addEventListener("pointerleave", () => tip.hide());
+    });
+  });
+  const div = document.createElement("div");
+  div.className = "legend";
+  div.innerHTML = series.map(([, c, l]) => `<span><span class="swatch" style="background:${c};height:10px;vertical-align:-1px"></span>${l}</span>`).join("");
+  el.prepend(div);
+}
+function roundedBar(x, y, w, h, r = 4) {
+  r = Math.min(r, h, w / 2);
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+}
+
+function pitchHist(el, p) {
+  el.replaceChildren();
+  const maxCount = Math.max(
+    ...["hist_actual", "hist_kumo"].flatMap((h) => p.bins.slice(0, -1).map((_, i) => p.types.reduce((s, t) => s + p[h][t][i], 0))),
+  );
+  for (const [h, title] of [["hist_actual", "実際の球種"], ["hist_kumo", "Kumo Tabular の予測 (本人の 300 球)"]]) {
+    const box = document.createElement("div");
+    box.className = "chart";
+    el.append(box);
+    const W = 480, H = 260, m = { l: 40, r: 8, t: 26, b: 34 };
+    const nb = p.bins.length - 1;
+    const bw = (W - m.l - m.r) / nb;
+    const Y = (v) => m.t + (1 - v / maxCount) * (H - m.t - m.b);
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+    svgEl("text", { x: m.l, y: 14, class: "title" }, svg).textContent = title;
+    for (const v of niceTicks(0, maxCount, 4)) {
+      svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: C.grid }, svg);
+      svgEl("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = v;
+    }
+    p.bins.forEach((b, i) => {
+      if (i % 5 === 0) svgEl("text", { x: m.l + i * bw, y: H - m.b + 16, "text-anchor": "middle" }, svg).textContent = b;
+    });
+    svgEl("text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle" }, svg).textContent = "球速 (mph)";
+    const tip = tooltip(box);
+    for (let i = 0; i < nb; i++) {
+      let acc = 0;
+      p.types.forEach((t, j) => {
+        const v = p[h][t][i];
+        if (!v) return;
+        const r = svgEl("rect", { x: m.l + i * bw + 0.5, y: Y(acc + v) + 1, width: Math.max(bw - 1, 1), height: Math.max(Y(acc) - Y(acc + v) - 1, 0.5), fill: CATEGORICAL[j] }, svg);
+        r.addEventListener("pointerenter", (e) => {
+          const b = box.getBoundingClientRect();
+          tip.show(`<b>${p.bins[i]}〜${p.bins[i + 1]} mph</b><br>${dot(CATEGORICAL[j])}${p.type_names[t]} ${v} 球`, e.clientX - b.left, e.clientY - b.top);
+        });
+        r.addEventListener("pointerleave", () => tip.hide());
+        acc += v;
+      });
+    }
+  }
+  const div = document.createElement("div");
+  div.className = "legend";
+  div.style.gridColumn = "1 / -1";
+  div.innerHTML = p.types.map((t, j) => `<span><span class="swatch" style="background:${CATEGORICAL[j]};height:10px;vertical-align:-1px"></span>${p.type_names[t]}</span>`).join("");
+  el.prepend(div);
+}
+
+// --- 組み立て --------------------------------------------------------------
+
+function tabs(el, items, onSelect) {
+  el.replaceChildren(
+    ...items.map((label, i) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.setAttribute("aria-pressed", String(i === 0));
+      b.addEventListener("click", () => {
+        for (const x of el.children) x.setAttribute("aria-pressed", "false");
+        b.setAttribute("aria-pressed", "true");
+        onSelect(i);
+      });
+      return b;
+    }),
+  );
+  onSelect(0);
+}
+
+async function load(key) {
+  const r = await fetch(`data/${key}.json`);
+  return r.ok ? r.json() : null;
+}
+
+async function main() {
+  const toc = $("#toc");
+  for (const sec of document.querySelectorAll("main > section")) {
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="#${sec.id}">${$("h2", sec).textContent.replace(/^\d/, "")}</a>`;
+    toc.append(li);
+  }
+  const keys = ["tokyo", "japan", "citibike", "citibike-trend", "iowa", "chicago", "baseball"];
+  const data = Object.fromEntries(await Promise.all(keys.map(async (k) => [k, await load(k)])));
+
+  if (data.tokyo) {
+    metricsTable($('[data-metrics="tokyo"]'), data.tokyo.metrics, "°C");
+    timeSeries($('[data-chart="tokyo"]'), data.tokyo.series, { unit: "°C", extras: ["persistence"], height: 320 });
+  }
+  if (data.japan) {
+    tabs($("[data-days]"), data.japan.days.map((d) => d.label), (i) => {
+      const day = data.japan.days[i];
+      metricsTable($('[data-metrics="japan"]'), day.metrics, "°C");
+      const el = $('[data-chart="japan"]');
+      el.replaceChildren();
+      japanMap(el, day, "kumo", "Kumo Tabular (緯度、経度、標高)");
+      japanMap(el, day, "idw", "近い 5 観測所の補間 (標高を使わない)");
+    });
+  }
+  if (data.citibike) {
+    const cb = data.citibike;
+    metricsTable($('[data-metrics="citibike"]'), cb.metrics, "回");
+    curveChart($('[data-chart="citibike-curve"]'), cb.curve, "mae", { title: "平均絶対誤差 (回/日)", unit: "回" });
+    curveChart($('[data-chart="citibike-coverage"]'), cb.curve.map((c) => ({ ...c, lgbm: {} })), "coverage", { title: "Kumo の 80% 予測区間に入った割合", ref: 0.8 });
+  }
+  if (data["citibike-trend"]) {
+    const d = data["citibike-trend"];
+    metricsTable($('[data-metrics="citibike-trend"]'), d.metrics, "回");
+    timeSeries($('[data-chart="citibike-trend"]'), d.series, { unit: "回", extras: ["linear"], height: 340, smooth: 7 });
+  }
+  if (data.iowa) {
+    metricsTable($('[data-metrics="iowa"]'), data.iowa.metrics, "本");
+    tabs($("[data-cats]"), data.iowa.categories.map((c) => c.name.toLowerCase()), (i) => {
+      timeSeries($('[data-chart="iowa"]'), data.iowa.categories[i].series, { unit: "本", extras: ["last_year"], height: 300 });
+    });
+  }
+  if (data.chicago) {
+    const p = data.chicago.points;
+    metricsTable($('[data-metrics="chicago"]'), data.chicago.metrics, "ドル");
+    const el = $('[data-chart="chicago"]');
+    scatter(el, p, "kumo", { title: "Kumo Tabular (縦線は 80% 予測区間)", unit: "ドル", max: 80 });
+    scatter(el, p, "lgbm", { title: "LightGBM", unit: "ドル", max: 80 });
+  }
+  if (data.baseball) {
+    metricsTable($('[data-metrics="baseball"]'), data.baseball.metrics, "");
+    baseballAcc($('[data-chart="baseball-acc"]'), data.baseball);
+    tabs($("[data-pitchers]"), data.baseball.pitchers.map((p) => p.name), (i) => pitchHist($('[data-chart="baseball-hist"]'), data.baseball.pitchers[i]));
+  }
+  for (const [k, html] of Object.entries(FINDINGS)) {
+    const el = $(`[data-finding="${k}"]`);
+    if (el) el.innerHTML = html;
+  }
+  for (const el of document.querySelectorAll("[data-finding]")) if (!el.innerHTML.trim()) el.remove();
+}
+
+main();
+</script>
+</body>
+</html>

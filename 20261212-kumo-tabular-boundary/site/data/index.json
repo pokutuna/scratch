@@ -1,0 +1,30 @@
+[
+ {
+  "key": "moons",
+  "title": "2 つの三日月"
+ },
+ {
+  "key": "circles",
+  "title": "同心円"
+ },
+ {
+  "key": "xor",
+  "title": "XOR"
+ },
+ {
+  "key": "spiral",
+  "title": "3 本腕の渦巻き"
+ },
+ {
+  "key": "blobs",
+  "title": "重なりのある 4 クラス"
+ },
+ {
+  "key": "checker",
+  "title": "4x4 の市松模様"
+ },
+ {
+  "key": "noisy-moons",
+  "title": "ラベルを 20% 反転した三日月"
+ }
+]
