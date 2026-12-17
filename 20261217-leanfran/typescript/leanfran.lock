@@ -1,0 +1,96 @@
+{
+  "format": "leanfran-lock",
+  "version": 2,
+  "languages": {
+    "typescript": {
+      "inputs": {
+        "compiler": "11/4.35.0",
+        "library": "e2f1aa1537d866e13cba46e80c81b049a35e9293c96ee0e0310c097a1ae6e94f",
+        "host": "",
+        "proofs": "6ed96bd0bd62433faa097bab37d84dad8da7c9912373648d676ad3b2fad55dd2"
+      },
+      "blocks": [
+        {
+          "name": "src/spec.ts:spec",
+          "source": "src/spec.ts",
+          "hash": "3a9b411a398e038ba6bc81c2aaca35ae4b3a420a24a68261d33b6e3d21fa92a7"
+        }
+      ],
+      "theorems": [],
+      "functions": [
+        {
+          "id": "src/verified.ts:buggySumTo",
+          "source": "src/verified.ts",
+          "hash": "567d19fbf40b194223d075c18847dd8a003e9081e3793a713d144a28fac3e4ee",
+          "model": "LeanTsModel.verified.buggySumTo",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "missing"
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.spec.spec.sumTo",
+              "module": "LeanTsEmbed.spec.spec",
+              "extern": "ts:src/verified.ts#buggySumTo(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/verified.ts:clampTs",
+          "source": "src/verified.ts",
+          "hash": "e2cc3c40f4112b7da1afb24631380df81742081c0cf6500dd8cbc5d6ed14f214",
+          "model": "LeanTsModel.verified.clampTs",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Verified.lean",
+              "line": 17
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.spec.spec.clamp",
+              "module": "LeanTsEmbed.spec.spec",
+              "extern": "ts:src/verified.ts#clampTs(_,_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/verified.ts:fastSumTo",
+          "source": "src/verified.ts",
+          "hash": "8aee525d7a81529ff173e6e608d788b0815b1494dd32c6b03eee19a144267be7",
+          "model": "LeanTsModel.verified.fastSumTo",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Verified.lean",
+              "line": 6
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.spec.spec.sumTo",
+              "module": "LeanTsEmbed.spec.spec",
+              "extern": "ts:src/verified.ts#fastSumTo(_)"
+            }
+          ],
+          "data": {}
+        }
+      ]
+    }
+  }
+}

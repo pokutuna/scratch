@@ -1,0 +1,71 @@
+{
+  "format": "leanfran-lock",
+  "version": 2,
+  "languages": {
+    "go": {
+      "inputs": {
+        "compiler": "15/4.35.0",
+        "library": "2e50203e272af87130394c258690df13f3fb60bb5ec51f571828981df32ff88c",
+        "host": "421692cf9d9a22f2dee8c384eeb1adbf6f59a93637093d4876772921bcecaa7a",
+        "proofs": "cac77fef238f96333f5c1b50de16024fc13e128db0ed2a0071946194e1c990ad"
+      },
+      "blocks": [
+        {
+          "name": "example.com/leanfran-demo/demo",
+          "source": "demo/spec.go",
+          "hash": "600b3752a1c56660779087f36a72c500aefec732f6c8a011fbd0f08bef6a3f3a"
+        }
+      ],
+      "theorems": [],
+      "functions": [
+        {
+          "id": "example.com/leanfran-demo/demo.SumToU64Fast",
+          "source": "demo/verified.go",
+          "hash": "0c82a26734cabf46ff8c205a9494b850775c00efc8e951f8829daef8a5388398",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6c65616e6672616e2d64656d6f2f64656d6f.SumToU64Fast",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Verified.lean",
+              "line": 20
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6c65616e6672616e2d64656d6f2f64656d6f.sumToU64",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6c65616e6672616e2d64656d6f2f64656d6f",
+              "extern": "go:example.com/leanfran-demo/demo#SumToU64Fast(uint64)uint64"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/leanfran-demo/demo.SumToU64Naive",
+          "source": "demo/verified.go",
+          "hash": "e8b8120c34268edfa114545dc47032b99cc684f07a82aaa0cfb4b0d822f375c2",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6c65616e6672616e2d64656d6f2f64656d6f.SumToU64Naive",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "missing"
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6c65616e6672616e2d64656d6f2f64656d6f.sumToU64",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6c65616e6672616e2d64656d6f2f64656d6f",
+              "extern": "go:example.com/leanfran-demo/demo#SumToU64Naive(uint64)uint64"
+            }
+          ],
+          "data": {}
+        }
+      ]
+    }
+  }
+}

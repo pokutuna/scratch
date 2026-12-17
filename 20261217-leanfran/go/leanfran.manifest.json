@@ -1,0 +1,21 @@
+{
+  "format": "leanfran-manifest",
+  "version": 1,
+  "languages": {
+    "go": {
+      "compiler": "15/4.35.0",
+      "require": [],
+      "inputs": "",
+      "blocks": [
+        {
+          "name": "example.com/leanfran-demo/demo",
+          "source": "demo/spec.go",
+          "hash": "f2e20417568ce08f964e8a1a0697a495bda8e1ca0171d37911745c0c9cc1440b",
+          "support": "1fb59f0f783a843e6c3de88c9a8a5de536c965dda00f37979a1aef5b2dccfb10",
+          "files": ["demo/leanfran_funcs_gen.go", "demo/leanfran_lean_gen.go", "demo/leanfran_types_gen.go"]
+        }
+      ],
+      "files": ["demo/leanfran_model_test.go"]
+    }
+  }
+}

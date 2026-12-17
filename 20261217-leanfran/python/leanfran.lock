@@ -1,0 +1,71 @@
+{
+  "format": "leanfran-lock",
+  "version": 2,
+  "languages": {
+    "python": {
+      "inputs": {
+        "compiler": "8/4.35.0",
+        "library": "35f601e8c5bf8144e0ab29e2da5ea6f1cac572ca9626105d8d8f20cb392884e3",
+        "host": "cbdf222ce9555573d957c7e10ecc3f0aec860dd8d8fd727358f134ef6815b98b",
+        "proofs": "080da9e5ddc521a62065f4061428345d91145854a7d9ab29dd03430fd0a0b4db"
+      },
+      "blocks": [
+        {
+          "name": "demo.spec:spec",
+          "source": "src/demo/spec.py",
+          "hash": "34b02d3b4772ce013ebfd60acd624763ae29c8ea3a48498d1011bf413a10abe3"
+        }
+      ],
+      "theorems": [],
+      "functions": [
+        {
+          "id": "demo.verified:buggy_sum_to",
+          "source": "src/demo/verified.py",
+          "hash": "bd37cf0521368ca966b8d5f1c04fcaa4d542e6a7cc2820c49077e608a913fd8e",
+          "model": "LeanPythonModel.demo.verified.buggy_sum_to",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "missing"
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanPythonEmbed.demo.spec.spec.sumTo",
+              "module": "LeanPythonEmbed.demo.spec.spec",
+              "extern": "py:demo.verified#buggy_sum_to"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "demo.verified:fast_sum_to",
+          "source": "src/demo/verified.py",
+          "hash": "bc1c052ffef287d5be09eaef016516f7a6a51e91084922aa4cc18a77c9bbbd99",
+          "model": "LeanPythonModel.demo.verified.fast_sum_to",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Verified.lean",
+              "line": 6
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanPythonEmbed.demo.spec.spec.sumTo",
+              "module": "LeanPythonEmbed.demo.spec.spec",
+              "extern": "py:demo.verified#fast_sum_to"
+            }
+          ],
+          "data": {}
+        }
+      ]
+    }
+  }
+}

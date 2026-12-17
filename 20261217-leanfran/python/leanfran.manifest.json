@@ -1,0 +1,21 @@
+{
+  "format": "leanfran-manifest",
+  "version": 1,
+  "languages": {
+    "python": {
+      "compiler": "8/4.35.0",
+      "require": [],
+      "inputs": "",
+      "blocks": [
+        {
+          "name": "demo.spec:spec",
+          "source": "src/demo/spec.py",
+          "hash": "7a536451af75ab55b12c87e0a9f61221ca7e6f0227d4e8ae154c9ab718145c80",
+          "support": "df06c7884f77d632519d3831f43fd71219a4ebb1f27f37cb6b82720c3c014ef5",
+          "files": ["src/demo/_lean/demo__spec__spec.py"]
+        }
+      ],
+      "files": ["src/demo/_lean/__init__.py", "src/demo/_lean/blocks.json"]
+    }
+  }
+}

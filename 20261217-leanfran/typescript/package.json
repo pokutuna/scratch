@@ -1,0 +1,15 @@
+{
+  "name": "leanfran-demo-typescript",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "leanfran --lang typescript sync",
+    "check": "leanfran --lang typescript check",
+    "status": "leanfran --lang typescript status",
+    "start": "node src/main.ts"
+  },
+  "dependencies": {
+    "fast-check": "4.11.0",
+    "leanfran": "0.20.0"
+  }
+}
