@@ -1,0 +1,9 @@
+# make download で取得する code-proof 本体と Lean のビルド結果
+vendor/
+.lake/
+# リプレイ時のビルド成果物
+*.o
+a.out
+# scripts/difftest.py と scripts/build-site.mjs が生成する
+**/difftest/Run.lean
+page/data.js

@@ -1,0 +1,2091 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>code-proof を TypeScript の仕様バグで試す</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  --dg-bg: light-dark(#FAFAF8, #1A1D22);
+  --dg-surface: light-dark(#FFFFFF, #232830);
+  --dg-surface-alt: light-dark(#F2F3F5, #2C323B);
+  --dg-ink: light-dark(#111827, #F3F4F6);
+  --dg-ink-body: light-dark(#1F2937, #E5E7EB);
+  --dg-muted: light-dark(#6B7280, #9AA3AF);
+  --dg-border: light-dark(#1F2937, #4A5262);
+  --dg-rule: light-dark(#E3E5E8, #353B45);
+
+  --dg-accent1: light-dark(#008080, #2DD4BF);
+  --dg-accent2: light-dark(#B45309, #F0A82C);
+  --dg-link: var(--dg-accent1);
+
+  --dg-add-bg: light-dark(#E6F4EA, #12261A);
+  --dg-add-ink: light-dark(#137333, #7EE2A8);
+  --dg-del-bg: light-dark(#FCE8E6, #2B1517);
+  --dg-del-ink: light-dark(#C5221F, #F5A3A3);
+
+  --dg-c1: light-dark(#008080, #2DD4BF);
+  --dg-c2: light-dark(#0072B2, #56B4E9);
+  --dg-c3: light-dark(#D97706, #F0A82C);
+  --dg-c4: light-dark(#EC4899, #F472B6);
+  --dg-c5: light-dark(#7C3AED, #A78BFA);
+
+  --dg-font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --dg-font-mono: "Ubuntu Mono", "Noto Sans JP", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --dg-radius: 10px;
+  --dg-border-w: 1.5px;
+  --dg-measure: 820px;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--dg-bg); }
+
+body {
+  margin: 0;
+  color: var(--dg-ink-body);
+  font-family: var(--dg-font-sans);
+  font-size: 16px;
+  line-height: 1.85;
+  font-feature-settings: "palt";
+  -webkit-text-size-adjust: 100%;
+}
+
+.dg-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 48px 64px;
+}
+
+.dg-wrap { margin-top: 36px; }
+
+main > :first-child { margin-top: 0; }
+
+.dg-wrap:has(> aside) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 44px;
+  align-items: start;
+}
+
+.dg-page:not(:has(aside)) { max-width: var(--dg-measure); }
+
+main { min-width: 0; }
+
+aside {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding-left: 20px;
+  border-left: var(--dg-border-w) solid var(--dg-rule);
+  font-size: 14px;
+  line-height: 1.7;
+  scrollbar-width: thin;
+}
+
+.dg-page .dg-wide {
+  --dg-wide-w: min(100vw - 64px, 1600px);
+  --dg-main-left: calc(max(0px, (100vw - 1100px) / 2) + 48px);
+  width: var(--dg-wide-w);
+  margin-left: calc((100vw - var(--dg-wide-w)) / 2 - var(--dg-main-left));
+  position: relative;
+  z-index: 2;
+  background: var(--dg-bg);
+
+  margin-top: 0;
+  margin-bottom: 0;
+  border-top: 24px solid transparent;
+  border-bottom: 24px solid transparent;
+}
+.dg-page:not(:has(aside)) .dg-wide {
+  --dg-main-left: calc(max(0px, (100vw - var(--dg-measure)) / 2) + 48px);
+}
+.dg-grid > figure { margin: 0; }
+
+@media (max-width: 1000px) {
+  .dg-page { padding: 24px 20px 48px; }
+  .dg-wide { width: auto !important; margin-left: 0 !important; }
+  .dg-header { padding-right: 40px; }
+}
+
+@media (max-width: 1000px), print {
+  .dg-wrap:has(> aside) { display: block; }
+  aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-top: 32px;
+    padding: 20px 0 0;
+    border-left: none;
+    border-top: var(--dg-border-w) solid var(--dg-rule);
+  }
+}
+
+.dg-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  color: var(--dg-muted);
+  font-family: var(--dg-font-mono);
+  font-size: 13px;
+}
+
+.dg-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: var(--dg-border-w) solid var(--dg-rule);
+  color: var(--dg-muted);
+  font-size: 13px;
+}
+
+h1, h2, h3, h4 {
+  color: var(--dg-ink);
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: var(--dg-border-w) solid var(--dg-accent1);
+}
+
+h2 {
+  font-size: 21px;
+  margin: 44px 0 14px;
+  padding-left: 14px;
+  border-left: 8px solid var(--dg-accent1);
+}
+
+h3 { font-size: 17px; margin: 28px 0 10px; }
+
+h2, h3 { scroll-margin-top: 16px; }
+.dg-anchor {
+  margin-left: 8px;
+  font-family: var(--dg-font-mono);
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--dg-accent1);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+h2:hover > .dg-anchor, h3:hover > .dg-anchor, .dg-anchor:focus-visible { opacity: 1; }
+.dg-anchor:hover { text-decoration: underline; }
+h4 { font-size: 15.5px; margin: 22px 0 8px; color: var(--dg-ink-body); }
+
+.dg-lede {
+  font-size: 17px;
+  margin: 0 0 28px;
+}
+
+p { margin: 12px 0; }
+
+a {
+  color: var(--dg-link);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+strong { color: var(--dg-ink); font-weight: 700; }
+
+em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--dg-accent2);
+}
+
+ul, ol { padding-left: 1.6em; margin: 12px 0; }
+li { margin: 4px 0; }
+li::marker { color: var(--dg-muted); }
+li > ul, li > ol { margin: 4px 0; }
+
+hr {
+  border: none;
+  border-top: var(--dg-border-w) solid var(--dg-accent1);
+  margin: 36px 0;
+}
+
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+
+::selection { background: color-mix(in srgb, var(--dg-accent1) 26%, transparent); }
+
+ol.dg-steps {
+  list-style: none;
+  counter-reset: steps;
+  padding-left: 0;
+  margin: 18px 0;
+}
+ol.dg-steps > li {
+  counter-increment: steps;
+  position: relative;
+  padding-left: 44px;
+  margin: 10px 0;
+}
+ol.dg-steps > li::before {
+  content: counter(steps);
+  position: absolute;
+  left: 0;
+
+  top: 1.8px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: var(--dg-border-w) solid var(--dg-accent1);
+  border-radius: 50%;
+  background: var(--dg-surface);
+  color: var(--dg-accent1);
+  font-family: var(--dg-font-mono);
+  font-size: 12.5px;
+  line-height: 1;
+}
+
+:is(.dg-card, .dg-note, .dg-sub, blockquote) > :first-child { margin-top: 0; }
+:is(.dg-card, .dg-note, .dg-sub, blockquote) > :last-child { margin-bottom: 0; }
+
+.dg-card {
+  background: var(--dg-surface);
+  border: var(--dg-border-w) solid var(--dg-border);
+  border-radius: var(--dg-radius);
+  padding: 18px 22px;
+  margin: 20px 0;
+}
+
+.dg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.dg-grid > .dg-card { margin: 0; }
+
+.dg-note {
+  position: relative;
+  background: var(--dg-surface);
+  border: var(--dg-border-w) solid var(--dg-border);
+  border-radius: var(--dg-radius);
+  padding: 16px 20px;
+  margin: 22px 0;
+}
+.dg-note[data-label] {
+  margin-top: 30px;
+  padding-top: 22px;
+}
+.dg-note[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: var(--dg-accent1);
+  color: var(--dg-bg);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.dg-sub, nav.dg-toc {
+  background: var(--dg-surface-alt);
+  border-radius: var(--dg-radius);
+  padding: 16px 20px;
+  margin: 22px 0;
+}
+.dg-sub[data-label]::before, nav.dg-toc::before {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--dg-accent1);
+  margin-bottom: 6px;
+}
+.dg-sub[data-label]::before { content: attr(data-label); }
+nav.dg-toc::before { content: "目次"; }
+
+nav.dg-toc {
+  margin: 0 0 40px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+nav.dg-toc > ol {
+  list-style: none;
+  counter-reset: toc;
+  margin: 0;
+  padding: 0;
+}
+nav.dg-toc li { margin: 1px 0; }
+nav.dg-toc > ol > li { counter-increment: toc; }
+nav.dg-toc > ol > li::before {
+  content: counter(toc, decimal-leading-zero);
+  font-family: var(--dg-font-mono);
+  font-size: 12.5px;
+  color: var(--dg-accent1);
+  margin-right: .8em;
+}
+nav.dg-toc ol ol { list-style: none; margin: 0; padding-left: 2.6em; }
+nav.dg-toc a { color: var(--dg-ink-body); }
+nav.dg-toc a:hover { color: var(--dg-link); }
+
+.dg-chip {
+  display: inline-block;
+  border: var(--dg-border-w) solid var(--dg-border);
+  border-radius: 8px;
+  padding: 0 .6em;
+  font-size: 13.5px;
+  line-height: 1.7;
+  background: var(--dg-surface);
+  color: var(--dg-ink);
+  margin: 2px 1px;
+}
+
+blockquote {
+  background: var(--dg-surface);
+  border: var(--dg-border-w) solid var(--dg-border);
+  border-radius: var(--dg-radius);
+  padding: 18px 24px;
+  margin: 22px 0;
+}
+
+blockquote .dg-translation {
+  border-top: var(--dg-border-w) solid var(--dg-rule);
+  padding-top: 12px;
+}
+
+blockquote cite {
+  display: block;
+  font-family: var(--dg-font-mono);
+  font-size: 12.5px;
+  font-style: normal;
+  color: var(--dg-muted);
+  margin-top: 10px;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: var(--dg-border-w) solid var(--dg-border);
+  margin: 16px 0;
+  background: var(--dg-surface);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+th, td {
+  border: var(--dg-border-w) solid var(--dg-rule);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+th {
+  color: var(--dg-ink);
+  background: var(--dg-surface-alt);
+  font-weight: 700;
+}
+
+thead th { border-bottom: var(--dg-border-w) solid var(--dg-border); }
+
+tbody th {
+  background: var(--dg-surface);
+  font-weight: 600;
+  width: 30%;
+}
+
+caption {
+  caption-side: bottom;
+  color: var(--dg-muted);
+  font-size: 13px;
+  text-align: left;
+  padding-top: 8px;
+}
+
+.dg-table-scroll { overflow-x: auto; margin: 16px 0; }
+.dg-table-scroll > table {
+  width: max-content;
+  min-width: 100%;
+  table-layout: auto;
+  margin: 0;
+}
+.dg-table-scroll > table th,
+.dg-table-scroll > table td { white-space: nowrap; overflow-wrap: normal; }
+
+aside dl { margin: 0; }
+aside dt {
+  font-weight: 700;
+  color: var(--dg-ink);
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+aside dd {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--dg-rule);
+  overflow-wrap: anywhere;
+}
+aside dd:last-child { border-bottom: none; }
+aside h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+  padding: 0;
+  border-left: none;
+}
+
+code, kbd, samp {
+  font-family: var(--dg-font-mono);
+  font-size: 0.92em;
+}
+
+:not(pre) > code {
+  background: var(--dg-surface-alt);
+  border-radius: 5px;
+  padding: .08em .35em;
+}
+
+pre {
+  background: var(--dg-surface);
+  border: var(--dg-border-w) solid var(--dg-border);
+  border-radius: var(--dg-radius);
+  padding: 14px 18px;
+  overflow-x: auto;
+  line-height: 1.65;
+  margin: 18px 0;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 13.5px;
+}
+
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in,
+.hljs-type, .hljs-name, .hljs-section {
+  color: var(--dg-accent1);
+  font-weight: 700;
+}
+
+.hljs-string, .hljs-attr, .hljs-literal,
+.hljs-number, .hljs-regexp, .hljs-symbol, .hljs-bullet {
+  color: var(--dg-accent2);
+}
+
+.hljs-title, .hljs-title.function_, .hljs-variable, .hljs-params,
+.hljs-attribute, .hljs-selector-id, .hljs-selector-class {
+  color: var(--dg-ink);
+}
+
+.hljs-comment, .hljs-quote, .hljs-meta {
+  color: var(--dg-muted);
+  font-style: italic;
+}
+
+.hljs-deletion { color: var(--dg-del-ink); }
+.hljs-addition { color: var(--dg-add-ink); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+pre.dg-diff { padding: 12px 0; line-height: 1.5; }
+
+pre.dg-diff code { display: block; white-space: normal; }
+
+pre.dg-diff .add,
+pre.dg-diff .del,
+pre.dg-diff .ctx {
+  display: block;
+  padding: 0 18px 0 8px;
+  white-space: pre-wrap;
+}
+pre.dg-diff .add::before,
+pre.dg-diff .del::before,
+pre.dg-diff .ctx::before {
+  display: inline-block;
+  width: 1.4em;
+  color: var(--dg-muted);
+}
+pre.dg-diff .add { background: var(--dg-add-bg); color: var(--dg-add-ink); }
+pre.dg-diff .add::before { content: "+"; color: var(--dg-add-ink); }
+pre.dg-diff .del { background: var(--dg-del-bg); color: var(--dg-del-ink); }
+pre.dg-diff .del::before { content: "-"; color: var(--dg-del-ink); }
+pre.dg-diff .ctx::before { content: " "; }
+
+figure { margin: 24px 0; }
+
+figure > :not(figcaption) {
+  background: var(--dg-surface);
+  border: var(--dg-border-w) solid var(--dg-border);
+  border-radius: var(--dg-radius);
+  padding: 18px;
+  display: block;
+  max-width: 100%;
+  margin: 0;
+}
+
+figure > svg, figure > img { height: auto; }
+figure > img { width: auto; margin: 0 auto; }
+
+figure svg {
+  color: var(--dg-ink-body);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  font-family: var(--dg-font-sans);
+}
+figure svg text { fill: currentColor; stroke: none; }
+figure svg .fill { fill: currentColor; stroke: none; }
+figure svg .muted { color: var(--dg-muted); }
+figure svg .accent1 { color: var(--dg-accent1); }
+figure svg .accent2 { color: var(--dg-accent2); }
+
+figure svg .c1, .dg-chip.c1 { color: var(--dg-c1); }
+figure svg .c2, .dg-chip.c2 { color: var(--dg-c2); }
+figure svg .c3, .dg-chip.c3 { color: var(--dg-c3); }
+figure svg .c4, .dg-chip.c4 { color: var(--dg-c4); }
+figure svg .c5, .dg-chip.c5 { color: var(--dg-c5); }
+.dg-chip[class*=" c"] { border-color: currentColor; }
+
+figcaption {
+  color: var(--dg-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+pre.dg-mermaid { white-space: pre; }
+
+div.dg-mermaid {
+  position: relative;
+  background: var(--dg-surface);
+  border: var(--dg-border-w) solid var(--dg-border);
+  border-radius: var(--dg-radius);
+  padding: 18px;
+  margin: 24px 0;
+  overflow-x: auto;
+}
+figure > div.dg-mermaid { margin: 0; }
+div.dg-mermaid > svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+.dg-copy {
+  font-family: var(--dg-font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--dg-muted);
+  background: var(--dg-surface);
+  border: 1px solid var(--dg-rule);
+  border-radius: 6px;
+  padding: 1px 7px;
+  cursor: pointer;
+}
+.dg-copy:hover { color: var(--dg-ink); border-color: var(--dg-border); }
+.dg-copy:focus-visible { outline: 2px solid var(--dg-accent1); outline-offset: 2px; }
+
+div.dg-mermaid > .dg-copy { position: absolute; top: 8px; right: 8px; opacity: 0; }
+div.dg-mermaid:hover > .dg-copy,
+div.dg-mermaid:focus-within > .dg-copy { opacity: 1; }
+
+.dg-code { position: relative; }
+.dg-code > .dg-copy { position: absolute; top: 8px; right: 8px; opacity: 0; }
+.dg-code:hover > .dg-copy,
+.dg-code:focus-within > .dg-copy { opacity: 1; }
+
+.dg-math-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.dg-math-block > mjx-container { margin: 0 !important; }
+.dg-math-block > .dg-copy { flex: none; opacity: 0; }
+.dg-math-block:hover > .dg-copy,
+.dg-math-block:focus-within > .dg-copy { opacity: 1; }
+
+.dg-math-inline { white-space: nowrap; position: relative; }
+.dg-math-inline > .dg-copy {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 4px;
+  opacity: 0;
+  pointer-events: none;
+  font-size: 10px;
+  z-index: 1;
+}
+.dg-math-inline:hover > .dg-copy,
+.dg-math-inline:focus-within > .dg-copy { opacity: 1; pointer-events: auto; }
+
+.dg-theme-toggle {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 50;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: var(--dg-border-w) solid var(--dg-accent1);
+  border-radius: 50%;
+  background: var(--dg-surface);
+  color: var(--dg-accent1);
+  cursor: pointer;
+  padding: 0;
+}
+.dg-theme-toggle:hover { background: var(--dg-surface-alt); }
+.dg-theme-toggle:focus-visible { outline: 2px solid var(--dg-accent1); outline-offset: 2px; }
+.dg-theme-toggle svg { width: 17px; height: 17px; display: block; }
+
+@media print {
+  @page { size: A4; margin: 16mm; }
+
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --dg-bg: #FFFFFF;
+    --dg-surface: #FFFFFF;
+    --dg-surface-alt: #F5F5F5;
+    --dg-ink: #000000;
+    --dg-ink-body: #1A1A1A;
+    --dg-muted: #555555;
+    --dg-border: #000000;
+    --dg-rule: #BBBBBB;
+    --dg-accent1: #005F5F;
+    --dg-accent2: #8A3F07;
+  }
+
+  body { font-size: 10.5pt; line-height: 1.7; background: #fff; }
+
+  .dg-page, .dg-page:not(:has(aside)) { max-width: none; padding: 0; }
+
+  .dg-copy, .dg-theme-toggle { display: none !important; }
+
+  a { color: var(--dg-link); }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--dg-font-mono);
+    font-size: 8.5pt;
+    color: var(--dg-muted);
+    word-break: break-all;
+  }
+
+  h1, h2, h3, h4 { break-after: avoid; }
+  table, figure, blockquote, pre, .dg-card, .dg-note, div.dg-mermaid { break-inside: avoid; }
+  thead { display: table-header-group; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+</style>
+<script>
+(function () {
+  var KEY = 'dg-theme';
+  var root = document.documentElement;
+
+  function stored() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function save(v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+  }
+  function systemDark() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function current() {
+    return root.getAttribute('data-theme') || (systemDark() ? 'dark' : 'light');
+  }
+
+  var s = stored();
+  if (s === 'dark' || s === 'light') root.setAttribute('data-theme', s);
+
+  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.3 8.3 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5z"/></svg>';
+
+  function build() {
+    if (document.querySelector('.dg-theme-toggle')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dg-theme-toggle';
+
+    function paint() {
+      var dark = current() === 'dark';
+      btn.innerHTML = dark ? SUN : MOON;
+      var label = dark ? 'ライトモードに切り替え' : 'ダークモードに切り替え';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      save(next);
+      paint();
+      document.dispatchEvent(new CustomEvent('dg:themechange', { detail: { theme: next } }));
+    });
+
+    paint();
+    document.body.appendChild(btn);
+
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function () {
+        if (!stored()) {
+          paint();
+          document.dispatchEvent(new CustomEvent('dg:themechange', { detail: { theme: current() } }));
+        }
+      };
+      mq.addEventListener ? mq.addEventListener('change', onChange) : mq.addListener(onChange);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
+  }
+})();
+
+</script>
+<script>
+window.dgCopy = (function () {
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+
+  function write(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { fallback(text); });
+    }
+    fallback(text);
+    return Promise.resolve();
+  }
+
+  function button(text, label) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dg-copy';
+    btn.textContent = 'copy';
+    btn.setAttribute('aria-label', label || 'コピー');
+    btn.addEventListener('click', function () {
+      write(text).then(function () {
+        btn.textContent = 'copied';
+        setTimeout(function () { btn.textContent = 'copy'; }, 1200);
+      });
+    });
+    return btn;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('pre:not(.dg-mermaid)').forEach(function (pre) {
+      var host = document.createElement('div');
+      host.className = 'dg-code';
+      pre.parentNode.insertBefore(host, pre);
+      host.appendChild(pre);
+      host.appendChild(button(pre.textContent.replace(/\n$/, ''), 'コードをコピー'));
+    });
+  });
+
+  return { write: write, button: button };
+})();
+
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var used = {};
+  document.querySelectorAll('[id]').forEach(function (el) { used[el.id] = true; });
+
+  function slug(text) {
+    var s = text.trim().toLowerCase()
+      .replace(/[\s　]+/g, '-')
+      .replace(/[^\p{L}\p{N}_-]+/gu, '')
+      .replace(/^-+|-+$/g, '');
+    return s || 'section';
+  }
+
+  document.querySelectorAll('main h2, main h3').forEach(function (h) {
+    if (!h.id) {
+      var base = slug(h.textContent), id = base, n = 2;
+      while (used[id]) id = base + '-' + n++;
+      h.id = id;
+      used[id] = true;
+    }
+    var a = document.createElement('a');
+    a.className = 'dg-anchor';
+    a.href = '#' + h.id;
+    a.textContent = '#';
+    a.setAttribute('aria-label', 'この見出しへのリンク');
+    h.appendChild(a);
+  });
+});
+
+</script>
+<script>
+(function () {
+  function attach(item) {
+    var root = item.typesetRoot;
+    if (!root || !root.parentNode || !window.dgCopy) return;
+    var display = item.display;
+    var wrap = document.createElement(display ? 'div' : 'span');
+    wrap.className = display ? 'dg-math-block' : 'dg-math-inline';
+    root.parentNode.insertBefore(wrap, root);
+    wrap.appendChild(root);
+    var tex = display ? '$$' + item.math + '$$' : '$' + item.math + '$';
+    wrap.appendChild(window.dgCopy.button(tex, '数式の LaTeX をコピー'));
+  }
+
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true
+    },
+    svg: { fontCache: 'global' },
+    options: {
+      ignoreHtmlClass: 'dg-copy|dg-mermaid|hljs',
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    startup: {
+      pageReady: function () {
+        return MathJax.startup.defaultPageReady().then(function () {
+          for (var item of MathJax.startup.document.math) { attach(item); }
+        });
+      }
+    }
+  };
+})();
+
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function () { hljs.highlightAll(); });</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/12.3.0/mermaid.min.js"></script>
+<script>
+(function () {
+  if (!window.mermaid) return;
+
+  var blocks = [];
+
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function config() {
+    var css = getComputedStyle(document.documentElement);
+    var v = function (n) { return css.getPropertyValue(n).trim(); };
+    // Mermaid parses colors itself and rejects light-dark(), so resolve tokens to rgb() first
+    var probe = document.createElement('span');
+    probe.style.display = 'none';
+    document.body.appendChild(probe);
+    var color = function (n) {
+      probe.style.color = 'var(' + n + ')';
+      return getComputedStyle(probe).color;
+    };
+    var surface = color('--dg-surface'), alt = color('--dg-surface-alt');
+    var ink = color('--dg-ink-body'), border = color('--dg-border');
+    // The dark border token is tuned for frames; as a 1px edge it nearly vanishes, so lift edges to muted
+    var line = isDark() ? color('--dg-muted') : border;
+    probe.remove();
+    return {
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      // ELK routes edges orthogonally and minimizes crossings; dagre tangles once a graph has cross edges.
+      // Mermaid 12 already defaults to it, but pin it so a version change cannot silently fall back.
+      layout: 'elk',
+      // The default `neo` look adds node shadows the flat design system does not use
+      look: 'classic',
+      darkMode: isDark(),
+      fontFamily: v('--dg-font-sans'),
+      flowchart: { htmlLabels: true, padding: 12 },
+      sequence: { mirrorActors: false, messageMargin: 40, boxMargin: 10 },
+      themeVariables: {
+        background: surface,
+        primaryColor: surface,
+        primaryTextColor: ink,
+        primaryBorderColor: border,
+        secondaryColor: alt,
+        secondaryTextColor: ink,
+        secondaryBorderColor: border,
+        tertiaryColor: alt,
+        tertiaryTextColor: ink,
+        tertiaryBorderColor: border,
+        lineColor: line,
+        arrowheadColor: line,
+        textColor: ink,
+        noteBkgColor: alt,
+        noteTextColor: ink,
+        noteBorderColor: border,
+        actorBkg: surface,
+        actorBorder: border,
+        actorTextColor: ink,
+        signalColor: ink,
+        signalTextColor: ink,
+        labelBoxBkgColor: alt,
+        labelBoxBorderColor: border,
+        labelTextColor: ink,
+        loopTextColor: ink,
+        activationBkgColor: alt,
+        activationBorderColor: border,
+        sequenceNumberColor: surface,
+        mainBkg: surface,
+        nodeBorder: border,
+        clusterBkg: alt,
+        clusterBorder: border,
+        edgeLabelBackground: surface,
+        titleColor: ink
+      }
+    };
+  }
+
+  function collect() {
+    document.querySelectorAll('pre.dg-mermaid').forEach(function (pre, i) {
+      var code = pre.querySelector('code') || pre;
+      var src = code.textContent.replace(/^\n+|\s+$/g, '');
+      var host = document.createElement('div');
+      host.className = 'dg-mermaid';
+      pre.parentNode.replaceChild(host, pre);
+      blocks.push({ host: host, src: src, id: 'dg-mermaid-' + i });
+    });
+  }
+
+  function render() {
+    if (!blocks.length) return;
+    // Run initialize inside the chain so a synchronous throw also falls back to the source
+    var ready = Promise.resolve().then(function () { mermaid.initialize(config()); });
+    blocks.forEach(function (b) {
+      ready.then(function () { return mermaid.render(b.id, b.src); }).then(function (res) {
+        b.host.innerHTML = res.svg;
+        if (window.dgCopy) {
+          b.host.appendChild(window.dgCopy.button(b.src, 'Mermaid 記法をコピー'));
+        }
+      }).catch(function (err) {
+        var pre = document.createElement('pre');
+        pre.textContent = b.src;
+        b.host.innerHTML = '';
+        b.host.appendChild(pre);
+        if (window.console) console.error('mermaid render failed', err);
+      });
+    });
+  }
+
+  function start() {
+    collect();
+    var ready = (document.fonts && document.fonts.ready) || Promise.resolve();
+    ready.then(render, render);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+
+  document.addEventListener('dg:themechange', render);
+})();
+
+</script>
+<script>
+// generated by scripts/build-site.mjs
+window.SRC = {
+ "booking": "/**\n * 2 つの予約が時間帯を共有するなら true を返す。\n * 予約は半開区間 [start, end) で、時刻は分単位の整数、start < end。\n * 終了時刻と開始時刻が一致するだけ (連続する予約) なら重複しない。\n */\nexport function overlaps(aStart: number, aEnd: number, bStart: number, bEnd: number): boolean {\n  const startsInside = bStart <= aStart && aStart < bEnd;\n  const endsInside = bStart < aEnd && aEnd <= bEnd;\n  return startsInside || endsInside;\n}\n",
+ "booking_fixed": "/**\n * 2 つの予約が時間帯を共有するなら true を返す。\n * 予約は半開区間 [start, end) で、時刻は分単位の整数、start < end。\n * 終了時刻と開始時刻が一致するだけ (連続する予約) なら重複しない。\n */\nexport function overlaps(aStart: number, aEnd: number, bStart: number, bEnd: number): boolean {\n  return aStart < bEnd && bStart < aEnd;\n}\n",
+ "pagination": "/**\n * total 件を 1 ページ perPage 件ずつ表示するのに必要なページ数。\n * total は 0 以上、perPage は 1 以上の整数。\n */\nexport function pageCount(total: number, perPage: number): number {\n  return Math.floor(total / perPage) + 1;\n}\n",
+ "pagination_fixed": "/**\n * total 件を 1 ページ perPage 件ずつ表示するのに必要なページ数。\n * total は 0 以上、perPage は 1 以上の整数。\n */\nexport function pageCount(total: number, perPage: number): number {\n  return Math.ceil(total / perPage);\n}\n",
+ "search": "/**\n * 昇順に並んだ配列 xs に target が含まれるなら true を返す。\n */\nexport function contains(xs: number[], target: number): boolean {\n  let lo = 0;\n  let hi = xs.length - 1;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (xs[mid] === target) return true;\n    if (xs[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return false;\n}\n",
+ "search_fixed": "/**\n * 昇順に並んだ配列 xs に target が含まれるなら true を返す。\n */\nexport function contains(xs: number[], target: number): boolean {\n  let lo = 0;\n  let hi = xs.length - 1;\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (xs[mid] === target) return true;\n    if (xs[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return false;\n}\n",
+ "examples.test": "// 開発者が書いた (ありがちな) テスト。バグのある版もすべて通る\nimport assert from \"node:assert/strict\";\nimport { overlaps } from \"./booking.ts\";\nimport { pageCount } from \"./pagination.ts\";\nimport { contains } from \"./search.ts\";\n\nassert.equal(overlaps(0, 60, 30, 90), true); // 後半が重なる\nassert.equal(overlaps(30, 90, 0, 60), true); // 前半が重なる\nassert.equal(overlaps(0, 60, 60, 120), false); // 連続する予約\nassert.equal(overlaps(0, 60, 120, 180), false); // 離れている\n\nassert.equal(pageCount(5, 10), 1);\nassert.equal(pageCount(15, 10), 2);\n\nassert.equal(contains([1, 3, 5, 7], 3), true);\nassert.equal(contains([1, 3, 5, 7], 4), false);\nassert.equal(contains([], 1), false);\nconsole.log(\"all tests passed\");\n"
+};
+window.RUNS = {
+ "contains": {
+  "Verify.lean": "/-\nbreeze lane run: `contains` in `src/search.ts` (TypeScript).\n-/\nimport LHL.Notation\nimport LHL.WfCheck\nimport LHL.Interp.Sound\nimport LHL.Interp.Entry\n\nnamespace Scratch.Contains\n\nopen LHL LHL.Interp\n\n/-! ## Encoding\n\nThe array `xs` is the global array `xs` of length `len`, passed as `n`\n(`xs.length`).  `Math.floor((lo + hi) / 2)` is Euclidean `/` (inside the\nloop `0 ≤ lo < hi`, so the sum is non-negative).  `return true` / `return\nfalse` become `RETURN 1` / `RETURN 0`.  An out-of-range `xs[mid]` faults here,\nwhere TypeScript would yield `undefined` (ledger).  The harness `main` stores\nthe result in the global `r`. -/\n\ndef contains : Proc where\n  params := [\"n\", \"target\"]\n  locals := [\"lo\", \"hi\", \"mid\"]\n  body :=\n    \"lo\" ::= 0 ;;\n    \"hi\" ::= V \"n\" - 1 ;;\n    WHILE (V \"lo\" <? V \"hi\")\n      (\"mid\" ::= (V \"lo\" + V \"hi\") / 2 ;;\n        IF (A \"xs\" (V \"mid\") ==? V \"target\")\n          (RETURN 1)\n          (IF (A \"xs\" (V \"mid\") <? V \"target\")\n            (\"lo\" ::= V \"mid\" + 1)\n            (\"hi\" ::= V \"mid\" - 1))) ;;\n    RETURN 0\n\ndef main : Proc where\n  params := []\n  locals := [\"t\"]\n  body :=\n    \"t\" ::= CALL \"contains\" [G \"len\", G \"target\"] ;;\n    G \"r\" ::= V \"t\"\n\ndef prog : Program where\n  ints := [\"len\", \"target\", \"r\"]\n  arrays := [(\"xs\", G \"len\")]\n  procs := [(\"main\", main), (\"contains\", contains)]\n  main := \"main\"\n\nexample : checkProgram prog = true := by decide\n\n/-! ## Specification\n\n\"昇順に並んだ配列 xs に target が含まれるなら true\": for every sorted array\nof safe integers, the result is `1` exactly when `target` is an element of\n`xs`. -/\n\ndef safe (x : Int) : Prop := -9007199254740991 ≤ x ∧ x ≤ 9007199254740991\n\ndef spec : Spec where\n  pre := fun σ =>\n    0 ≤ σ.gv \"len\" ∧ σ.gv \"len\" ≤ 4294967295 ∧ safe (σ.gv \"target\") ∧\n    (∀ x ∈ σ.arr \"xs\", safe x) ∧ (σ.arr \"xs\").Pairwise (· ≤ ·)\n  post := fun σ e =>\n    (e.state.gv \"r\" = 0 ∨ e.state.gv \"r\" = 1) ∧\n    (e.state.gv \"r\" = 1 ↔ σ.gv \"target\" ∈ σ.arr \"xs\")\n\n/-! ## Checks against the tests\n\nThe reference interpreter reproduces the three tests of\n`src/examples.test.ts`; `post` accepts each expected result and rejects the\nopposite one. -/\n\ndef input (xs : List Int) (target : Int) : State :=\n  mkEntry prog (vals [(\"len\", xs.length), (\"target\", target)]) (arrs [(\"xs\", xs)])\n\ndef result (xs : List Int) (target : Int) : Option Int :=\n  match runMain prog 1000 (input xs target) [] with\n  | .done (.ok e, _) => some (e.state.gv \"r\")\n  | _ => none\n\nexample : result [1, 3, 5, 7] 3 = some 1 := by decide\nexample : result [1, 3, 5, 7] 4 = some 0 := by decide\nexample : result [] 1 = some 0 := by decide\n\nexample : spec.post (input [1, 3, 5, 7] 3) (.ok ((input [1, 3, 5, 7] 3).updGVar \"r\" 1)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input [1, 3, 5, 7] 3) (.ok ((input [1, 3, 5, 7] 3).updGVar \"r\" 0)) := by\n  simp only [spec]; decide\nexample : spec.post (input [1, 3, 5, 7] 4) (.ok ((input [1, 3, 5, 7] 4).updGVar \"r\" 0)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input [1, 3, 5, 7] 4) (.ok ((input [1, 3, 5, 7] 4).updGVar \"r\" 1)) := by\n  simp only [spec]; decide\nexample : spec.post (input [] 1) (.ok ((input [] 1).updGVar \"r\" 0)) := by\n  simp only [spec]; decide\n\n/-! ## Refutation\n\n`contains([1, 3, 5, 7], 7)`: the search narrows to `lo = hi = 3`, and the\nloop `while (lo < hi)` stops before looking at `xs[3] = 7`, so it returns\nfalse.  The same happens for `contains([5], 5)`: a one-element array is\nnever examined. -/\n\nexample : result [1, 3, 5, 7] 7 = some 0 := by decide\nexample : result [5] 5 = some 0 := by decide\n\ntheorem contains_not_ok : ¬ Holds spec prog :=\n  not_holds_of_runMain (n := 1000) (hs := [])\n    (gv := vals [(\"len\", 4), (\"target\", 7)]) (contents := arrs [(\"xs\", [1, 3, 5, 7])])\n    (bad := fun e => e.state.gv \"r\" == 0) rfl\n    (by simp only [spec, safe]; decide)\n    (by\n      intro e hbad hpost\n      have hr : e.state.gv \"r\" = 0 := by simpa using hbad\n      have hm : (mkEntry prog (vals [(\"len\", 4), (\"target\", 7)]) (arrs [(\"xs\", [1, 3, 5, 7])])).gv\n          \"target\" ∈\n          (mkEntry prog (vals [(\"len\", 4), (\"target\", 7)]) (arrs [(\"xs\", [1, 3, 5, 7])])).arr \"xs\" :=\n        by decide\n      have := hpost.2.mpr hm\n      omega)\n    (by decide)\n\nend Scratch.Contains\n",
+  "INPUT.md": "# Input\n\n## 検査対象\n\n`src/search.ts` の `contains(xs, target): boolean`。呼び出す関数はない。\n\n- 元のパス: `20261217-code-proof/src/search.ts`\n- sha256: `f3d01b3104e23667fde931e8de72a03cdd639618bb27ed35ed13e45298f5707c` (このディレクトリの `search.ts` は無変更のコピー)\n\n```ts\nexport function contains(xs: number[], target: number): boolean {\n  let lo = 0;\n  let hi = xs.length - 1;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (xs[mid] === target) return true;\n    if (xs[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return false;\n}\n```\n\n## 非形式な仕様 (docstring)\n\n1. 昇順に並んだ配列 xs に target が含まれるなら true を返す。\n\n## テスト (`src/examples.test.ts`)\n\n| 呼び出し | 期待値 |\n|---|---|\n| `contains([1, 3, 5, 7], 3)` | `true` |\n| `contains([1, 3, 5, 7], 4)` | `false` |\n| `contains([], 1)` | `false` |\n\n## 入力と出力\n\n- `xs` は `number[]`、`target` は `number`。docstring から `xs` は昇順 (重複は許す)\n- 戻り値は `boolean`\n\n## 仕様が決めていないこと\n\n- 整数でない値、`NaN`、`Infinity`: このランでは安全な整数に限定した (LEDGER で under として記録)\n- 昇順でない配列: docstring の前提外として検査しない\n- 重複する値のどれを見つけるか: 戻り値が真偽値なので観測できない\n",
+  "LEDGER.md": "# search.ts: ledger\n\n## Approximations\n\n| source | encoding | class |\n|---|---|---|\n| `xs: number[]` | 長さ `len` のグローバル配列 `xs`。`len` を `n` (= `xs.length`) として渡す | exact (関数は配列を読むだけで書き換えない) |\n| 要素と `target` の値 | 非有界の `Int`。`pre` で安全な整数に限定 | under: 整数でない値、`NaN`、`Infinity` は検査範囲外。整数の範囲では `===`、`<` は整数の比較と一致する |\n| `xs.length` | `0 <= len <= 2^32-1` | exact (JavaScript の配列長の上限) |\n| `Math.floor((lo + hi) / 2)` | Euclidean `/` | exact: ループ内では `0 <= lo < hi < 2^32` なので和は非負で、浮動小数点でも正確 |\n| `xs[mid]` | `A \"xs\" (V \"mid\")`。範囲外は fault | over: TS は範囲外で `undefined` を返すが、エンコードでは失敗にする。このバグのある版では `0 <= lo <= mid < hi <= len-1` なので範囲外の読み取りは起きない (difftest でも FAULT は 0 件) |\n| `if (...) return true; if (...) lo = ...; else hi = ...` | `IF (...) (RETURN 1) (IF (...) (...) (...))` | exact (return 後の文は実行されない) |\n| 戻り値の `boolean` | `true` → 1、`false` → 0 | exact |\n| エントリポイントがない | ハーネスの `main` が `r = contains(xs, target)` を実行する | exact |\n\n## Spec\n\n| conjunct | source |\n|---|---|\n| `pre`: `0 <= len <= 2^32-1` | 配列長 |\n| `pre`: 要素と `target` が安全な整数 | 検査範囲の限定 (Approximations の under) |\n| `pre`: `xs` は昇順 (`List.Pairwise (· ≤ ·)`、重複可) | docstring「昇順に並んだ配列」 |\n| `post`: `r` は 0 か 1 | 戻り値が `boolean` |\n| `post`: `r = 1` ⇔ `target ∈ xs` | docstring「含まれるなら true」。含まれないなら false と読んだ |\n| checks: 3 つのテスト | `post` は期待値を受け入れ、反対の値を拒否する |\n\n## Native comparison\n\n`difftest/`: 670 agreed, 0 disagreed, 0 failed to run。値 {1,3,5,7} の長さ 0〜4 の昇順配列 (重複あり、70 通り) × target 0〜8 (630)、長さ 0〜20 のランダムな昇順配列 40。\n\n## Frozen\n\nencoding と spec を書いた後、反例の証明の前に hash を取った:\n\nfrozen: 711a4632329105d845d04c9038fe746ea391842b067b1dad2c1b8e9243f8537f\n",
+  "REPORT.md": "# contains — breeze lane: bug confirmed\n\n`contains` は、探索範囲が 1 要素まで絞られた時点でループを抜けてしまい、その要素を調べない。そのため配列の末尾の要素や、1 要素だけの配列の要素を「含まれない」と答える。ループの条件が `lo < hi` で、`lo <= hi` になっていない。\n\n## Witness\n\n- Call: `contains([1, 3, 5, 7], 7)`\n- Claimed violation: 7 は配列に含まれるので仕様では `true`。関数は `false` を返す。探索は `lo = hi = 3` まで進むが、`lo < hi` が偽になって `xs[3]` を見ずに終わる。`contains([5], 5)` も同じ理由で `false`\n- Legality: 昇順の整数配列と整数の target。docstring の前提を満たす。`contains` は export された公開関数\n- Replay: `node replay.ts` (Node v22.23.5) → `contains([1, 3, 5, 7], 7) = false (expected true)`、exit 42。`search.ts` は `src/search.ts` の無変更コピー (sha256 `f3d01b31…`)\n- Original-project reproduction: コピーと元のファイルは同一\n- Execution boundary: 使い捨てのクラウドコンテナ。関数は純粋\n- Remaining uncertainty: なし\n\n## What was checked\n\n- **Property**: 結果は真偽値で、`true` になるのは `target` が `xs` の要素のときに限る\n- **Inputs**: 安全な整数からなる長さ `2^32-1` 以下の昇順配列 (重複可) と安全な整数の `target`\n- **Not checked**: 整数でない値・`NaN`・`Infinity` (under)、昇順でない配列、終了性\n- **Native-run check**: `difftest/` の 670 入力で、エンコードと TS が 670 一致、0 不一致、0 実行失敗\n- **Approximations**: 値を整数に限定した点が under、範囲外の読み取りを失敗にした点が over (この版では起きない)。ほかは exact (`LEDGER.md`)\n\n## Fix\n\n`while (lo <= hi)` (`src/search_fixed.ts`)。**このランでは未適用、この証明の対象外**。修正版は別のラン `contains-fixed` で検査した。\n\n## Evidence\n\n`Verify.lean`、定理 `contains_not_ok` (エンコードについての定理)。`breeze_check.py`: `PASS contains_not_ok (wp refutation)`。freeze hash は `LEDGER.md`。\n\n## Trust\n\n| what | basis |\n|---|---|\n| the encoding | エージェントが書いた。対応関係と仕様の対応は `LEDGER.md` |\n",
+  "replay.ts": "// Verify.lean の反例を元の TypeScript で再現する: contains([1, 3, 5, 7], 7)\n// 7 は配列の末尾にあるので仕様では true\n// 終了コード 42: バグを再現 / 0: 仕様どおり\nimport { contains } from \"./search.ts\";\n\nconst got = contains([1, 3, 5, 7], 7);\nconsole.log(`contains([1, 3, 5, 7], 7) = ${got} (expected true)`);\nconsole.log(`contains([5], 5) = ${contains([5], 5)} (expected true)`);\nprocess.exit(got === true ? 0 : 42);\n"
+ },
+ "contains-fixed": {
+  "Verify.lean": "/-\nbreeze lane run: `contains` in `src/search_fixed.ts` (TypeScript), the fixed version.\n-/\nimport LHL.Notation\nimport LHL.WfCheck\nimport LHL.WP.WPHelpers\nimport LHL.WP.WPSoundAndComplete\nimport LHL.Interp.Entry\n\nnamespace Scratch.ContainsFixed\n\nopen LHL LHL.WP LHL.Interp\n\n/-! ## Encoding\n\nThe array `xs` is the global array `xs` of length `len`, passed as `n`\n(`xs.length`).  `Math.floor((lo + hi) / 2)` is Euclidean `/` (inside the\nloop `0 ≤ lo ≤ hi`, so the sum is non-negative).  `return true` / `return\nfalse` become `RETURN 1` / `RETURN 0`.  An out-of-range `xs[mid]` faults here,\nwhere TypeScript would yield `undefined` (ledger).  The harness `main` stores\nthe result in the global `r`. -/\n\ndef contains : Proc where\n  params := [\"n\", \"target\"]\n  locals := [\"lo\", \"hi\", \"mid\"]\n  body :=\n    \"lo\" ::= 0 ;;\n    \"hi\" ::= V \"n\" - 1 ;;\n    WHILE (V \"lo\" <=? V \"hi\")\n      (\"mid\" ::= (V \"lo\" + V \"hi\") / 2 ;;\n        IF (A \"xs\" (V \"mid\") ==? V \"target\")\n          (RETURN 1)\n          (IF (A \"xs\" (V \"mid\") <? V \"target\")\n            (\"lo\" ::= V \"mid\" + 1)\n            (\"hi\" ::= V \"mid\" - 1))) ;;\n    RETURN 0\n\ndef main : Proc where\n  params := []\n  locals := [\"t\"]\n  body :=\n    \"t\" ::= CALL \"contains\" [G \"len\", G \"target\"] ;;\n    G \"r\" ::= V \"t\"\n\ndef prog : Program where\n  ints := [\"len\", \"target\", \"r\"]\n  arrays := [(\"xs\", G \"len\")]\n  procs := [(\"main\", main), (\"contains\", contains)]\n  main := \"main\"\n\nexample : checkProgram prog = true := by decide\n\n/-! ## Specification\n\n\"昇順に並んだ配列 xs に target が含まれるなら true\": for every sorted array\nof safe integers, the result is `1` exactly when `target` is an element of\n`xs`. -/\n\ndef safe (x : Int) : Prop := -9007199254740991 ≤ x ∧ x ≤ 9007199254740991\n\ndef spec : Spec where\n  pre := fun σ =>\n    0 ≤ σ.gv \"len\" ∧ σ.gv \"len\" ≤ 4294967295 ∧ safe (σ.gv \"target\") ∧\n    (∀ x ∈ σ.arr \"xs\", safe x) ∧ (σ.arr \"xs\").Pairwise (· ≤ ·)\n  post := fun σ e =>\n    (e.state.gv \"r\" = 0 ∨ e.state.gv \"r\" = 1) ∧\n    (e.state.gv \"r\" = 1 ↔ σ.gv \"target\" ∈ σ.arr \"xs\")\n\n/-! ## Checks against the tests\n\nThe reference interpreter reproduces the three tests of\n`src/examples.test.ts`; `post` accepts each expected result and rejects the\nopposite one. -/\n\ndef input (xs : List Int) (target : Int) : State :=\n  mkEntry prog (vals [(\"len\", xs.length), (\"target\", target)]) (arrs [(\"xs\", xs)])\n\ndef result (xs : List Int) (target : Int) : Option Int :=\n  match runMain prog 1000 (input xs target) [] with\n  | .done (.ok e, _) => some (e.state.gv \"r\")\n  | _ => none\n\nexample : result [1, 3, 5, 7] 3 = some 1 := by decide\nexample : result [1, 3, 5, 7] 4 = some 0 := by decide\nexample : result [] 1 = some 0 := by decide\nexample : result [1, 3, 5, 7] 7 = some 1 := by decide\nexample : result [5] 5 = some 1 := by decide\n\nexample : spec.post (input [1, 3, 5, 7] 3) (.ok ((input [1, 3, 5, 7] 3).updGVar \"r\" 1)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input [1, 3, 5, 7] 3) (.ok ((input [1, 3, 5, 7] 3).updGVar \"r\" 0)) := by\n  simp only [spec]; decide\nexample : spec.post (input [1, 3, 5, 7] 4) (.ok ((input [1, 3, 5, 7] 4).updGVar \"r\" 0)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input [1, 3, 5, 7] 4) (.ok ((input [1, 3, 5, 7] 4).updGVar \"r\" 1)) := by\n  simp only [spec]; decide\nexample : spec.post (input [] 1) (.ok ((input [] 1).updGVar \"r\" 0)) := by\n  simp only [spec]; decide\n\n/-! ## Proof\n\nLoop invariant: if `target` occurs at some index `k`, then `lo ≤ k ≤ hi`.\nEach step keeps it because the array is sorted: when `xs[mid] < target`,\nevery index up to `mid` holds a value below `target`, and symmetrically\nwhen `xs[mid] > target`.  When the loop stops, `lo > hi`, so no index is\nleft and `target` is absent. -/\n\n/-- In a sorted list, a smaller index holds a smaller or equal value. -/\ntheorem sorted_le {l : List Int} (h : l.Pairwise (· ≤ ·)) {i j : Nat} (hij : i ≤ j)\n    (hj : j < l.length) : l[i]?.getD 0 ≤ l[j]?.getD 0 := by\n  rw [List.getElem?_eq_getElem (by omega : i < l.length), List.getElem?_eq_getElem hj]\n  simp only [Option.getD_some]\n  rcases Nat.eq_or_lt_of_le hij with rfl | hlt\n  · exact Int.le_refl _\n  · exact List.pairwise_iff_getElem.mp h i j (by omega) hj hlt\n\n/-- Membership through indices, in the form array reads take. -/\ntheorem mem_iff_index {l : List Int} {a : Int} :\n    a ∈ l ↔ ∃ k : Nat, k < l.length ∧ l[k]?.getD 0 = a := by\n  rw [List.mem_iff_getElem]\n  constructor\n  · rintro ⟨k, hk, rfl⟩\n    exact ⟨k, hk, by rw [List.getElem?_eq_getElem hk]; rfl⟩\n  · rintro ⟨k, hk, he⟩\n    rw [List.getElem?_eq_getElem hk] at he\n    exact ⟨k, hk, he⟩\n\ndef containsSpec : Contract :=\n  .returning\n    (fun i => 0 ≤ i.2.getD 0 0 ∧ (i.1.arrs \"xs\").length = (i.2.getD 0 0).toNat ∧\n      (i.1.arrs \"xs\").Pairwise (· ≤ ·))\n    fun i v γ' => γ' = i.1 ∧ (v = 0 ∨ v = 1) ∧ (v = 1 ↔ i.2.getD 1 0 ∈ i.1.arrs \"xs\")\n\ndef specs : List (PName × Contract) := [(\"contains\", containsSpec)]\n\n/-- If `target` is at index `k`, then `lo ≤ k ≤ hi`. -/\ndef inv (γ : GlobalState) (n target : Int) (τ : State) : Prop :=\n  τ.glob = γ ∧ τ.lv \"n\" = n ∧ τ.lv \"target\" = target ∧\n    0 ≤ τ.lv \"lo\" ∧ τ.lv \"hi\" < n ∧\n    ∀ k : Nat, k < (γ.arrs \"xs\").length → (γ.arrs \"xs\")[k]?.getD 0 = target →\n      τ.lv \"lo\" ≤ k ∧ k ≤ τ.lv \"hi\"\n\ntheorem body_contains :\n    ProcWp (specContracts prog.table specs) containsSpec prog.table \"contains\" := by\n  refine ⟨contains, rfl, fun ⟨γ, vs⟩ hlen hpre => ?_⟩\n  match vs, hlen with\n  | [n, target], _ =>\n    change 0 ≤ n ∧ (γ.arrs \"xs\").length = n.toNat ∧ (γ.arrs \"xs\").Pairwise (· ≤ ·) at hpre\n    obtain ⟨hn, hxs, hsorted⟩ := hpre\n    simp only [contains, containsSpec]\n    wp_steps\n    wp_while inv γ n target\n    case init =>\n      simp only [inv]\n      wp_eval\n      and_intros\n      all_goals first | omega | (intro k hk _; omega)\n    case guard => intro τ _; wp_eval\n    case body =>\n      rintro ⟨γ', l⟩ ⟨hgl, hnv, htv, hlo, hhi, hk⟩ hg\n      obtain rfl : γ' = γ := hgl\n      wp_eval at hg hnv htv hlo hhi hk\n      wp_steps\n      wp_if h1\n      case wpGuard => exact ⟨by omega, by omega⟩\n      -- xs[mid] = target: found, and mid witnesses membership\n      case wpThen =>\n        wp_steps\n        wp_eval\n        refine iff_of_true trivial ?_\n        rw [mem_iff_index]\n        exact ⟨_, h1.1.2, h1.2.trans htv⟩\n      case wpElse =>\n        wp_if h2\n        case wpGuard => exact ⟨by omega, by omega⟩\n        case wpThen =>\n          wp_steps\n          wp_eval [inv]\n          -- xs[mid] < target: every index up to mid holds a smaller value\n          refine ⟨hnv, htv, by omega, hhi, fun k hk1 hk2 => ?_⟩\n          obtain ⟨_, hkhi⟩ := hk k hk1 hk2\n          refine ⟨Decidable.byContradiction fun hc => ?_, hkhi⟩\n          have hle := sorted_le hsorted (i := k) (j := ((l ⟨\"lo\"⟩ + l ⟨\"hi\"⟩) / 2).toNat) (by omega) h2.1.2\n          have := h2.2\n          omega\n        case wpElse =>\n          wp_steps\n          wp_eval [inv]\n          -- xs[mid] > target: every index from mid on holds a larger value\n          refine ⟨hnv, htv, hlo, by omega, fun k hk1 hk2 => ?_⟩\n          obtain ⟨hlok, _⟩ := hk k hk1 hk2\n          refine ⟨hlok, Decidable.byContradiction fun hc => ?_⟩\n          have hle := sorted_le hsorted (i := ((l ⟨\"lo\"⟩ + l ⟨\"hi\"⟩) / 2).toNat) (j := k) (by omega) hk1\n          have := h1.2\n          have := h2.2\n          omega\n    case exit =>\n      rintro ⟨γ', l⟩ ⟨hgl, hnv, htv, hlo, hhi, hk⟩ hg\n      obtain rfl : γ' = γ := hgl\n      wp_eval at hg hnv htv hlo hhi hk\n      wp_steps\n      wp_eval\n      -- lo > hi: no index is left where target could be\n      refine iff_of_false id ?_\n      rw [mem_iff_index]\n      rintro ⟨k, hk1, hk2⟩\n      have := hk k hk1 hk2\n      omega\n\ntheorem bodies (p : PName) (s : Contract) (hs : specOf specs p = some s) :\n    ProcWp (specContracts prog.table specs) s prog.table p := by\n  simp only [specs, specOf] at hs\n  split at hs\n  · cases hs; subst_vars; exact body_contains\n  · cases hs\n\ntheorem contains_ok : Holds spec prog := by\n  refine holds_of_specs (specs := specs) bodies ⟨_, rfl, fun σ₀ hentry hpre => ?_⟩\n  obtain ⟨gv, contents, rfl, hlen⟩ := hentry\n  have hxs := hlen \"xs\"\n  simp [prog, findSize, evalExpr] at hxs\n  simp only [spec] at hpre\n  obtain ⟨hn, -, -, -, hsorted⟩ := hpre\n  simp only [main]\n  wp_call\n  case pre => exact ⟨hn, hxs, hsorted⟩\n  case post =>\n    intro v γ' ⟨hγ, h01, hiff⟩\n    subst hγ\n    wp_steps\n    simp only [spec]\n    wp_eval at *\n    exact ⟨h01, hiff⟩\n\nend Scratch.ContainsFixed\n",
+  "INPUT.md": "# Input\n\n## 検査対象\n\n`src/search_fixed.ts` の `contains(xs, target): boolean` (`contains` ランの反例を受けた修正版。ループ条件を `lo <= hi` にした)。\n\n- 元のパス: `20261217-code-proof/src/search_fixed.ts`\n- sha256: `a959c55a918655d96a9487119b253800734cd716ad54e3f10584eee700aea122` (このディレクトリの `search_fixed.ts` は無変更のコピー)\n\n## 非形式な仕様・テスト・入出力・仕様が決めていないこと\n\n`contains` ラン (`../contains/INPUT.md`) と同じ。\n",
+  "LEDGER.md": "# search_fixed.ts: ledger\n\n## Approximations\n\n`contains` ランの LEDGER と同じ。違うのは次の 2 行:\n\n| source | encoding | class |\n|---|---|---|\n| `while (lo <= hi)` | `WHILE (V \"lo\" <=? V \"hi\")` | exact |\n| `xs[mid]` | 範囲外は fault | over: TS では `undefined` が返るが、エンコードでは失敗にする。証明は fault が起きないことも示すので、この版では範囲外の読み取りが起きない (`0 <= lo <= mid <= hi < len`) |\n\n値を安全な整数に限定した点は引き続き under。\n\n## Spec\n\n`contains` ランと同じ `pre` / `post` (Specification 節は無変更でコピー)。checks に `contains([1, 3, 5, 7], 7) = true` と `contains([5], 5) = true` を足した。\n\n## Native comparison\n\n`difftest/`: `contains` ランと同じ 670 入力で 670 agreed, 0 disagreed, 0 failed to run。\n\n## Frozen\n\nencoding と spec を書いた後、証明の前に hash を取った。証明を書く間、この範囲は変えていない:\n\nfrozen: 0431d6961dab0e85fa744e855d9c1253d58fc68b7ba6e86d53bcfb807cd28149\n",
+  "REPORT.md": "# contains (fixed) — breeze lane: no bug found in the encoding, under assumptions\n\n修正版の `contains` (`while (lo <= hi)`) は、安全な整数からなる昇順配列すべてについて「`true` ⇔ `target` が配列の要素」を満たし、配列の範囲外も読まない。配列の長さや値についての有限個のテストではなく、すべての配列についての定理になっている。\n\n## What was checked\n\n- **Property**: 結果は真偽値で、`true` になるのは `target` が `xs` の要素のときに限る。途中で範囲外を読まない\n- **Inputs**: 安全な整数からなる長さ `2^32-1` 以下の昇順配列 (重複可) と、安全な整数の `target`\n- **Assumptions (under)**: 値を安全な整数に限定した。整数でない値、`NaN`、`Infinity` は検査していない\n- **Not checked**: 終了性 (`lo` は増えるか `hi` は減るので止まるが、この定理の対象外)、昇順でない配列\n- **Native-run check**: `difftest/` の 670 入力で、エンコードと TS が 670 一致、0 不一致、0 実行失敗\n\n## 証明の流れ (Lean を読まない人向け)\n\nループ不変条件「`target` が位置 `k` にあるなら `lo <= k <= hi`」を立て、次の 4 つを示す。\n\n1. **最初**: `lo = 0`、`hi = 長さ - 1` なので、どの位置も範囲内にある\n2. **見つけた分岐**: `xs[mid] === target` のとき `true` を返す。`mid` 自体が「含まれる」ことの証拠になる\n3. **範囲を狭める分岐**: `xs[mid] < target` なら、昇順なので `mid` 以下の位置の値はすべて `target` より小さい。`target` の位置は `mid + 1` 以上にあり、`lo = mid + 1` としても不変条件が保たれる。`xs[mid] > target` の場合も左右を逆にして同じ\n4. **ループを抜けたとき**: `lo > hi` なので、不変条件から `target` が入りうる位置が残っていない。よって `false` が正しい\n\nバグのある版 (`lo < hi`) では 4 が成り立たない。`lo = hi` のとき、まだ 1 つ位置が残っているのにループを抜けてしまう。\n\n## Evidence\n\n`Verify.lean`、定理 `contains_ok` (エンコードについての定理)。補題 `sorted_le` (昇順なら小さい位置の値は小さい) と `mem_iff_index` (要素であること ⇔ ある位置にあること) を使う。`breeze_check.py`: `PASS contains_ok (wp proof)` (`sorry`、`native_decide`、追加の公理なし)。freeze hash は `LEDGER.md`。\n\n## Trust\n\n| what | basis |\n|---|---|\n| the encoding | エージェントが書いた。対応関係は `LEDGER.md` |\n"
+ },
+ "overlaps": {
+  "Verify.lean": "/-\nbreeze lane run: `overlaps` in `src/booking.ts` (TypeScript).\n-/\nimport LHL.Notation\nimport LHL.WfCheck\nimport LHL.Interp.Sound\nimport LHL.Interp.Entry\n\nnamespace Scratch.Overlaps\n\nopen LHL LHL.Interp\n\n/-! ## Encoding\n\n`overlaps(aStart, aEnd, bStart, bEnd)` becomes a procedure with the four\ntimes as parameters.  The two `const` booleans become locals holding\n`1` (true) or `0` (false); `&&` and `||` are the short-circuiting `&&?` and\n`||?` (the operands are side-effect-free comparisons, so evaluation order\ndoes not matter).  The harness `main` reads the four global inputs and stores\nthe result in the global `r`. -/\n\ndef overlaps : Proc where\n  params := [\"aStart\", \"aEnd\", \"bStart\", \"bEnd\"]\n  locals := [\"startsInside\", \"endsInside\"]\n  body :=\n    IF (V \"bStart\" <=? V \"aStart\" &&? V \"aStart\" <? V \"bEnd\")\n      (\"startsInside\" ::= 1) (\"startsInside\" ::= 0) ;;\n    IF (V \"bStart\" <? V \"aEnd\" &&? V \"aEnd\" <=? V \"bEnd\")\n      (\"endsInside\" ::= 1) (\"endsInside\" ::= 0) ;;\n    IF (V \"startsInside\" !=? 0 ||? V \"endsInside\" !=? 0)\n      (RETURN 1) (RETURN 0)\n\ndef main : Proc where\n  params := []\n  locals := [\"t\"]\n  body :=\n    \"t\" ::= CALL \"overlaps\" [G \"aStart\", G \"aEnd\", G \"bStart\", G \"bEnd\"] ;;\n    G \"r\" ::= V \"t\"\n\ndef prog : Program where\n  ints := [\"aStart\", \"aEnd\", \"bStart\", \"bEnd\", \"r\"]\n  arrays := []\n  procs := [(\"main\", main), (\"overlaps\", overlaps)]\n  main := \"main\"\n\nexample : checkProgram prog = true := by decide\n\n/-! ## Specification\n\n\"2 つの予約が時間帯を共有するなら true\": the result is true exactly when\nsome minute `t` lies in both half-open intervals `[aStart, aEnd)` and\n`[bStart, bEnd)`.  Inputs are integer minutes with `start < end`, inside\nJavaScript's safe-integer range. -/\n\n/-- Some minute `t` belongs to both `[a, b)` and `[c, d)`. -/\ndef SharesMinute (a b c d : Int) : Prop := ∃ t : Int, a ≤ t ∧ t < b ∧ c ≤ t ∧ t < d\n\ndef safe (x : Int) : Prop := -9007199254740991 ≤ x ∧ x ≤ 9007199254740991\n\ndef spec : Spec where\n  pre := fun σ =>\n    safe (σ.gv \"aStart\") ∧ safe (σ.gv \"aEnd\") ∧ safe (σ.gv \"bStart\") ∧ safe (σ.gv \"bEnd\") ∧\n    σ.gv \"aStart\" < σ.gv \"aEnd\" ∧ σ.gv \"bStart\" < σ.gv \"bEnd\"\n  post := fun σ e =>\n    (e.state.gv \"r\" = 0 ∨ e.state.gv \"r\" = 1) ∧\n    (e.state.gv \"r\" = 1 ↔\n      SharesMinute (σ.gv \"aStart\") (σ.gv \"aEnd\") (σ.gv \"bStart\") (σ.gv \"bEnd\"))\n\n/-! ## Checks against the tests\n\nThe reference interpreter reproduces the four tests of\n`src/examples.test.ts`; `post` accepts each expected result and rejects the\nopposite one. -/\n\ndef input (a b c d : Int) : State :=\n  mkEntry prog (vals [(\"aStart\", a), (\"aEnd\", b), (\"bStart\", c), (\"bEnd\", d)]) (arrs [])\n\ndef result (a b c d : Int) : Option Int :=\n  match runMain prog 100 (input a b c d) [] with\n  | .done (.ok e, _) => some (e.state.gv \"r\")\n  | _ => none\n\nexample : result 0 60 30 90 = some 1 := by decide\nexample : result 30 90 0 60 = some 1 := by decide\nexample : result 0 60 60 120 = some 0 := by decide\nexample : result 0 60 120 180 = some 0 := by decide\n\n-- overlapping: r = 1 accepted (minute 30 is shared), r = 0 rejected\nexample : spec.post (input 0 60 30 90) (.ok ((input 0 60 30 90).updGVar \"r\" 1)) := by\n  simp only [spec]\n  exact ⟨by decide, iff_of_true (by decide) ⟨30, by decide, by decide, by decide, by decide⟩⟩\nexample : ¬ spec.post (input 0 60 30 90) (.ok ((input 0 60 30 90).updGVar \"r\" 0)) := by\n  simp only [spec]\n  exact fun ⟨_, h⟩ => absurd (h.mpr ⟨30, by decide, by decide, by decide, by decide⟩) (by decide)\n-- back to back: r = 0 accepted, r = 1 rejected\nexample : spec.post (input 0 60 60 120) (.ok ((input 0 60 60 120).updGVar \"r\" 0)) := by\n  simp only [spec]\n  refine ⟨by decide, iff_of_false (by decide) ?_⟩\n  rintro ⟨t, h1, h2, h3, h4⟩\n  have : (input 0 60 60 120).gv \"aEnd\" = 60 := by decide\n  have : (input 0 60 60 120).gv \"bStart\" = 60 := by decide\n  omega\nexample : ¬ spec.post (input 0 60 60 120) (.ok ((input 0 60 60 120).updGVar \"r\" 1)) := by\n  simp only [spec]\n  rintro ⟨_, h⟩\n  obtain ⟨t, h1, h2, h3, h4⟩ := h.mp (by decide)\n  have : (input 0 60 60 120).gv \"aEnd\" = 60 := by decide\n  have : (input 0 60 60 120).gv \"bStart\" = 60 := by decide\n  omega\n\n/-! ## Refutation\n\n`overlaps(0, 100, 10, 20)`: reservation B lies entirely inside A, so they\nshare minutes 10 to 19, yet neither A's start nor A's end falls inside B,\nand the function returns false. -/\n\nexample : result 0 100 10 20 = some 0 := by decide\n\ntheorem overlaps_not_ok : ¬ Holds spec prog :=\n  not_holds_of_runMain_post (n := 100) (hs := []) (hs' := [])\n    (gv := vals [(\"aStart\", 0), (\"aEnd\", 100), (\"bStart\", 10), (\"bEnd\", 20)])\n    (contents := arrs []) rfl\n    (by simp only [spec, safe]; decide) rfl\n    (by\n      simp only [spec]\n      exact fun ⟨_, h⟩ => absurd (h.mpr ⟨10, by decide, by decide, by decide, by decide⟩) (by decide))\n\nend Scratch.Overlaps\n",
+  "INPUT.md": "# Input\n\n## 検査対象\n\n`src/booking.ts` の `overlaps(aStart, aEnd, bStart, bEnd): boolean`。呼び出す関数はない。\n\n- 元のパス: `20261217-code-proof/src/booking.ts`\n- sha256: `3afb6fe3cb184b917df288d7a7d4ba3541b04b94242b317e93f381c735eaa5a9` (このディレクトリの `booking.ts` は無変更のコピー)\n\n```ts\nexport function overlaps(aStart: number, aEnd: number, bStart: number, bEnd: number): boolean {\n  const startsInside = bStart <= aStart && aStart < bEnd;\n  const endsInside = bStart < aEnd && aEnd <= bEnd;\n  return startsInside || endsInside;\n}\n```\n\n## 非形式な仕様 (docstring を 1 文ずつ)\n\n1. 2 つの予約が時間帯を共有するなら true を返す。\n2. 予約は半開区間 [start, end) で、時刻は分単位の整数、start < end。\n3. 終了時刻と開始時刻が一致するだけ (連続する予約) なら重複しない。\n\n## テスト (`src/examples.test.ts`)\n\n| 呼び出し | 期待値 |\n|---|---|\n| `overlaps(0, 60, 30, 90)` | `true` |\n| `overlaps(30, 90, 0, 60)` | `true` |\n| `overlaps(0, 60, 60, 120)` | `false` |\n| `overlaps(0, 60, 120, 180)` | `false` |\n\n## 入力と出力\n\n- 4 つの引数は TypeScript の `number`。docstring から分単位の整数で、`aStart < aEnd`、`bStart < bEnd`\n- 戻り値は `boolean`\n\n## 仕様が決めていないこと\n\n- 整数でない時刻、`start >= end` の予約: docstring の前提外として検査しない\n- 2^53 を超える時刻: `number` で整数を正確に表せない範囲なので検査しない\n",
+  "LEDGER.md": "# booking.ts: ledger\n\n## Approximations\n\n| source | encoding | class |\n|---|---|---|\n| `number` の引数 (分単位の整数) | 非有界の `Int`。`pre` で安全な整数の範囲 `[-(2^53-1), 2^53-1]` に制限 | exact (この範囲では `number` は整数を正確に表し、比較は整数の比較と一致する) |\n| `<=`, `<` の比較 | `<=?`, `<?` | exact |\n| `const startsInside = ... && ...` (boolean) | `IF` でローカル変数に 1/0 を入れる | exact (オペランドは副作用のない比較) |\n| `return startsInside \\|\\| endsInside` | `IF (... !=? 0 \\|\\|? ... !=? 0) (RETURN 1) (RETURN 0)` | exact |\n| 戻り値の `boolean` | `true` → 1、`false` → 0 | exact |\n| エントリポイントがない | ハーネスの `main` が `r = overlaps(aStart, aEnd, bStart, bEnd)` を実行する | exact |\n\n## Spec\n\n| conjunct | source |\n|---|---|\n| `pre`: 4 つの値が安全な整数 | docstring 2 (分単位の整数) と `number` の表現範囲 |\n| `pre`: `aStart < aEnd`, `bStart < bEnd` | docstring 2 (start < end) |\n| `post`: `r` は 0 か 1 | 戻り値が `boolean` |\n| `post`: `r = 1` ⇔ ある整数の分 `t` が `[aStart, aEnd)` と `[bStart, bEnd)` の両方に入る | docstring 1 (時間帯を共有する) と 2 (半開区間)。docstring 3 (連続する予約は重複しない) はこの定義から従う |\n| checks: 4 つのテスト | `post` は期待値を受け入れ、反対の値を拒否する (2 ケースで確認) |\n\n## Native comparison\n\n`difftest/` (`python3 scripts/difftest.py .code-proof/breeze/overlaps`): 70 agreed, 0 disagreed, 0 failed to run。\n`{0,10,20,30}` 上の区間の全組 (36)、安全な整数の端 (4)、乱数 30。Node v22 の type stripping で `.ts` を直接実行。\n\n## Frozen\n\n`breeze-freeze Verify.lean` を反例の証明より前に実行:\n\nfrozen: 124b6c5678cdcce339f721b3eb0d26e0eb41564a2581954cee70ba217d50c9ec\n",
+  "REPORT.md": "# overlaps — breeze lane: bug confirmed\n\n`overlaps` は「片方の予約がもう片方を丸ごと含む」場合に、重なっているのに `false` を返す。A の開始か終了が B の中に入るかだけを調べていて、B が A の内側に収まるケースを見ていない。\n\n## Witness\n\n- Call: `overlaps(0, 100, 10, 20)` (A = 0〜100 分、B = 10〜20 分)\n- Claimed violation: 10〜19 分は両方の予約に含まれるので仕様では `true`。関数は `false` を返す\n- Legality: 4 つとも整数で `start < end`。docstring の前提を満たす。`overlaps` は export された公開関数\n- Replay: `node replay.ts` (Node v22.23.5、type stripping) → `overlaps(0, 100, 10, 20) = false (expected true)`、exit 42。`booking.ts` は `src/booking.ts` の無変更コピー (sha256 `3afb6fe3…`)\n- Original-project reproduction: 同じ呼び出しを `src/booking.ts` に対して実行しても同じ結果 (コピーと同一ファイル)\n- Execution boundary: 使い捨てのクラウドコンテナ。関数は純粋で、ファイル・ネットワーク・資格情報に触れない\n- Remaining uncertainty: なし\n\n## What was checked\n\n- **Property**: 結果が真偽値であり、`true` になるのは 2 つの半開区間がある 1 分を共有するときに限る (docstring 1, 2)\n- **Inputs**: `aStart < aEnd`、`bStart < bEnd` を満たす、安全な整数範囲のすべての組\n- **Not checked**: 終了性 (ループがないので問題にならない)、整数でない時刻、`start >= end` の予約\n- **Native-run check**: `difftest/` の 70 入力で、エンコードと TS が 70 一致、0 不一致、0 実行失敗。バグのある出力もエンコードと TS で一致している (エンコードが TS の振る舞いをそのまま写している根拠)\n- **Approximations**: すべて exact (`LEDGER.md`)\n\n## Fix\n\n`return aStart < bEnd && bStart < aEnd;` (`src/booking_fixed.ts`)。**このランでは未適用、この証明の対象外**。修正版は別のラン `overlaps-fixed` で検査した。\n\n## Evidence\n\n`Verify.lean`、定理 `overlaps_not_ok` (エンコードについての定理)。`breeze_check.py`: `PASS overlaps_not_ok (wp refutation)`。freeze hash は `LEDGER.md`。\n\n## Trust\n\n| what | basis |\n|---|---|\n| the encoding | エージェントが書いた。対応関係と仕様の対応は `LEDGER.md` |\n",
+  "replay.ts": "// Verify.lean の反例を元の TypeScript で再現する: overlaps(0, 100, 10, 20)\n// 予約 B [10, 20) は A [0, 100) に含まれ、10〜19 分を共有する。仕様では true\n// 終了コード 42: バグを再現 / 0: 仕様どおり\nimport { overlaps } from \"./booking.ts\";\n\nconst got = overlaps(0, 100, 10, 20);\nconsole.log(`overlaps(0, 100, 10, 20) = ${got} (expected true)`);\nprocess.exit(got === true ? 0 : 42);\n"
+ },
+ "overlaps-fixed": {
+  "Verify.lean": "/-\nbreeze lane run: `overlaps` in `src/booking_fixed.ts` (TypeScript), the fixed version.\n-/\nimport LHL.Notation\nimport LHL.WfCheck\nimport LHL.WP.WPHelpers\nimport LHL.WP.WPSoundAndComplete\nimport LHL.Interp.Entry\n\nnamespace Scratch.OverlapsFixed\n\nopen LHL LHL.WP LHL.Interp\n\n/-! ## Encoding\n\n`overlaps(aStart, aEnd, bStart, bEnd)` becomes a procedure with the four\ntimes as parameters.  `return aStart < bEnd && bStart < aEnd` becomes an `IF`\non the short-circuiting `&&?` returning `1` (true) or `0` (false).  The\nharness `main` reads the four global inputs and stores the result in the\nglobal `r`. -/\n\ndef overlaps : Proc where\n  params := [\"aStart\", \"aEnd\", \"bStart\", \"bEnd\"]\n  locals := []\n  body :=\n    IF (V \"aStart\" <? V \"bEnd\" &&? V \"bStart\" <? V \"aEnd\")\n      (RETURN 1) (RETURN 0)\n\ndef main : Proc where\n  params := []\n  locals := [\"t\"]\n  body :=\n    \"t\" ::= CALL \"overlaps\" [G \"aStart\", G \"aEnd\", G \"bStart\", G \"bEnd\"] ;;\n    G \"r\" ::= V \"t\"\n\ndef prog : Program where\n  ints := [\"aStart\", \"aEnd\", \"bStart\", \"bEnd\", \"r\"]\n  arrays := []\n  procs := [(\"main\", main), (\"overlaps\", overlaps)]\n  main := \"main\"\n\nexample : checkProgram prog = true := by decide\n\n/-! ## Specification\n\n\"2 つの予約が時間帯を共有するなら true\": the result is true exactly when\nsome minute `t` lies in both half-open intervals `[aStart, aEnd)` and\n`[bStart, bEnd)`.  Inputs are integer minutes with `start < end`, inside\nJavaScript's safe-integer range. -/\n\n/-- Some minute `t` belongs to both `[a, b)` and `[c, d)`. -/\ndef SharesMinute (a b c d : Int) : Prop := ∃ t : Int, a ≤ t ∧ t < b ∧ c ≤ t ∧ t < d\n\ndef safe (x : Int) : Prop := -9007199254740991 ≤ x ∧ x ≤ 9007199254740991\n\ndef spec : Spec where\n  pre := fun σ =>\n    safe (σ.gv \"aStart\") ∧ safe (σ.gv \"aEnd\") ∧ safe (σ.gv \"bStart\") ∧ safe (σ.gv \"bEnd\") ∧\n    σ.gv \"aStart\" < σ.gv \"aEnd\" ∧ σ.gv \"bStart\" < σ.gv \"bEnd\"\n  post := fun σ e =>\n    (e.state.gv \"r\" = 0 ∨ e.state.gv \"r\" = 1) ∧\n    (e.state.gv \"r\" = 1 ↔\n      SharesMinute (σ.gv \"aStart\") (σ.gv \"aEnd\") (σ.gv \"bStart\") (σ.gv \"bEnd\"))\n\n/-! ## Checks against the tests\n\nThe reference interpreter reproduces the four tests of\n`src/examples.test.ts`; `post` accepts each expected result and rejects the\nopposite one. -/\n\ndef input (a b c d : Int) : State :=\n  mkEntry prog (vals [(\"aStart\", a), (\"aEnd\", b), (\"bStart\", c), (\"bEnd\", d)]) (arrs [])\n\ndef result (a b c d : Int) : Option Int :=\n  match runMain prog 100 (input a b c d) [] with\n  | .done (.ok e, _) => some (e.state.gv \"r\")\n  | _ => none\n\nexample : result 0 60 30 90 = some 1 := by decide\nexample : result 30 90 0 60 = some 1 := by decide\nexample : result 0 60 60 120 = some 0 := by decide\nexample : result 0 60 120 180 = some 0 := by decide\n\n-- overlapping: r = 1 accepted (minute 30 is shared), r = 0 rejected\nexample : spec.post (input 0 60 30 90) (.ok ((input 0 60 30 90).updGVar \"r\" 1)) := by\n  simp only [spec]\n  exact ⟨by decide, iff_of_true (by decide) ⟨30, by decide, by decide, by decide, by decide⟩⟩\nexample : ¬ spec.post (input 0 60 30 90) (.ok ((input 0 60 30 90).updGVar \"r\" 0)) := by\n  simp only [spec]\n  exact fun ⟨_, h⟩ => absurd (h.mpr ⟨30, by decide, by decide, by decide, by decide⟩) (by decide)\n-- back to back: r = 0 accepted, r = 1 rejected\nexample : spec.post (input 0 60 60 120) (.ok ((input 0 60 60 120).updGVar \"r\" 0)) := by\n  simp only [spec]\n  refine ⟨by decide, iff_of_false (by decide) ?_⟩\n  rintro ⟨t, h1, h2, h3, h4⟩\n  have : (input 0 60 60 120).gv \"aEnd\" = 60 := by decide\n  have : (input 0 60 60 120).gv \"bStart\" = 60 := by decide\n  omega\nexample : ¬ spec.post (input 0 60 60 120) (.ok ((input 0 60 60 120).updGVar \"r\" 1)) := by\n  simp only [spec]\n  rintro ⟨_, h⟩\n  obtain ⟨t, h1, h2, h3, h4⟩ := h.mp (by decide)\n  have : (input 0 60 60 120).gv \"aEnd\" = 60 := by decide\n  have : (input 0 60 60 120).gv \"bStart\" = 60 := by decide\n  omega\n\n/-! ## Proof\n\nThe procedure returns `1` exactly when `aStart < bEnd ∧ bStart < aEnd`\n(its contract).  For intervals with `start < end`, that inequality pair is\nequivalent to sharing a minute: take `t = max aStart bStart`. -/\n\ndef overlapsSpec : Contract :=\n  .returning (fun _ => True) fun i v γ' =>\n    γ' = i.1 ∧\n      ((i.2.getD 0 0 < i.2.getD 3 0 ∧ i.2.getD 2 0 < i.2.getD 1 0) → v = 1) ∧\n      (¬ (i.2.getD 0 0 < i.2.getD 3 0 ∧ i.2.getD 2 0 < i.2.getD 1 0) → v = 0)\n\ndef specs : List (PName × Contract) := [(\"overlaps\", overlapsSpec)]\n\ntheorem body_overlaps :\n    ProcWp (specContracts prog.table specs) overlapsSpec prog.table \"overlaps\" := by\n  refine ⟨overlaps, rfl, fun ⟨γ, vs⟩ hlen _ => ?_⟩\n  match vs, hlen with\n  | [a, b, c, d], _ =>\n    simp only [overlaps, overlapsSpec]\n    wp_if h\n    · wp_steps\n      wp_eval at h ⊢\n      simp_all\n    · wp_steps\n      wp_eval at h ⊢\n      simp_all\n      omega\n\ntheorem bodies (p : PName) (s : Contract) (hs : specOf specs p = some s) :\n    ProcWp (specContracts prog.table specs) s prog.table p := by\n  simp only [specs, specOf] at hs\n  split at hs\n  · cases hs; subst_vars; exact body_overlaps\n  · cases hs\n\n/-- With `a < b` and `c < d`, sharing a minute is `a < d ∧ c < b`. -/\ntheorem shares_iff {a b c d : Int} (hab : a < b) (hcd : c < d) :\n    SharesMinute a b c d ↔ (a < d ∧ c < b) := by\n  constructor\n  · rintro ⟨t, h1, h2, h3, h4⟩\n    omega\n  · rintro ⟨h1, h2⟩\n    by_cases hac : a ≤ c\n    · exact ⟨c, by omega, by omega, by omega, by omega⟩\n    · exact ⟨a, by omega, by omega, by omega, by omega⟩\n\ntheorem overlaps_ok : Holds spec prog := by\n  refine holds_of_specs (specs := specs) bodies ⟨_, rfl, fun σ₀ _ hpre => ?_⟩\n  simp only [spec, safe] at hpre\n  obtain ⟨-, -, -, -, hab, hcd⟩ := hpre\n  simp only [main]\n  wp_call\n  case post =>\n    intro v γ' ⟨hγ, h1, h0⟩\n    wp_steps\n    wp_eval at *\n    subst_vars\n    simp only [spec]\n    wp_eval\n    rw [shares_iff hab hcd]\n    by_cases hc : σ₀.glob.vars ⟨\"aStart\"⟩ < σ₀.glob.vars ⟨\"bEnd\"⟩ ∧\n        σ₀.glob.vars ⟨\"bStart\"⟩ < σ₀.glob.vars ⟨\"aEnd\"⟩\n    · have := h1 hc; subst this; simp [hc]\n    · have := h0 hc; subst this; simp [hc]\n\nend Scratch.OverlapsFixed\n",
+  "INPUT.md": "# Input\n\n## 検査対象\n\n`src/booking_fixed.ts` の `overlaps(aStart, aEnd, bStart, bEnd): boolean` (`overlaps` ランの反例を受けた修正版)。呼び出す関数はない。\n\n- 元のパス: `20261217-code-proof/src/booking_fixed.ts`\n- sha256: `5549410027633baae4b56b6d7240c603814fe80d1c85ccdf03efe40bd929fc36` (このディレクトリの `booking_fixed.ts` は無変更のコピー)\n\n```ts\nexport function overlaps(aStart: number, aEnd: number, bStart: number, bEnd: number): boolean {\n  return aStart < bEnd && bStart < aEnd;\n}\n```\n\n## 非形式な仕様・テスト・入出力・仕様が決めていないこと\n\n`overlaps` ラン (`../overlaps/INPUT.md`) と同じ。docstring は変わっていない。\n",
+  "LEDGER.md": "# booking_fixed.ts: ledger\n\n## Approximations\n\n| source | encoding | class |\n|---|---|---|\n| `number` の引数 (分単位の整数) | 非有界の `Int`。`pre` で安全な整数の範囲に制限 | exact (この範囲では整数の比較と一致) |\n| `return aStart < bEnd && bStart < aEnd` | `IF (... <? ... &&? ... <? ...) (RETURN 1) (RETURN 0)` | exact (オペランドは副作用のない比較) |\n| 戻り値の `boolean` | `true` → 1、`false` → 0 | exact |\n| エントリポイントがない | ハーネスの `main` が `r = overlaps(...)` を実行する | exact |\n\n## Spec\n\n`overlaps` ランと同じ `pre` / `post` (`Verify.lean` の Specification 節はそのランから無変更でコピー)。\n\n## Native comparison\n\n`difftest/`: 70 agreed, 0 disagreed, 0 failed to run (入力は `overlaps` ランと同じ 70 件)。\n\n## Frozen\n\nencoding と spec を書いた後、証明の前に hash を取った。証明を書く間、この範囲は変えていない:\n\nfrozen: d0880857290d875a45caa870d027663ee5701690ec69bb8089f1113e80cebacf\n",
+  "REPORT.md": "# overlaps (fixed) — breeze lane: no bug found in the encoding\n\n修正版の `overlaps` は、前提を満たすすべての入力で「`true` ⇔ 2 つの予約がある 1 分を共有する」を満たす。テストした入力だけでなく、安全な整数範囲のすべての組についての定理になっている。\n\n## What was checked\n\n- **Property**: 結果は真偽値で、`true` になるのは 2 つの半開区間がある 1 分を共有するときに限る (`overlaps` ランと同じ仕様)\n- **Inputs**: `aStart < aEnd`、`bStart < bEnd` を満たす、安全な整数範囲のすべての組\n- **Not checked**: 整数でない時刻、`start >= end` の予約、終了性 (ループはない)\n- **Native-run check**: `difftest/` の 70 入力で、エンコードと TS が 70 一致、0 不一致、0 実行失敗\n- **Approximations**: すべて exact (`LEDGER.md`)\n\n## 証明の流れ (Lean を読まない人向け)\n\n1. 関数本体の契約: 「`aStart < bEnd` かつ `bStart < aEnd` なら 1、そうでなければ 0 を返す」を、本体の `IF` の 2 つの分岐それぞれで確かめる (`body_overlaps`)\n2. 補題 `shares_iff`: `start < end` の 2 区間について「ある 1 分を共有する」⇔「`aStart < bEnd` かつ `bStart < aEnd`」。共有する分としては `max(aStart, bStart)` を取ればよい\n3. 1 と 2 をつなげて、仕様の `post` を示す (`overlaps_ok`)\n\n## Evidence\n\n`Verify.lean`、定理 `overlaps_ok` (エンコードについての定理)。`breeze_check.py`: `PASS overlaps_ok (wp proof)` (`sorry`、`native_decide`、追加の公理なし)。freeze hash は `LEDGER.md`。\n\n## Trust\n\n| what | basis |\n|---|---|\n| the encoding | エージェントが書いた。対応関係は `LEDGER.md` |\n"
+ },
+ "page-count": {
+  "Verify.lean": "/-\nbreeze lane run: `pageCount` in `src/pagination.ts` (TypeScript).\n-/\nimport LHL.Notation\nimport LHL.WfCheck\nimport LHL.Interp.Sound\nimport LHL.Interp.Entry\n\nnamespace Scratch.PageCount\n\nopen LHL LHL.Interp\n\n/-! ## Encoding\n\n`Math.floor(total / perPage) + 1` becomes Euclidean division `/` plus one.\nFor `total ≥ 0` and `perPage ≥ 1` below `2^53`, JavaScript's floating-point\n`total / perPage` followed by `Math.floor` equals the integer quotient\n(ledger).  The harness `main` stores the result in the global `r`. -/\n\ndef pageCount : Proc where\n  params := [\"total\", \"perPage\"]\n  locals := []\n  body := RETURN (V \"total\" / V \"perPage\" + 1)\n\ndef main : Proc where\n  params := []\n  locals := [\"t\"]\n  body :=\n    \"t\" ::= CALL \"pageCount\" [G \"total\", G \"perPage\"] ;;\n    G \"r\" ::= V \"t\"\n\ndef prog : Program where\n  ints := [\"total\", \"perPage\", \"r\"]\n  arrays := []\n  procs := [(\"main\", main), (\"pageCount\", pageCount)]\n  main := \"main\"\n\nexample : checkProgram prog = true := by decide\n\n/-! ## Specification\n\n\"total 件を 1 ページ perPage 件ずつ表示するのに必要なページ数\": the smallest\nnumber of pages `r ≥ 0` whose capacity `r * perPage` holds all `total` items,\ni.e. `r * perPage ≥ total` and one page fewer would not suffice.\nInputs: integers with `total ≥ 0`, `perPage ≥ 1`, below `2^53`. -/\n\ndef spec : Spec where\n  pre := fun σ =>\n    0 ≤ σ.gv \"total\" ∧ σ.gv \"total\" ≤ 9007199254740991 ∧\n    1 ≤ σ.gv \"perPage\" ∧ σ.gv \"perPage\" ≤ 9007199254740991\n  post := fun σ e =>\n    0 ≤ e.state.gv \"r\" ∧\n    σ.gv \"total\" ≤ e.state.gv \"r\" * σ.gv \"perPage\" ∧\n    (e.state.gv \"r\" - 1) * σ.gv \"perPage\" < σ.gv \"total\"\n\n/-! ## Checks against the tests\n\nThe reference interpreter reproduces the two tests of\n`src/examples.test.ts`; `post` accepts each expected result and rejects its\nneighbours. -/\n\ndef input (total perPage : Int) : State :=\n  mkEntry prog (vals [(\"total\", total), (\"perPage\", perPage)]) (arrs [])\n\ndef result (total perPage : Int) : Option Int :=\n  match runMain prog 100 (input total perPage) [] with\n  | .done (.ok e, _) => some (e.state.gv \"r\")\n  | _ => none\n\nexample : result 5 10 = some 1 := by decide\nexample : result 15 10 = some 2 := by decide\n\nexample : spec.post (input 5 10) (.ok ((input 5 10).updGVar \"r\" 1)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input 5 10) (.ok ((input 5 10).updGVar \"r\" 2)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input 5 10) (.ok ((input 5 10).updGVar \"r\" 0)) := by\n  simp only [spec]; decide\nexample : spec.post (input 15 10) (.ok ((input 15 10).updGVar \"r\" 2)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input 15 10) (.ok ((input 15 10).updGVar \"r\" 1)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input 15 10) (.ok ((input 15 10).updGVar \"r\" 3)) := by\n  simp only [spec]; decide\n\n/-! ## Refutation\n\n`pageCount(20, 10)`: 20 items fit exactly on 2 pages of 10, but the function\nreturns 3.  Whenever `total` is a multiple of `perPage` the result is one\npage too many. -/\n\nexample : result 20 10 = some 3 := by decide\n\ntheorem pageCount_not_ok : ¬ Holds spec prog :=\n  not_holds_of_runMain (n := 100) (hs := [])\n    (gv := vals [(\"total\", 20), (\"perPage\", 10)]) (contents := arrs [])\n    (bad := fun e => e.state.gv \"r\" == 3) rfl\n    (by simp only [spec]; decide)\n    (by\n      intro e hbad hpost\n      simp only [spec] at hpost\n      have hr : e.state.gv \"r\" = 3 := by simpa using hbad\n      have h1 : (mkEntry prog (vals [(\"total\", 20), (\"perPage\", 10)]) (arrs [])).gv \"total\" = 20 :=\n        by decide\n      have h2 : (mkEntry prog (vals [(\"total\", 20), (\"perPage\", 10)]) (arrs [])).gv \"perPage\" = 10 :=\n        by decide\n      rw [hr, h1, h2] at hpost\n      omega)\n    (by decide)\n\nend Scratch.PageCount\n",
+  "INPUT.md": "# Input\n\n## 検査対象\n\n`src/pagination.ts` の `pageCount(total, perPage): number`。呼び出す関数はない。\n\n- 元のパス: `20261217-code-proof/src/pagination.ts`\n- sha256: `32bae963c99d21ef0033ba5f6ae86122af39abdfe69a3c70576a17283d9cc271` (このディレクトリの `pagination.ts` は無変更のコピー)\n\n```ts\nexport function pageCount(total: number, perPage: number): number {\n  return Math.floor(total / perPage) + 1;\n}\n```\n\n## 非形式な仕様 (docstring を 1 文ずつ)\n\n1. total 件を 1 ページ perPage 件ずつ表示するのに必要なページ数。\n2. total は 0 以上、perPage は 1 以上の整数。\n\n## テスト (`src/examples.test.ts`)\n\n| 呼び出し | 期待値 |\n|---|---|\n| `pageCount(5, 10)` | `1` |\n| `pageCount(15, 10)` | `2` |\n\n## 入力と出力\n\n- `total`、`perPage` は TypeScript の `number`。docstring 2 から整数で `total >= 0`、`perPage >= 1`\n- 戻り値は `number` (ページ数)\n\n## 仕様が決めていないこと\n\n- **0 件のときのページ数**: 「必要なページ数」を文字どおり読むと 0。UI によっては空のページを 1 つ出す設計もある。このランでは docstring どおり 0 と解釈した (LEDGER に記録)。反例 `pageCount(20, 10)` はこの解釈に依存しない\n- 2^53 を超える値: `number` で整数を正確に表せない範囲なので検査しない\n",
+  "LEDGER.md": "# pagination.ts: ledger\n\n## Approximations\n\n| source | encoding | class |\n|---|---|---|\n| `number` の引数 | 非有界の `Int`。`pre` で `0 <= total < 2^53`、`1 <= perPage < 2^53` に制限 | exact (この範囲の整数は `number` で正確に表せる) |\n| `Math.floor(total / perPage)` (浮動小数点の割り算と切り捨て) | Euclidean 除算 `V \"total\" / V \"perPage\"` | exact。根拠: `0 <= a < 2^53`、`1 <= b` で `a/b` が整数でないとき、次の整数までの距離は `1/b` 以上。IEEE の割り算の誤差は `(a/b)·2^-53 < 1/b` なので、丸めても次の整数に届かず、`floor` は整数の商と一致する。`a/b` が整数なら割り算は誤差なく表せる。difftest で `2^53-1` 付近の値も確認した |\n| `+ 1` | 非有界の `+` | exact (結果は `2^53` 以下で、`number` で正確) |\n| エントリポイントがない | ハーネスの `main` が `r = pageCount(total, perPage)` を実行する | exact |\n\n## Spec\n\n| conjunct | source |\n|---|---|\n| `pre`: `0 <= total`, `1 <= perPage`, どちらも `2^53` 未満 | docstring 2 と `number` の表現範囲 |\n| `post`: `0 <= r` | ページ数は負にならない |\n| `post`: `total <= r * perPage` | docstring 1: `r` ページに全件が収まる |\n| `post`: `(r - 1) * perPage < total` | docstring 1 の「必要な」: 1 ページ減らすと収まらない (最小)。`total = 0` なら `r = 0` になる (INPUT.md の解釈) |\n| checks: 2 つのテスト | `post` は期待値を受け入れ、±1 を拒否する |\n\n## Native comparison\n\n`difftest/`: 529 agreed, 0 disagreed, 0 failed to run。`total` 0〜40 × `perPage` 1〜12 (492)、`2^53-1` 付近の端 (7)、乱数 30 (`total` は 10^15 まで)。\n\n## Frozen\n\nencoding と spec を書いた後、反例の証明の前に hash を取った:\n\nfrozen: fc735a9754763f1acfad3411ba51f25f0303dea4ef9645798fb472cd63313639\n",
+  "REPORT.md": "# pageCount — breeze lane: bug confirmed\n\n`pageCount` は `total` が `perPage` で割り切れるとき、ページ数を 1 つ多く返す。20 件を 10 件ずつなら 2 ページで足りるのに 3 を返す。テストの `pageCount(5, 10)` と `pageCount(15, 10)` はどちらも割り切れない入力なので、テストでは見えない。\n\n## Witness\n\n- Call: `pageCount(20, 10)`\n- Claimed violation: 2 ページで 20 件が収まり、1 ページでは収まらないので仕様では `2`。関数は `3` を返す\n- Legality: `total = 20 >= 0`、`perPage = 10 >= 1` の整数。docstring の前提を満たす。`pageCount` は export された公開関数\n- Replay: `node replay.ts` (Node v22.23.5) → `pageCount(20, 10) = 3 (expected 2)`、exit 42。`pagination.ts` は `src/pagination.ts` の無変更コピー (sha256 `32bae963…`)\n- Original-project reproduction: コピーと元のファイルは同一\n- Execution boundary: 使い捨てのクラウドコンテナ。関数は純粋\n- Remaining uncertainty: なし。0 件のときの扱い (0 か 1 か) は仕様の解釈に依存するが、この反例は依存しない\n\n## What was checked\n\n- **Property**: `r` ページに全件が収まり (`total <= r * perPage`)、1 ページ減らすと収まらない (`(r-1) * perPage < total`)\n- **Inputs**: `0 <= total < 2^53`、`1 <= perPage < 2^53` の整数のすべての組\n- **Not checked**: 整数でない入力、2^53 以上の値\n- **Native-run check**: `difftest/` の 529 入力で、エンコードと TS が 529 一致、0 不一致、0 実行失敗 (`2^53-1` 付近を含む)\n- **Approximations**: すべて exact。`Math.floor` と浮動小数点除算が整数の商と一致する根拠は `LEDGER.md`\n\n## Fix\n\n`return Math.ceil(total / perPage);` (`src/pagination_fixed.ts`)。**このランでは未適用、この証明の対象外**。修正版は別のラン `page-count-fixed` で検査した。\n\n## Evidence\n\n`Verify.lean`、定理 `pageCount_not_ok` (エンコードについての定理)。`breeze_check.py`: `PASS pageCount_not_ok (wp refutation)`。freeze hash は `LEDGER.md`。\n\n## Trust\n\n| what | basis |\n|---|---|\n| the encoding | エージェントが書いた。対応関係と仕様の対応は `LEDGER.md` |\n",
+  "replay.ts": "// Verify.lean の反例を元の TypeScript で再現する: pageCount(20, 10)\n// 20 件は 10 件ずつ 2 ページに収まる。仕様では 2\n// 終了コード 42: バグを再現 / 0: 仕様どおり\nimport { pageCount } from \"./pagination.ts\";\n\nconst got = pageCount(20, 10);\nconsole.log(`pageCount(20, 10) = ${got} (expected 2)`);\nprocess.exit(got === 2 ? 0 : 42);\n"
+ },
+ "page-count-fixed": {
+  "Verify.lean": "/-\nbreeze lane run: `pageCount` in `src/pagination_fixed.ts` (TypeScript), the fixed version.\n-/\nimport LHL.Notation\nimport LHL.WfCheck\nimport LHL.WP.WPHelpers\nimport LHL.WP.WPSoundAndComplete\nimport LHL.Interp.Entry\n\nnamespace Scratch.PageCountFixed\n\nopen LHL LHL.WP LHL.Interp\n\n/-! ## Encoding\n\n`Math.ceil(total / perPage)` becomes the integer quotient `q`, plus one when\nthe division leaves a remainder (`q * perPage ≠ total`).  For `total ≥ 0`\nand `perPage ≥ 1` below `2^53`, JavaScript's floating-point division\nfollowed by `Math.ceil` equals this ceiling of the exact quotient (ledger).\nThe harness `main` stores the result in the global `r`. -/\n\ndef pageCount : Proc where\n  params := [\"total\", \"perPage\"]\n  locals := [\"q\"]\n  body :=\n    \"q\" ::= V \"total\" / V \"perPage\" ;;\n    IF (V \"q\" * V \"perPage\" ==? V \"total\")\n      (RETURN (V \"q\"))\n      (RETURN (V \"q\" + 1))\n\ndef main : Proc where\n  params := []\n  locals := [\"t\"]\n  body :=\n    \"t\" ::= CALL \"pageCount\" [G \"total\", G \"perPage\"] ;;\n    G \"r\" ::= V \"t\"\n\ndef prog : Program where\n  ints := [\"total\", \"perPage\", \"r\"]\n  arrays := []\n  procs := [(\"main\", main), (\"pageCount\", pageCount)]\n  main := \"main\"\n\nexample : checkProgram prog = true := by decide\n\n/-! ## Specification\n\n\"total 件を 1 ページ perPage 件ずつ表示するのに必要なページ数\": the smallest\nnumber of pages `r ≥ 0` whose capacity `r * perPage` holds all `total` items,\ni.e. `r * perPage ≥ total` and one page fewer would not suffice.\nInputs: integers with `total ≥ 0`, `perPage ≥ 1`, below `2^53`. -/\n\ndef spec : Spec where\n  pre := fun σ =>\n    0 ≤ σ.gv \"total\" ∧ σ.gv \"total\" ≤ 9007199254740991 ∧\n    1 ≤ σ.gv \"perPage\" ∧ σ.gv \"perPage\" ≤ 9007199254740991\n  post := fun σ e =>\n    0 ≤ e.state.gv \"r\" ∧\n    σ.gv \"total\" ≤ e.state.gv \"r\" * σ.gv \"perPage\" ∧\n    (e.state.gv \"r\" - 1) * σ.gv \"perPage\" < σ.gv \"total\"\n\n/-! ## Checks against the tests\n\nThe reference interpreter reproduces the two tests of\n`src/examples.test.ts`; `post` accepts each expected result and rejects its\nneighbours. -/\n\ndef input (total perPage : Int) : State :=\n  mkEntry prog (vals [(\"total\", total), (\"perPage\", perPage)]) (arrs [])\n\ndef result (total perPage : Int) : Option Int :=\n  match runMain prog 100 (input total perPage) [] with\n  | .done (.ok e, _) => some (e.state.gv \"r\")\n  | _ => none\n\nexample : result 5 10 = some 1 := by decide\nexample : result 15 10 = some 2 := by decide\nexample : result 20 10 = some 2 := by decide\nexample : result 0 10 = some 0 := by decide\n\nexample : spec.post (input 5 10) (.ok ((input 5 10).updGVar \"r\" 1)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input 5 10) (.ok ((input 5 10).updGVar \"r\" 2)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input 5 10) (.ok ((input 5 10).updGVar \"r\" 0)) := by\n  simp only [spec]; decide\nexample : spec.post (input 15 10) (.ok ((input 15 10).updGVar \"r\" 2)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input 15 10) (.ok ((input 15 10).updGVar \"r\" 1)) := by\n  simp only [spec]; decide\nexample : ¬ spec.post (input 15 10) (.ok ((input 15 10).updGVar \"r\" 3)) := by\n  simp only [spec]; decide\n\n/-! ## Proof\n\nThe procedure's contract is the specification itself, stated on its\narguments.  Each branch follows from `total = perPage * q + m` with\n`0 ≤ m < perPage` (Euclidean division). -/\n\n/-- `v` pages of `b` items hold `a` items, and `v - 1` pages do not. -/\ndef Fits (a b v : Int) : Prop := 0 ≤ v ∧ a ≤ v * b ∧ (v - 1) * b < a\n\ndef pageCountSpec : Contract :=\n  .returning (fun i => 0 ≤ i.2.getD 0 0 ∧ 1 ≤ i.2.getD 1 0) fun i v γ' =>\n    γ' = i.1 ∧ Fits (i.2.getD 0 0) (i.2.getD 1 0) v\n\ndef specs : List (PName × Contract) := [(\"pageCount\", pageCountSpec)]\n\ntheorem body_pageCount :\n    ProcWp (specContracts prog.table specs) pageCountSpec prog.table \"pageCount\" := by\n  refine ⟨pageCount, rfl, fun ⟨γ, vs⟩ hlen hpre => ?_⟩\n  match vs, hlen with\n  | [a, b], _ =>\n    change 0 ≤ a ∧ 1 ≤ b at hpre\n    obtain ⟨ha, hb⟩ := hpre\n    have hdm := Int.emod_add_mul_ediv a b\n    have hm0 := Int.emod_nonneg a (show b ≠ 0 by omega)\n    have hmb := Int.emod_lt_of_pos a (show 0 < b by omega)\n    have hq0 := Int.ediv_nonneg ha (show 0 ≤ b by omega)\n    have hcomm : a / b * b = b * (a / b) := Int.mul_comm _ _\n    simp only [pageCount, pageCountSpec]\n    wp_vc [show b ≠ 0 by omega]\n    wp_eval [Fits]\n    simp only [Int.sub_mul, Int.add_mul, Int.one_mul, Int.add_sub_cancel]\n    omega\n\ntheorem bodies (p : PName) (s : Contract) (hs : specOf specs p = some s) :\n    ProcWp (specContracts prog.table specs) s prog.table p := by\n  simp only [specs, specOf] at hs\n  split at hs\n  · cases hs; subst_vars; exact body_pageCount\n  · cases hs\n\ntheorem pageCount_ok : Holds spec prog := by\n  refine holds_of_specs (specs := specs) bodies ⟨_, rfl, fun σ₀ _ hpre => ?_⟩\n  simp only [spec] at hpre\n  obtain ⟨ht, -, hp, -⟩ := hpre\n  simp only [main]\n  wp_call\n  case pre => wp_eval; exact ⟨ht, hp⟩\n  case post =>\n    intro v γ' ⟨hγ, hfit⟩\n    wp_steps\n    wp_eval at *\n    subst_vars\n    simp only [spec]\n    wp_eval\n    exact hfit\n\nend Scratch.PageCountFixed\n",
+  "INPUT.md": "# Input\n\n## 検査対象\n\n`src/pagination_fixed.ts` の `pageCount(total, perPage): number` (`page-count` ランの反例を受けた修正版)。\n\n- 元のパス: `20261217-code-proof/src/pagination_fixed.ts`\n- sha256: `d3283f4d5e155ab9b279ff81f0f7431a44c627eef60236a998e373eb6f033275` (このディレクトリの `pagination_fixed.ts` は無変更のコピー)\n\n```ts\nexport function pageCount(total: number, perPage: number): number {\n  return Math.ceil(total / perPage);\n}\n```\n\n## 非形式な仕様・テスト・入出力・仕様が決めていないこと\n\n`page-count` ラン (`../page-count/INPUT.md`) と同じ。0 件は 0 ページと解釈する。\n",
+  "LEDGER.md": "# pagination_fixed.ts: ledger\n\n## Approximations\n\n| source | encoding | class |\n|---|---|---|\n| `number` の引数 | 非有界の `Int`。`pre` で `0 <= total < 2^53`、`1 <= perPage < 2^53` に制限 | exact |\n| `Math.ceil(total / perPage)` (浮動小数点の割り算と切り上げ) | 整数の商 `q`。割り切れなければ `q + 1` | exact。根拠は `page-count` の LEDGER と同じ: この範囲では割り算の丸め誤差が隣の整数をまたがないので、`Math.ceil` は正確な商の切り上げと一致する |\n| エントリポイントがない | ハーネスの `main` が `r = pageCount(total, perPage)` を実行する | exact |\n\n## Spec\n\n`page-count` ランと同じ `pre` / `post` (Specification 節は無変更でコピー)。checks に `pageCount(20, 10) = 2` と `pageCount(0, 10) = 0` を足した。\n\n## Native comparison\n\n`difftest/`: `page-count` ランと同じ 529 入力 529 agreed, 0 disagreed, 0 failed to run。\n\n## Frozen\n\nencoding と spec を書いた後、証明の前に hash を取った。証明を書く間、この範囲は変えていない:\n\nfrozen: b644dff82761e61659448cdb6b85aeea675217a42b8c1e1fa024ba228e987b54\n",
+  "REPORT.md": "# pageCount (fixed) — breeze lane: no bug found in the encoding\n\n修正版の `pageCount` (`Math.ceil(total / perPage)`) は、前提を満たすすべての入力で「全件が収まる最小のページ数」を返す。\n\n## What was checked\n\n- **Property**: `r >= 0`、`total <= r * perPage`、`(r - 1) * perPage < total` (`page-count` ランと同じ仕様)\n- **Inputs**: `0 <= total < 2^53`、`1 <= perPage < 2^53` の整数のすべての組\n- **Not checked**: 整数でない入力、2^53 以上の値\n- **Native-run check**: `difftest/` の 529 入力で、エンコードと TS が 529 一致、0 不一致、0 実行失敗\n- **Approximations**: すべて exact。`Math.ceil` と浮動小数点除算の扱いの根拠は `LEDGER.md`\n\n## 証明の流れ (Lean を読まない人向け)\n\n1. 整数の割り算の性質 `total = perPage * q + m`、`0 <= m < perPage` を用意する (`q` は商、`m` は余り)\n2. 割り切れる分岐 (`m = 0`) では `q` を返す。`q * perPage = total` なので収まり、`q - 1` ページだと `perPage` 件足りない\n3. 割り切れない分岐では `q + 1` を返す。`(q + 1) * perPage = total - m + perPage > total` なので収まり、`q` ページだと `m` 件あふれる\n4. 2 と 3 を合わせて関数の契約が成り立ち、ハーネス `main` の結果が仕様を満たす (`pageCount_ok`)\n\n## Evidence\n\n`Verify.lean`、定理 `pageCount_ok` (エンコードについての定理)。`breeze_check.py`: `PASS pageCount_ok (wp proof)` (`sorry`、`native_decide`、追加の公理なし)。freeze hash は `LEDGER.md`。\n\n## Trust\n\n| what | basis |\n|---|---|\n| the encoding | エージェントが書いた。対応関係は `LEDGER.md` |\n"
+ }
+};
+window.IMPL = {};
+IMPL["booking"] = (function () {
+/**
+ * 2 つの予約が時間帯を共有するなら true を返す。
+ * 予約は半開区間 [start, end) で、時刻は分単位の整数、start < end。
+ * 終了時刻と開始時刻が一致するだけ (連続する予約) なら重複しない。
+ */
+function overlaps(aStart        , aEnd        , bStart        , bEnd        )          {
+  const startsInside = bStart <= aStart && aStart < bEnd;
+  const endsInside = bStart < aEnd && aEnd <= bEnd;
+  return startsInside || endsInside;
+}
+
+return { overlaps };
+})();
+IMPL["booking_fixed"] = (function () {
+/**
+ * 2 つの予約が時間帯を共有するなら true を返す。
+ * 予約は半開区間 [start, end) で、時刻は分単位の整数、start < end。
+ * 終了時刻と開始時刻が一致するだけ (連続する予約) なら重複しない。
+ */
+function overlaps(aStart        , aEnd        , bStart        , bEnd        )          {
+  return aStart < bEnd && bStart < aEnd;
+}
+
+return { overlaps };
+})();
+IMPL["pagination"] = (function () {
+/**
+ * total 件を 1 ページ perPage 件ずつ表示するのに必要なページ数。
+ * total は 0 以上、perPage は 1 以上の整数。
+ */
+function pageCount(total        , perPage        )         {
+  return Math.floor(total / perPage) + 1;
+}
+
+return { pageCount };
+})();
+IMPL["pagination_fixed"] = (function () {
+/**
+ * total 件を 1 ページ perPage 件ずつ表示するのに必要なページ数。
+ * total は 0 以上、perPage は 1 以上の整数。
+ */
+function pageCount(total        , perPage        )         {
+  return Math.ceil(total / perPage);
+}
+
+return { pageCount };
+})();
+IMPL["search"] = (function () {
+/**
+ * 昇順に並んだ配列 xs に target が含まれるなら true を返す。
+ */
+function contains(xs          , target        )          {
+  let lo = 0;
+  let hi = xs.length - 1;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (xs[mid] === target) return true;
+    if (xs[mid] < target) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return false;
+}
+
+return { contains };
+})();
+IMPL["search_fixed"] = (function () {
+/**
+ * 昇順に並んだ配列 xs に target が含まれるなら true を返す。
+ */
+function contains(xs          , target        )          {
+  let lo = 0;
+  let hi = xs.length - 1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (xs[mid] === target) return true;
+    if (xs[mid] < target) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return false;
+}
+
+return { contains };
+})();
+
+</script>
+<script>
+// ページの対話部分。window.SRC / RUNS / IMPL は data.js (scripts/build-site.mjs が生成) が定義する
+(function () {
+  "use strict";
+
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const h = (tag, attrs = {}, ...children) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v);
+    }
+    for (const c of children) if (c != null) el.append(c);
+    return el;
+  };
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const s = (tag, attrs = {}) => {
+    const el = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  };
+
+  // ---------------------------------------------------------------- Lean の色付け
+  // highlight.js に Lean の定義がないので、コメント・文字列・キーワード・数値だけを色分けする
+  const LEAN_KW = new Set(
+    "def theorem example where namespace end open import fun match with let if then else have show by structure instance at only case from".split(" "),
+  );
+  const LEAN_TACTIC = new Set(
+    "simp simp_all decide rfl omega exact refine intro rintro obtain subst subst_vars cases split and_intros all_goals first try rw change by_cases trivial wp_steps wp_vc wp_if wp_while wp_call wp_eval wp_arith trace_state".split(" "),
+  );
+  const LEAN_TYPE = new Set("Proc Program Spec State Exit Contract Int Nat Prop List GlobalState Holds".split(" "));
+  const CMD = new Set(["IF", "WHILE", "RETURN", "CALL", "SKIP", "ASSERT", "WHEN", "V", "G", "A"]);
+
+  function highlightLeanLine(line, state) {
+    // state.block: /- ... -/ コメントの中にいるか
+    let out = "";
+    let i = 0;
+    while (i < line.length) {
+      if (state.block) {
+        const j = line.indexOf("-/", i);
+        if (j < 0) {
+          out += `<span class="hljs-comment">${esc(line.slice(i))}</span>`;
+          return out;
+        }
+        out += `<span class="hljs-comment">${esc(line.slice(i, j + 2))}</span>`;
+        i = j + 2;
+        state.block = false;
+        continue;
+      }
+      const rest = line.slice(i);
+      if (rest.startsWith("/-")) {
+        state.block = true;
+        continue;
+      }
+      if (rest.startsWith("--")) {
+        out += `<span class="hljs-comment">${esc(rest)}</span>`;
+        return out;
+      }
+      let m;
+      if ((m = rest.match(/^"[^"]*"/))) {
+        out += `<span class="hljs-string">${esc(m[0])}</span>`;
+      } else if ((m = rest.match(/^[A-Za-z_][A-Za-z0-9_'.]*/))) {
+        const w = m[0];
+        if (LEAN_KW.has(w)) out += `<span class="hljs-keyword">${w}</span>`;
+        else if (LEAN_TACTIC.has(w)) out += `<span class="lean-tactic">${w}</span>`;
+        else if (CMD.has(w)) out += `<span class="hljs-keyword">${w}</span>`;
+        else if (LEAN_TYPE.has(w)) out += `<span class="hljs-type">${w}</span>`;
+        else out += esc(w);
+      } else if ((m = rest.match(/^\d+/))) {
+        out += `<span class="hljs-number">${m[0]}</span>`;
+      } else {
+        out += esc(rest[0]);
+        i += 1;
+        continue;
+      }
+      i += m[0].length;
+    }
+    return out;
+  }
+
+  function highlightTsLines(text) {
+    // 行ごとに highlight.js をかける。複数行のコメントは自前で色を付ける
+    let inDoc = false;
+    return text.split("\n").map((line) => {
+      if (inDoc || line.trimStart().startsWith("/*")) {
+        inDoc = !line.includes("*/");
+        return `<span class="hljs-comment">${esc(line)}</span>`;
+      }
+      return window.hljs ? hljs.highlight(line, { language: "typescript" }).value : esc(line);
+    });
+  }
+
+  // 行番号付きのコード表示。lines は HTML 文字列の配列
+  function codeView(lines, { start = 1, cls = "" } = {}) {
+    const pre = h("pre", { class: `cv ${cls}` });
+    const code = h("code", { class: "nohighlight" });
+    lines.forEach((html, k) => {
+      const row = h("span", { class: "cv-line", "data-line": String(start + k) });
+      row.innerHTML = `<span class="cv-no">${start + k}</span>${html || " "}`;
+      code.append(row);
+    });
+    pre.append(code);
+    return pre;
+  }
+
+  function leanLines(text) {
+    const st = { block: false };
+    return text.split("\n").map((l) => highlightLeanLine(l, st));
+  }
+
+  // ---------------------------------------------------------------- TS と Lean の行対応
+  // TS の行番号 → Verify.lean の行番号の範囲
+  const MAPS = {
+    overlaps: {
+      src: "booking",
+      lean: [22, 31],
+      map: { 6: [22, 25], 7: [26, 27], 8: [28, 29], 9: [30, 31] },
+      notes: {
+        6: "関数は手続き (Proc) になる。引数は params に並ぶ",
+        7: "boolean は持てないので、条件が成り立てば 1、成り立たなければ 0 を変数に入れる",
+        8: "2 つ目の boolean も同じように 1 / 0 にする",
+        9: "どちらかが 0 でなければ 1 (true) を返す",
+      },
+    },
+    "page-count": {
+      src: "pagination",
+      lean: [20, 23],
+      map: { 5: [20, 22], 6: [23, 23] },
+      notes: {
+        5: "引数 2 つの手続きになる",
+        6: "Math.floor(a / b) は整数の割り算 / に置き換える (2^53 未満の非負整数なら結果が一致する)",
+      },
+    },
+    contains: {
+      src: "search",
+      lean: [22, 35],
+      map: { 4: [22, 25], 5: [26, 26], 6: [27, 27], 7: [28, 28], 8: [29, 29], 9: [30, 31], 10: [32, 33], 11: [34, 34], 13: [35, 35] },
+      notes: {
+        4: "配列 xs はグローバルな配列として持ち、長さ n と target を引数で渡す",
+        5: "::= が代入",
+        6: "xs.length - 1",
+        7: "while は WHILE。ここがバグの行 (lo < hi)",
+        8: "Math.floor((lo + hi) / 2) は整数の割り算 (lo + hi は 0 以上)",
+        9: "見つかれば 1 (true) を返す。A \"xs\" i が xs[i] の読み取り",
+        10: "xs[mid] < target なら lo を進める",
+        11: "そうでなければ hi を戻す",
+        13: "ループを抜けたら 0 (false) を返す",
+      },
+    },
+  };
+
+  function mountPair(el) {
+    const name = el.dataset.run;
+    const cfg = MAPS[name];
+    const ts = SRC[cfg.src];
+    const verify = RUNS[name]["Verify.lean"].split("\n");
+    const [a, b] = cfg.lean;
+    const left = codeView(highlightTsLines(ts.replace(/\n$/, "")), { cls: "ts" });
+    const right = codeView(leanLines(verify.slice(a - 1, b).join("\n")), { start: a, cls: "lean" });
+    const note = h("p", { class: "pair-note", text: "左の TypeScript の行にカーソルを合わせると、対応する Lean の行が光る" });
+    const inv = {};
+    for (const [t, [x, y]] of Object.entries(cfg.map)) for (let k = x; k <= y; k++) inv[k] = Number(t);
+    const clear = () => el.querySelectorAll(".cv-line.on").forEach((n) => n.classList.remove("on"));
+    const select = (t) => {
+      clear();
+      if (!cfg.map[t]) return;
+      left.querySelector(`[data-line="${t}"]`).classList.add("on");
+      const [x, y] = cfg.map[t];
+      for (let k = x; k <= y; k++) right.querySelector(`[data-line="${k}"]`)?.classList.add("on");
+      note.textContent = `TS ${t} 行目 → Lean ${x === y ? x : `${x}〜${y}`} 行目: ${cfg.notes[t]}`;
+    };
+    left.querySelectorAll(".cv-line").forEach((n) => {
+      const t = Number(n.dataset.line);
+      if (cfg.map[t]) {
+        n.classList.add("linked");
+        n.addEventListener("mouseenter", () => select(t));
+        n.addEventListener("click", () => select(t));
+      }
+    });
+    right.querySelectorAll(".cv-line").forEach((n) => {
+      const t = inv[Number(n.dataset.line)];
+      if (t) {
+        n.classList.add("linked");
+        n.addEventListener("mouseenter", () => select(t));
+        n.addEventListener("click", () => select(t));
+      }
+    });
+    el.append(
+      h("div", { class: "pair" }, h("div", {}, h("div", { class: "pair-h", text: `src/${cfg.src}.ts` }), left), h("div", {}, h("div", { class: "pair-h", text: `.code-proof/breeze/${name}/Verify.lean (encoding)` }), right)),
+      note,
+    );
+  }
+
+  // ---------------------------------------------------------------- Verify.lean を節ごとに読む
+  const SECTION_HELP = {
+    "": "ファイルの頭。使う Lean ライブラリ (code-proof に同梱の LHL) を読み込み、名前空間を開く。読まなくてよい",
+    Encoding:
+      "TS の関数を、LHL という小さな手続き型言語に書き写したもの。prog がプログラム全体で、main は入力を読んで関数を呼び、結果を r に入れる試験用の呼び出し役。最後の checkProgram で、未宣言の変数がないかなどを機械的に確かめる",
+    Specification:
+      "仕様。pre は「どんな入力を考えるか」(前提)、post は「実行が終わったとき何が成り立つべきか」。docstring の文をそのまま論理式にしたもので、ここまでの範囲は freeze され、後から書き換えると監査で落ちる",
+    "Checks against the tests":
+      "既存テストとの突き合わせ。エンコードを Lean の中で実行してテストと同じ答えになるか、仕様の post が期待値を受け入れ、間違った値を拒否するかを確かめる。仕様が緩すぎないかの確認にもなる",
+    Refutation:
+      "反例。具体的な入力でエンコードを実行し、post を満たさないことを示す。最後の theorem ... _not_ok は「すべての入力で仕様を満たす、は偽」という定理で、Lean がこの証明を検査する",
+    Proof:
+      "証明。関数の契約 (Contract) とループ不変条件を立て、すべての入力で post が成り立つことを示す。by 以降は証明の手順 (tactic) で、読み飛ばしてよい。最後の theorem ... _ok が結論",
+  };
+
+  function splitSections(text) {
+    const lines = text.split("\n");
+    const secs = [];
+    let cur = { title: "", start: 1, lines: [] };
+    lines.forEach((l, k) => {
+      const m = l.match(/^\/-! ## (.+?)(\s*-\/)?$/) || l.match(/^\/-! ## (.+)$/);
+      if (m) {
+        secs.push(cur);
+        cur = { title: m[1].replace(/\s*-\/$/, ""), start: k + 1, lines: [] };
+      }
+      cur.lines.push(l);
+    });
+    secs.push(cur);
+    return secs.filter((x) => x.lines.join("").trim());
+  }
+
+  function mountExplorer(el) {
+    const names = Object.keys(RUNS);
+    const select = h("select", { "aria-label": "ラン" });
+    for (const n of names) select.append(h("option", { value: n, text: n }));
+    select.value = el.dataset.run || names[0];
+    const tabs = h("div", { class: "lx-tabs", role: "tablist" });
+    const help = h("p", { class: "lx-help" });
+    const body = h("div", { class: "lx-body" });
+    const meta = h("p", { class: "lx-meta" });
+    let secs = [];
+    const show = (k) => {
+      tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", String(j === k)));
+      const sec = secs[k];
+      help.textContent = SECTION_HELP[sec.title] ?? "";
+      body.replaceChildren(codeView(leanLines(sec.lines.join("\n")), { start: sec.start, cls: "lean" }));
+    };
+    const load = () => {
+      const text = RUNS[select.value]["Verify.lean"];
+      secs = splitSections(text);
+      tabs.replaceChildren(
+        ...secs.map((sec, k) =>
+          h("button", { type: "button", role: "tab", onclick: () => show(k) }, (sec.title || "imports") + ` (${sec.lines.length})`),
+        ),
+      );
+      const thm = text.match(/^theorem (\w+) : (.+?)(?: :=|$)/m);
+      meta.innerHTML = thm
+        ? `${text.trimEnd().split("\n").length} 行。結論の定理: <code>${esc(thm[1])} : ${esc(thm[2])}</code>`
+        : "";
+      show(Math.max(0, secs.findIndex((x) => x.title === "Specification")));
+    };
+    select.addEventListener("change", load);
+    el.append(h("div", { class: "lx-top" }, h("label", {}, "ラン: ", select), meta), tabs, help, body);
+    load();
+  }
+
+  // ---------------------------------------------------------------- 例 1: 予約の重複
+  const overlapsBug = (a, b, c, d) => IMPL.booking.overlaps(a, b, c, d);
+  const overlapsFix = (a, b, c, d) => IMPL.booking_fixed.overlaps(a, b, c, d);
+  // 仕様: ある 1 分 t が [a, b) と [c, d) の両方に入る (定義どおり全探索する)
+  const sharesMinute = (a, b, c, d) => {
+    for (let t = Math.min(a, c); t < Math.max(b, d); t++) if (a <= t && t < b && c <= t && t < d) return true;
+    return false;
+  };
+
+  function verdict(label, val, ok) {
+    return h("div", { class: `vd ${ok ? "ok" : "ng"}` }, h("span", { class: "vd-l", text: label }), h("strong", { text: String(val) }), h("span", { class: "vd-s", text: ok ? "仕様どおり" : "仕様と違う" }));
+  }
+
+  function slider(label, min, max, step, value, oninput) {
+    const out = h("output", { text: String(value) });
+    const input = h("input", { type: "range", min, max, step, value });
+    input.addEventListener("input", () => {
+      out.textContent = input.value;
+      oninput(Number(input.value));
+    });
+    return { el: h("label", { class: "sl" }, h("span", { text: label }), input, out), input, out };
+  }
+
+  function mountOverlaps(el) {
+    const st = { a: 0, b: 60, c: 30, d: 90 };
+    const W = 600, X0 = 40, SC = 4.5; // 0〜120 分
+    const svg = s("svg", { viewBox: `0 0 ${W} 150`, role: "img", "aria-label": "予約 A と B のタイムライン" });
+    const res = h("div", { class: "vds" });
+    const sl = {};
+    const set = (k, v) => {
+      st[k] = v;
+      sl[k].input.value = v;
+      sl[k].out.textContent = v;
+    };
+    const draw = () => {
+      if (st.a >= st.b) set("b", Math.min(120, st.a + 5));
+      if (st.c >= st.d) set("d", Math.min(120, st.c + 5));
+      svg.replaceChildren();
+      for (let t = 0; t <= 120; t += 10) {
+        svg.append(s("line", { x1: X0 + t * SC, x2: X0 + t * SC, y1: 18, y2: 118, class: "grid" }));
+        const tx = s("text", { x: X0 + t * SC, y: 136, "text-anchor": "middle", class: "small" });
+        tx.textContent = `${t}`;
+        svg.append(tx);
+      }
+      const shared = [Math.max(st.a, st.c), Math.min(st.b, st.d)];
+      if (shared[0] < shared[1])
+        svg.append(s("rect", { x: X0 + shared[0] * SC, y: 18, width: (shared[1] - shared[0]) * SC, height: 100, class: "shared" }));
+      const bar = (y, lo, hi, cls, label) => {
+        svg.append(s("rect", { x: X0 + lo * SC, y, width: (hi - lo) * SC, height: 28, rx: 5, class: cls }));
+        const tx = s("text", { x: 8, y: y + 19, class: "lbl" });
+        tx.textContent = label;
+        svg.append(tx);
+      };
+      bar(30, st.a, st.b, "barA", "A");
+      bar(76, st.c, st.d, "barB", "B");
+      const spec = sharesMinute(st.a, st.b, st.c, st.d);
+      const bug = overlapsBug(st.a, st.b, st.c, st.d);
+      const fix = overlapsFix(st.a, st.b, st.c, st.d);
+      res.replaceChildren(verdict("仕様 (1 分でも共有するか)", spec, true), verdict("src/booking.ts", bug, bug === spec), verdict("src/booking_fixed.ts", fix, fix === spec));
+      drawMap();
+    };
+    for (const [k, label] of [["a", "A 開始"], ["b", "A 終了"], ["c", "B 開始"], ["d", "B 終了"]]) {
+      sl[k] = slider(label, 0, 120, 5, st[k], (v) => {
+        st[k] = v;
+        draw();
+      });
+    }
+    const preset = (label, v) =>
+      h("button", { type: "button", onclick: () => { for (const [k, x] of Object.entries(v)) set(k, x); draw(); } }, label);
+
+    // A を固定して B の開始 × 終了の全組を塗り分ける
+    const map = s("svg", { viewBox: "0 0 600 330", role: "img", "aria-label": "B の開始と終了の全組についての判定" });
+    const drawMap = () => {
+      map.replaceChildren();
+      const N = 24, cs = 11, x0 = 70, y0 = 20; // 0..115 step 5
+      let bad = 0, all = 0;
+      for (let i = 0; i < N; i++) {
+        for (let j = 0; j < N; j++) {
+          const c = i * 5, d = (j + 1) * 5;
+          if (c >= d) continue;
+          all++;
+          const spec = sharesMinute(st.a, st.b, c, d), bug = overlapsBug(st.a, st.b, c, d);
+          const cls = bug !== spec ? "cell-bad" : spec ? "cell-t" : "cell-f";
+          if (bug !== spec) bad++;
+          const r = s("rect", { x: x0 + i * cs, y: y0 + (N - 1 - j) * cs, width: cs - 1, height: cs - 1, class: cls });
+          const tt = s("title");
+          tt.textContent = `B = [${c}, ${d}): 仕様 ${spec} / 実装 ${bug}`;
+          r.append(tt);
+          r.addEventListener("click", () => { set("c", c); set("d", d); draw(); });
+          map.append(r);
+        }
+      }
+      const t1 = s("text", { x: x0 + (N * cs) / 2, y: y0 + N * cs + 22, "text-anchor": "middle", class: "small" });
+      t1.textContent = "B の開始 (0〜115 分)";
+      const t2 = s("text", { x: 18, y: y0 + (N * cs) / 2, "text-anchor": "middle", class: "small", transform: `rotate(-90 18 ${y0 + (N * cs) / 2})` });
+      t2.textContent = "B の終了 (5〜120 分)";
+      const cur = s("rect", { x: x0 + (st.c / 5) * cs - 1, y: y0 + (N - st.d / 5) * cs - 1, width: cs + 1, height: cs + 1, class: "cell-cur" });
+      map.append(t1, t2, cur);
+      const lx = x0 + N * cs + 30;
+      [["cell-t", "どちらも true"], ["cell-f", "どちらも false"], ["cell-bad", "実装が仕様と違う (反例)"]].forEach(([c, l], k) => {
+        map.append(s("rect", { x: lx, y: y0 + k * 24, width: 14, height: 14, class: c }));
+        const tx = s("text", { x: lx + 22, y: y0 + k * 24 + 12, class: "small" });
+        tx.textContent = l;
+        map.append(tx);
+      });
+      const sum = s("text", { x: lx, y: y0 + 100, class: "small" });
+      sum.textContent = `A = [${st.a}, ${st.b}) のとき`;
+      const sum2 = s("text", { x: lx, y: y0 + 120, class: "small" });
+      sum2.textContent = `${all} 組中 ${bad} 組が反例`;
+      map.append(sum, sum2);
+    };
+
+    el.append(
+      h("div", { class: "presets" },
+        preset("テスト 1: 後半が重なる", { a: 0, b: 60, c: 30, d: 90 }),
+        preset("テスト 3: 連続する予約", { a: 0, b: 60, c: 60, d: 120 }),
+        preset("Lean が見つけた反例: B が A の内側", { a: 0, b: 100, c: 10, d: 20 }),
+      ),
+      h("figure", {}, svg, h("figcaption", { text: "図: 予約 A と B。網掛けは両方に含まれる時間帯" })),
+      h("div", { class: "sls" }, ...Object.values(sl).map((x) => x.el)),
+      res,
+      h("figure", {}, map, h("figcaption", { text: "図: A を上のスライダーの値に固定し、B の開始と終了の全組で src/booking.ts を仕様と比べた結果。マスをクリックすると B がその値になる" })),
+    );
+    draw();
+  }
+
+  // ---------------------------------------------------------------- 例 2: ページ数
+  const pageBug = (t, p) => IMPL.pagination.pageCount(t, p);
+  const pageFix = (t, p) => IMPL.pagination_fixed.pageCount(t, p);
+  // 仕様: r * perPage >= total を満たす最小の r >= 0 (定義どおり数える)
+  const pageSpec = (t, p) => {
+    let r = 0;
+    while (r * p < t) r++;
+    return r;
+  };
+
+  function mountPages(el) {
+    const st = { t: 15, p: 10 };
+    const pages = h("div", { class: "pages" });
+    const res = h("div", { class: "vds" });
+    const sl = {
+      t: slider("total (件数)", 0, 60, 1, st.t, (v) => { st.t = v; draw(); }),
+      p: slider("perPage (1 ページの件数)", 1, 12, 1, st.p, (v) => { st.p = v; draw(); }),
+    };
+    const set = (k, v) => { st[k] = v; sl[k].input.value = v; sl[k].out.textContent = v; };
+    const map = s("svg", { viewBox: "0 0 640 210", role: "img", "aria-label": "total と perPage の全組についての判定" });
+    const draw = () => {
+      const spec = pageSpec(st.t, st.p), bug = pageBug(st.t, st.p), fix = pageFix(st.t, st.p);
+      pages.replaceChildren();
+      for (let k = 0; k < Math.max(bug, spec); k++) {
+        const items = Math.max(0, Math.min(st.p, st.t - k * st.p));
+        const pg = h("div", { class: `page ${k >= spec ? "extra" : ""}` }, h("div", { class: "page-h", text: `${k + 1}` }));
+        const grid = h("div", { class: "page-items" });
+        for (let j = 0; j < st.p; j++) grid.append(h("span", { class: j < items ? "it on" : "it" }));
+        pg.append(grid);
+        pages.append(pg);
+      }
+      res.replaceChildren(verdict("仕様 (全件が収まる最小のページ数)", spec, true), verdict("src/pagination.ts", bug, bug === spec), verdict("src/pagination_fixed.ts", fix, fix === spec));
+      drawMap();
+    };
+    const drawMap = () => {
+      map.replaceChildren();
+      const cs = 9, x0 = 70, y0 = 10, T = 61, P = 12;
+      let bad = 0;
+      for (let t = 0; t < T; t++) {
+        for (let p = 1; p <= P; p++) {
+          const isBad = pageBug(t, p) !== pageSpec(t, p);
+          if (isBad) bad++;
+          const r = s("rect", { x: x0 + t * cs, y: y0 + (P - p) * cs, width: cs - 1, height: cs - 1, class: isBad ? "cell-bad" : "cell-f" });
+          const tt = s("title");
+          tt.textContent = `pageCount(${t}, ${p}): 仕様 ${pageSpec(t, p)} / 実装 ${pageBug(t, p)}`;
+          r.append(tt);
+          r.addEventListener("click", () => { set("t", t); set("p", p); draw(); });
+          map.append(r);
+        }
+      }
+      for (const [t, p] of [[5, 10], [15, 10]])
+        map.append(s("circle", { cx: x0 + t * cs + cs / 2 - 0.5, cy: y0 + (P - p) * cs + cs / 2 - 0.5, r: 6, class: "test-mark" }));
+      map.append(s("rect", { x: x0 + st.t * cs - 1, y: y0 + (P - st.p) * cs - 1, width: cs + 1, height: cs + 1, class: "cell-cur" }));
+      const t1 = s("text", { x: x0 + (T * cs) / 2, y: y0 + P * cs + 20, "text-anchor": "middle", class: "small" });
+      t1.textContent = "total (0〜60)";
+      const t2 = s("text", { x: 20, y: y0 + (P * cs) / 2, "text-anchor": "middle", class: "small", transform: `rotate(-90 20 ${y0 + (P * cs) / 2})` });
+      t2.textContent = "perPage (1〜12)";
+      const t3 = s("text", { x: x0, y: y0 + P * cs + 42, class: "small" });
+      t3.textContent = `${T * P} 組中 ${bad} 組が反例 (赤)。丸は既存テストの 2 点で、どちらも反例ではない`;
+      map.append(t1, t2, t3);
+    };
+    el.append(
+      h("div", { class: "presets" },
+        h("button", { type: "button", onclick: () => { set("t", 15); set("p", 10); draw(); } }, "テスト: pageCount(15, 10)"),
+        h("button", { type: "button", onclick: () => { set("t", 20); set("p", 10); draw(); } }, "Lean が見つけた反例: pageCount(20, 10)"),
+      ),
+      h("div", { class: "sls" }, sl.t.el, sl.p.el),
+      res,
+      h("figure", {}, pages, h("figcaption", { text: "図: 各ページに入る件数。点線のページは src/pagination.ts だけが数える、何も入らないページ" })),
+      h("figure", {}, map, h("figcaption", { text: "図: total と perPage の全組で src/pagination.ts を仕様と比べた結果。左端の列 (total = 0) が反例になるのは、0 件を 0 ページと解釈したため。マスをクリックすると上の値が変わる" })),
+    );
+    draw();
+  }
+
+  // ---------------------------------------------------------------- 例 3: 二分探索
+  // src/search*.ts と同じ手順をたどり、各ステップの lo / hi / mid を記録する (結果は実物の関数と突き合わせる)
+  function traceSearch(xs, target, inclusive) {
+    const steps = [];
+    let lo = 0, hi = xs.length - 1;
+    for (;;) {
+      const cont = inclusive ? lo <= hi : lo < hi;
+      if (!cont) {
+        steps.push({ lo, hi, mid: null, note: `${inclusive ? "lo <= hi" : "lo < hi"} が偽 (lo=${lo}, hi=${hi}) なのでループを抜けて false` });
+        return { steps, result: false };
+      }
+      const mid = Math.floor((lo + hi) / 2);
+      if (xs[mid] === target) {
+        steps.push({ lo, hi, mid, note: `xs[${mid}] = ${xs[mid]} が target なので true` });
+        return { steps, result: true };
+      }
+      if (xs[mid] < target) {
+        steps.push({ lo, hi, mid, note: `xs[${mid}] = ${xs[mid]} < ${target} なので lo = ${mid + 1}` });
+        lo = mid + 1;
+      } else {
+        steps.push({ lo, hi, mid, note: `xs[${mid}] = ${xs[mid]} > ${target} なので hi = ${mid - 1}` });
+        hi = mid - 1;
+      }
+    }
+  }
+
+  function mountSearch(el) {
+    const arr = h("input", { type: "text", value: "1, 3, 5, 7", "aria-label": "配列", size: "24" });
+    const tgt = h("input", { type: "number", value: "7", "aria-label": "target", style: "width:5em" });
+    const out = h("div", { class: "traces" });
+    const draw = () => {
+      const xs = arr.value.split(/[,\s]+/).filter(Boolean).map(Number).filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+      const target = Number(tgt.value);
+      const spec = xs.includes(target);
+      out.replaceChildren();
+      for (const [label, mod, inclusive] of [["src/search.ts (while (lo < hi))", "search", false], ["src/search_fixed.ts (while (lo <= hi))", "search_fixed", true]]) {
+        const real = IMPL[mod].contains(xs, target);
+        const tr = traceSearch(xs, target, inclusive);
+        const box = h("div", { class: "trace" }, h("div", { class: "pair-h", text: label }));
+        tr.steps.forEach((st, k) => {
+          const row = h("div", { class: "tr-row" });
+          const cells = h("div", { class: "cells" });
+          xs.forEach((x, i) => {
+            const inRange = i >= st.lo && i <= st.hi;
+            const c = h("span", { class: `cell ${inRange ? "in" : ""} ${i === st.mid ? "mid" : ""}` }, String(x));
+            const marks = [i === st.lo ? "lo" : null, i === st.hi ? "hi" : null, i === st.mid ? "mid" : null].filter(Boolean).join(" ");
+            cells.append(h("span", { class: "cellw" }, c, h("span", { class: "mk", text: marks || " " })));
+          });
+          if (!xs.length) cells.append(h("span", { class: "muted", text: "(空の配列)" }));
+          row.append(h("span", { class: "tr-k", text: `${k + 1}` }), cells, h("span", { class: "tr-n", text: st.note }));
+          box.append(row);
+        });
+        box.append(verdict("結果", real, real === spec));
+        if (real !== tr.result) box.append(h("p", { class: "muted", text: "注意: トレースと実物の結果が一致しない" }));
+        out.append(box);
+      }
+    };
+    arr.addEventListener("input", draw);
+    tgt.addEventListener("input", draw);
+    const preset = (label, a, t) => h("button", { type: "button", onclick: () => { arr.value = a; tgt.value = t; draw(); } }, label);
+    el.append(
+      h("div", { class: "presets" },
+        preset("テスト: [1,3,5,7] から 3", "1, 3, 5, 7", 3),
+        preset("Lean が見つけた反例: [1,3,5,7] から 7", "1, 3, 5, 7", 7),
+        preset("[5] から 5", "5", 5),
+        preset("重複あり", "2, 2, 2, 4, 4, 9", 9),
+      ),
+      h("div", { class: "sls" }, h("label", { class: "sl" }, h("span", { text: "xs (昇順に並べ替える)" }), arr), h("label", { class: "sl" }, h("span", { text: "target" }), tgt)),
+      out,
+      h("p", { class: "muted small", text: "灰色の外側は探索範囲 [lo, hi] の外。結果の欄は、ページに埋め込んだ実物の関数 (src/*.ts から型を外したもの) を呼んだ値" }),
+    );
+    draw();
+  }
+
+  // ---------------------------------------------------------------- ソース表示
+  function mountSource(el) {
+    const name = el.dataset.src;
+    el.append(codeView(highlightTsLines(SRC[name].replace(/\n$/, "")), { cls: "ts" }));
+    const bug = el.dataset.bug;
+    if (bug) bug.split(",").forEach((n) => el.querySelector(`[data-line="${n}"]`)?.classList.add("bug"));
+  }
+
+  function mountLean(el) {
+    const text = RUNS[el.dataset.run]["Verify.lean"].split("\n");
+    const [a, b] = el.dataset.lines.split("-").map(Number);
+    el.append(codeView(leanLines(text.slice(a - 1, b).join("\n")), { start: a, cls: "lean" }));
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-widget]").forEach((el) => {
+      const w = el.dataset.widget;
+      try {
+        ({ pair: mountPair, explorer: mountExplorer, overlaps: mountOverlaps, pages: mountPages, search: mountSearch, source: mountSource, lean: mountLean })[w](el);
+      } catch (e) {
+        el.append(h("p", { class: "muted", text: `表示に失敗した: ${e.message}` }));
+        console.error(e);
+      }
+    });
+  });
+})();
+
+</script>
+<style>
+/* コード表示 (行番号付き、行の対応づけ) */
+pre.cv { padding: 10px 0; font-size: 14px; line-height: 1.55; }
+pre.cv code { display: block; }
+.cv-line { display: block; padding: 0 12px 0 0; white-space: pre; }
+.cv-no { display: inline-block; width: 3.2em; padding-right: 0.8em; text-align: right; color: var(--dg-muted); user-select: none; }
+.cv-line.linked { cursor: pointer; }
+.cv-line.on { background: color-mix(in srgb, var(--dg-accent1) 18%, transparent); }
+.cv-line.bug { background: color-mix(in srgb, var(--dg-accent2) 20%, transparent); }
+.lean-tactic { color: var(--dg-muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair pre { margin: 0; height: 100%; overflow-x: auto; }
+.pair-h { font-family: var(--dg-font-mono); font-size: 13px; color: var(--dg-muted); margin: 0 0 4px; }
+.pair-note { min-height: 3.4em; margin-top: 8px; padding: 8px 12px; background: var(--dg-surface-alt); border-radius: 8px; font-size: 15px; }
+@media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
+
+/* Verify.lean エクスプローラ */
+.lx-top { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.lx-meta { margin: 0; font-size: 14px; }
+.lx-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+.lx-tabs button, .presets button { font: inherit; font-size: 14px; padding: 4px 12px; border: 1.5px solid var(--dg-rule); border-radius: 999px; background: var(--dg-surface); color: inherit; cursor: pointer; }
+.lx-tabs button[aria-selected="true"] { border-color: var(--dg-accent1); color: var(--dg-accent1); font-weight: 600; }
+.presets button:hover, .lx-tabs button:hover { border-color: var(--dg-accent1); }
+.lx-help { padding: 8px 12px; background: var(--dg-surface-alt); border-radius: 8px; font-size: 15px; }
+.lx-body pre { max-height: 560px; overflow: auto; }
+select, input[type="text"], input[type="number"] { font: inherit; padding: 2px 6px; border: 1.5px solid var(--dg-rule); border-radius: 6px; background: var(--dg-surface); color: inherit; }
+
+/* デモの操作部品 */
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.sls { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0; }
+.sl { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.sl input[type="range"] { width: 140px; accent-color: var(--dg-accent1); }
+.sl output { font-family: var(--dg-font-mono); min-width: 2.5em; }
+.vds { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.vd { display: flex; align-items: baseline; gap: 8px; padding: 6px 12px; border: 1.5px solid var(--dg-rule); border-radius: 8px; font-size: 15px; }
+.vd strong { font-family: var(--dg-font-mono); }
+.vd-s { font-size: 13px; color: var(--dg-muted); }
+.vd.ng { border-color: var(--dg-accent2); }
+.vd.ng .vd-s { color: var(--dg-accent2); font-weight: 600; }
+.muted { color: var(--dg-muted); }
+.small { font-size: 13px; }
+
+/* SVG の図 */
+figure svg .grid { stroke: var(--dg-rule); stroke-width: 1; }
+figure svg .shared { fill: color-mix(in srgb, var(--dg-accent2) 22%, transparent); }
+figure svg .barA { fill: var(--dg-c1); }
+figure svg .barB { fill: var(--dg-c2); }
+figure svg .lbl { font-size: 15px; font-weight: 600; }
+figure svg text.small { font-size: 12px; }
+figure svg rect[class^="cell-"] { stroke: none; }
+figure svg .cell-t { fill: color-mix(in srgb, var(--dg-accent1) 55%, transparent); cursor: pointer; }
+figure svg .cell-f { fill: var(--dg-surface-alt); cursor: pointer; }
+figure svg .cell-bad { fill: var(--dg-accent2); cursor: pointer; }
+figure svg rect.cell-cur { fill: none; stroke: currentColor; stroke-width: 2; pointer-events: none; }
+figure svg .test-mark { fill: none; stroke: var(--dg-accent1); stroke-width: 2.5; pointer-events: none; }
+
+/* ページ数の図 */
+.pages { display: flex; flex-wrap: wrap; gap: 10px; }
+.page { border: 1.5px solid var(--dg-border); border-radius: 6px; padding: 4px 6px 6px; }
+.page.extra { border-style: dashed; border-color: var(--dg-accent2); }
+.page-h { font-size: 12px; color: var(--dg-muted); text-align: center; }
+.page-items { display: grid; grid-template-columns: repeat(4, 12px); gap: 3px; }
+.it { width: 12px; height: 12px; border-radius: 2px; background: var(--dg-surface-alt); border: 1px solid var(--dg-rule); }
+.it.on { background: var(--dg-c2); border-color: var(--dg-c2); }
+
+/* 二分探索のトレース */
+.traces { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .traces { grid-template-columns: 1fr; } }
+.trace { padding: 10px 12px; border: 1.5px solid var(--dg-rule); border-radius: 8px; }
+.tr-row { display: grid; grid-template-columns: 1.6em auto; gap: 2px 8px; align-items: start; margin: 8px 0; }
+.tr-k { color: var(--dg-muted); font-size: 13px; padding-top: 6px; }
+.tr-n { grid-column: 2; font-size: 14px; }
+.cells { display: flex; flex-wrap: wrap; gap: 4px; }
+.cellw { display: flex; flex-direction: column; align-items: center; }
+.cell { min-width: 28px; padding: 2px 4px; text-align: center; font-family: var(--dg-font-mono); border: 1.5px solid var(--dg-rule); border-radius: 4px; color: var(--dg-muted); }
+.cell.in { color: inherit; border-color: var(--dg-border); }
+.cell.mid { background: color-mix(in srgb, var(--dg-accent1) 25%, transparent); }
+.mk { font-size: 11px; color: var(--dg-accent1); min-height: 1.2em; }
+</style>
+</head>
+<body>
+<div class="dg-page">
+
+<header class="dg-header">
+  <span>scratch / 20261217-code-proof</span>
+  <span>facebookresearch/code-proof @ cfc4616 · Lean 4.35.0</span>
+</header>
+
+<h1>code-proof を TypeScript の仕様バグで試す</h1>
+<p class="dg-lede">Meta の code-proof は、エージェントがコードを Lean に書き写し、仕様の反例を見つけるか、すべての入力で仕様を満たすことを証明する Agent Skill です。業務ロジックによくある 3 つのバグ入り関数に使い、何が分かり、何が分からないのかを、Lean を読まなくても追える形にまとめました。</p>
+
+<div class="dg-wrap">
+<main>
+<nav class="dg-toc">
+  <ol>
+    <li><a href="#what">code-proof は何をするか</a></li>
+    <li><a href="#result">試した関数と結果</a></li>
+    <li><a href="#how">breeze lane の 1 回の実行で何が作られるか</a></li>
+    <li><a href="#ex1">例 1: 予約の重複判定</a></li>
+    <li><a href="#ex2">例 2: ページ数の計算</a></li>
+    <li><a href="#ex3">例 3: 二分探索</a></li>
+    <li><a href="#read">Verify.lean の読み方</a></li>
+    <li><a href="#adopt">実際のプロジェクトに導入するなら</a></li>
+    <li><a href="#notes">試して分かったこと</a></li>
+  </ol>
+</nav>
+
+<h2 id="what">code-proof は何をするか</h2>
+
+<p><a href="https://github.com/facebookresearch/code-proof">facebookresearch/code-proof</a> はプログラムではなく、Claude Code などのコーディングエージェントに読ませる手順書 (<strong>Agent Skill</strong>) と、その手順で使う Lean のライブラリと検査スクリプトの集まりです。人は「この関数を docstring に照らして調べて」と頼むだけで、Lean のコードはエージェントが書きます。人が判断するのは、エージェントが docstring から読み取った仕様が意図どおりかどうかです。</p>
+
+<p><strong>Lean</strong> は定理証明支援系で、書かれた証明が正しいかをカーネルと呼ばれる小さな検査器が機械的に確かめます。code-proof はこれを使い、「この関数は、前提を満たすすべての入力について、仕様どおりに振る舞う」という主張を定理として扱います。テストは選んだ入力でしか確かめられませんが、定理は入力全体についての主張です。そのため反例 (定理が偽になる具体的な入力) が見つかればバグの証拠になり、証明できれば、テストで選ばなかった入力も含めて仕様を満たすことになります。</p>
+
+<p>code-proof には目的の違う 3 つの <strong>lane</strong> があります。今回は数分で終わる breeze だけを使いました。</p>
+
+<table>
+  <caption>code-proof の 3 つの lane (README と SKILL.md から)</caption>
+  <thead><tr><th>lane</th><th>目的</th><th>コードを Lean にする方法</th><th>対象言語</th><th>規模</th></tr></thead>
+  <tbody>
+    <tr><th>breeze</th><td>数個の関数のバグを探す</td><td>エージェントが小さな手続き型言語に手で書き写す</td><td>何でもよい</td><td>数分</td></tr>
+    <tr><th>flight</th><td>複数の関数や状態をまたぐ性質を調べる</td><td>言語ごとのフロントエンドで機械的に翻訳する</td><td>同梱 15 言語 (TypeScript を含む) と拡張</td><td>数日〜数週間</td></tr>
+    <tr><th>cert</th><td>C の未定義動作がないことを証明する</td><td>CompCert の C の意味論に抽出する</td><td>C (Linux x86_64)</td><td>数日〜数週間</td></tr>
+  </tbody>
+</table>
+
+<div class="dg-note" data-label="breeze の定理が言えること">
+<p>breeze の定理は、エージェントが書き写したコード (<strong>エンコード</strong>) についての定理です。エンコードが元の TypeScript と同じに振る舞うことは Lean では証明されず、エージェントが根拠を書いた記録 (<code>LEDGER.md</code>) と、同じ入力で両方を動かして比べる差分テストで裏付けます。反例は、元のコードで実際に再現できて初めて「バグ確定」と報告します。</p>
+</div>
+
+<h2 id="result">試した関数と結果</h2>
+
+<p>検査対象は <code>src/</code> に置いた 3 つの TypeScript の関数です。どれも docstring に仕様が書いてあり、<code>src/examples.test.ts</code> のテストはすべて通ります。テストが通るのに docstring の仕様を満たさない、という種類のバグを code-proof が見つけられるかを試しました。修正版も別のランとして検査し、証明まで進めました。</p>
+
+<table>
+  <caption>6 つのランの結果。差分テストはエンコード (Lean) と元の TS を同じ入力で実行して比べた件数</caption>
+  <thead><tr><th>ラン</th><th>対象</th><th>結果</th><th>差分テスト</th><th>Verify.lean のコンパイル回数</th></tr></thead>
+  <tbody>
+    <tr><th><code>overlaps</code></th><td><code>src/booking.ts</code></td><td>bug confirmed: <code>overlaps(0, 100, 10, 20)</code> が false</td><td>70 / 70 一致</td><td>2</td></tr>
+    <tr><th><code>overlaps-fixed</code></th><td><code>src/booking_fixed.ts</code></td><td>no bug found in the encoding (証明)</td><td>70 / 70 一致</td><td>3</td></tr>
+    <tr><th><code>page-count</code></th><td><code>src/pagination.ts</code></td><td>bug confirmed: <code>pageCount(20, 10)</code> が 3</td><td>529 / 529 一致</td><td>1</td></tr>
+    <tr><th><code>page-count-fixed</code></th><td><code>src/pagination_fixed.ts</code></td><td>no bug found in the encoding (証明)</td><td>529 / 529 一致</td><td>6</td></tr>
+    <tr><th><code>contains</code></th><td><code>src/search.ts</code></td><td>bug confirmed: <code>contains([1, 3, 5, 7], 7)</code> が false</td><td>670 / 670 一致</td><td>1</td></tr>
+    <tr><th><code>contains-fixed</code></th><td><code>src/search_fixed.ts</code></td><td>no bug found in the encoding, under assumptions (証明。値は整数に限定)</td><td>670 / 670 一致</td><td>4</td></tr>
+  </tbody>
+</table>
+
+<p>6 つとも code-proof の監査スクリプト <code>breeze_check.py</code> が <code>PASS</code> を出しています。この監査は Lean にファイルをコンパイルさせたうえで、証明を省略する <code>sorry</code> や、検査をすり抜ける <code>native_decide</code>、勝手な公理がないこと、仕様の部分が freeze した時点から変わっていないことを確かめます。コンパイル回数は、反例か証明が Lean を通るまでに <code>Verify.lean</code> をコンパイルした回数です。breeze は 1 つのランに 25 回の上限を設けていて、差分テスト用の Lean ファイルの実行もこれに数えます。今回は差分テストで各ラン 1〜2 回を追加で使いました。</p>
+
+<h2 id="how">breeze lane の 1 回の実行で何が作られるか</h2>
+
+<p>breeze の 1 回の実行 (<strong>ラン</strong>) は、検査対象のリポジトリの <code>.code-proof/breeze/&lt;名前&gt;/</code> に次のファイルを作ります。元のソースには手を加えず、コピーを置きます。</p>
+
+<figure>
+<pre class="dg-mermaid">
+flowchart TD
+  A[ソースのコピーと INPUT.md / 関数・docstring・テストを書き出す] --> B[Verify.lean の Encoding / TS を LHL に書き写す]
+  B --> L[LEDGER.md / 書き写し方とその根拠]
+  B --> C[Verify.lean の Specification / docstring を pre と post にする]
+  C --> D[差分テスト / エンコードと TS を同じ入力で比べる]
+  D --> F[freeze / 仕様部分のハッシュを LEDGER.md に記録]
+  F --> G{反例を探す}
+  G -->|見つかった| H[theorem f_not_ok]
+  G -->|見つからない| I[theorem f_ok / 証明]
+  H --> R[replay.ts / 元の TS で反例を再現]
+  H --> K[breeze_check.py で監査]
+  I --> K
+  R --> P[REPORT.md]
+  K --> P
+</pre>
+<figcaption>図 1: breeze lane の 1 回のラン。SKILL.md と BREEZE.md の手順を図にしたもの</figcaption>
+</figure>
+
+<p>手順の中で人の判断が入る余地があるのは仕様の部分です。breeze はエージェントが docstring から仕様を書きますが、docstring が決めていないこと (例 2 の 0 件のときのページ数など) は <code>INPUT.md</code> と <code>LEDGER.md</code> に解釈として残します。仕様を書いた時点でハッシュを取り (freeze)、証明がうまくいかないからといって仕様を緩めることを監査で防ぎます。</p>
+
+<div class="dg-grid">
+  <div class="dg-card"><h4>INPUT.md</h4><p>検査した関数、元のパスと sha256、docstring を 1 文ずつ、既存テスト、仕様が決めていないこと。</p></div>
+  <div class="dg-card"><h4>Verify.lean</h4><p>エンコード、仕様、テストとの突き合わせ、反例か証明。Lean が検査する本体。</p></div>
+  <div class="dg-card"><h4>LEDGER.md</h4><p>TS の各構文をどう書き写したかと、その正しさの根拠 (exact / over / under / divergent)。freeze のハッシュ。</p></div>
+  <div class="dg-card"><h4>REPORT.md</h4><p>結果、反例と再現手順、検査した性質と範囲、検査していないこと。Lean を知らない人向けの報告。</p></div>
+</div>
+
+<p>今回は 3 つの関数とそれぞれの修正版で 6 回のランを行いました。ランの成果物は GitHub の <a href="https://github.com/pokutuna/scratch/tree/main/20261217-code-proof/.code-proof/breeze">.code-proof/breeze/</a> にあります。</p>
+
+<h2 id="ex1">例 1: 予約の重複判定</h2>
+
+<p>会議室の予約で、2 つの予約が時間帯を共有するかを判定する関数です。予約は半開区間 <code>[start, end)</code> で、連続する予約 (10:00〜11:00 と 11:00〜12:00) は重複しない、と docstring が決めています。実装は「A の開始が B の中にあるか、A の終了が B の中にあるか」を調べています。</p>
+
+<div data-widget="source" data-src="booking" data-bug="7,8,9"></div>
+
+<h3>Lean が見つけた反例</h3>
+
+<p>Lean は <code>overlaps(0, 100, 10, 20)</code> を反例として示しました。B (10〜20 分) が A (0〜100 分) の内側に収まる場合で、A の開始も終了も B の中にないため、実装は false を返します。既存の 4 つのテストは「一部が重なる」「連続する」「離れている」の場合だけで、片方がもう片方を含む場合がありませんでした。下のスライダーで区間を動かすと、実装と仕様の答えが比べられます。</p>
+
+<div data-widget="overlaps"></div>
+
+<p>下の図の反例の分布を見ると、反例は B が A の内側に入る範囲にまとまっています。テストを足すなら「内側に入る場合」を思いつく必要がありますが、Lean の仕様は「ある 1 分 <code>t</code> が両方に入るときに限り true」という定義そのもので、場合分けを思いつく必要がありません。</p>
+
+<h3>docstring を Lean の仕様にする</h3>
+
+<p>仕様の部分を抜き出すと次のとおりです。<code>SharesMinute</code> が「ある整数 <code>t</code> が両方の区間に入る」という定義で、<code>pre</code> が入力の前提 (安全な整数で、開始 &lt; 終了)、<code>post</code> が結果についての要求です。<code>∃</code> は「ある〜が存在する」、<code>↔</code> は「左と右が同時に成り立つ」と読みます。</p>
+
+<div data-widget="lean" data-run="overlaps" data-lines="55-67"></div>
+
+<h3>TypeScript と Lean のエンコードの対応</h3>
+
+<p>エンコードでは、TS の関数を LHL という小さな手続き型言語に書き写します。LHL には boolean がないので、条件が成り立てば 1、成り立たなければ 0 を変数に入れます。TS の行にカーソルを合わせると、対応する Lean の行が光ります。</p>
+
+<div data-widget="pair" data-run="overlaps"></div>
+
+<p>修正版の <code>return aStart &lt; bEnd &amp;&amp; bStart &lt; aEnd;</code> は、ラン <code>overlaps-fixed</code> で証明しました。証明の中心は「開始 &lt; 終了の 2 区間について、ある 1 分を共有することと、<code>aStart &lt; bEnd</code> かつ <code>bStart &lt; aEnd</code> は同じ」という補題 <code>shares_iff</code> で、共有する 1 分として <code>max(aStart, bStart)</code> を取ります。</p>
+
+<h2 id="ex2">例 2: ページ数の計算</h2>
+
+<p><code>total</code> 件を 1 ページ <code>perPage</code> 件ずつ表示するのに必要なページ数を返す関数です。実装は「割って切り捨て、1 を足す」で、割り切れないときは正しく、割り切れるときに 1 ページ多くなります。</p>
+
+<div data-widget="source" data-src="pagination" data-bug="6"></div>
+
+<p>既存テストの <code>pageCount(5, 10)</code> と <code>pageCount(15, 10)</code> はどちらも割り切れない入力なので通ります。Lean は <code>pageCount(20, 10)</code> を反例に示しました (仕様では 2、実装は 3) 。</p>
+
+<div data-widget="pages"></div>
+
+<p>仕様は「<code>r</code> ページに全件が収まり、<code>r - 1</code> ページでは収まらない」で、天井関数を使わずに最小のページ数を定義しています。</p>
+
+<div data-widget="lean" data-run="page-count" data-lines="47-54"></div>
+
+<div class="dg-note" data-label="仕様の曖昧さが表に出た">
+<p>当初、手元のテストに <code>pageCount(0, 10) == 1</code> (0 件でも 1 ページ) がありました。docstring の「必要なページ数」を文字どおり読むと 0 件では 0 ページで、このテストと食い違います。breeze の手順は、テストと docstring が食い違ったら簡単な方を選ばず、どちらかに決めて記録するよう求めます。今回は docstring に従って 0 と解釈し、そのテストを外して <code>INPUT.md</code> に記録しました。空の一覧で 1 ページ目を出す UI なら仕様を変えるべきところで、これはコードではなく仕様の判断です。反例 <code>pageCount(20, 10)</code> はどちらの解釈でも反例です。</p>
+</div>
+
+<p>TS の <code>Math.floor(total / perPage)</code> は浮動小数点の割り算ですが、エンコードは整数の割り算です。<code>0 ≤ total &lt; 2^53</code> の範囲では、割り算の丸め誤差が隣の整数をまたがないので両者は一致します。この根拠は <code>LEDGER.md</code> に書き、差分テストで <code>2^53 - 1</code> 付近の値も確かめました。</p>
+
+<div data-widget="pair" data-run="page-count"></div>
+
+<p>修正版の <code>Math.ceil(total / perPage)</code> (ラン <code>page-count-fixed</code>) は、<code>total = perPage × q + m</code> (<code>0 ≤ m &lt; perPage</code>) という整数の割り算の性質から、割り切れる場合と割り切れない場合に分けて証明しました。</p>
+
+<h2 id="ex3">例 3: 二分探索</h2>
+
+<p>昇順の配列に値が含まれるかを二分探索で調べる関数です。ループの条件が <code>lo &lt; hi</code> になっていて、探索範囲が 1 要素に絞られた時点で、その要素を見ずにループを抜けます。</p>
+
+<div data-widget="source" data-src="search" data-bug="7"></div>
+
+<p>Lean の反例は <code>contains([1, 3, 5, 7], 7)</code> です。末尾の要素や、1 要素の配列の要素が見つかりません。下のトレースで、バグのある版と修正版 (<code>lo &lt;= hi</code>) の各ステップを比べられます。</p>
+
+<div data-widget="search"></div>
+
+<p>仕様は「<code>xs</code> が昇順なら、<code>r = 1</code> と <code>target ∈ xs</code> (target が xs の要素) は同時に成り立つ」です。<code>List.Pairwise (· ≤ ·)</code> が「どの 2 要素も前の方が小さいか等しい」、つまり昇順を表します。</p>
+
+<div data-widget="lean" data-run="contains" data-lines="58-66"></div>
+
+<div data-widget="pair" data-run="contains"></div>
+
+<h3>修正版の証明はループ不変条件で行う</h3>
+
+<p>ループを含む関数の証明には、ループの各回の前後で成り立ち続ける性質 (<strong>ループ不変条件</strong>) が要ります。修正版 <code>contains</code> の不変条件は「<code>target</code> が位置 <code>k</code> にあるなら <code>lo ≤ k ≤ hi</code>」です。<code>xs[mid] &lt; target</code> のとき、配列が昇順なので <code>mid</code> 以下の値はすべて <code>target</code> より小さく、<code>lo = mid + 1</code> にしても不変条件は保たれます。ループを抜けた時点では <code>lo &gt; hi</code> なので、<code>target</code> が入りうる位置が残っておらず、false が正しいと言えます。バグのある版では <code>lo = hi</code> の時点でループを抜けるので、最後の一歩が成り立ちません。</p>
+
+<div data-widget="lean" data-run="contains-fixed" data-lines="136-141"></div>
+
+<p>この証明は「範囲外を読まない」ことも含みます。エンコードでは配列の範囲外の読み取りを失敗として扱うので、失敗せずに <code>post</code> に到達するという定理が、<code>xs[mid]</code> が常に範囲内であることを保証します。</p>
+
+<h2 id="read">Verify.lean の読み方</h2>
+
+<p>6 つのランの <code>Verify.lean</code> を節ごとに表示します。Lean を読めなくても、Specification の節と、最後の <code>theorem</code> の行が読めれば十分です。<code>theorem f_not_ok : ¬ Holds spec prog</code> は「このプログラムがすべての入力で仕様を満たす、は偽」、<code>theorem f_ok : Holds spec prog</code> は「すべての入力で仕様を満たす」を意味します。<code>by</code> 以降は証明の手順 (tactic) で、Lean が正しさを検査するので人が追う必要はありません。</p>
+
+<div class="dg-wide" data-widget="explorer" data-run="contains-fixed"></div>
+
+<table>
+  <caption>Verify.lean に出てくる記法</caption>
+  <thead><tr><th>記法</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><th><code>"x" ::= e</code></th><td>ローカル変数 <code>x</code> に式 <code>e</code> を代入する</td></tr>
+    <tr><th><code>V "x"</code> / <code>G "x"</code> / <code>A "xs" i</code></th><td>ローカル変数、グローバル変数、配列 <code>xs</code> の <code>i</code> 番目の読み取り</td></tr>
+    <tr><th><code>IF b c1 c2</code> / <code>WHILE b c</code> / <code>RETURN e</code></th><td>if 文、while 文、return 文。<code>;;</code> は文の区切り</td></tr>
+    <tr><th><code>&lt;?</code> <code>==?</code> <code>&amp;&amp;?</code></th><td>LHL の比較と論理演算 (Lean 自体の <code>&lt;</code> と区別するために <code>?</code> が付く)</td></tr>
+    <tr><th><code>σ.gv "x"</code> / <code>e.state.gv "r"</code></th><td>実行開始時の入力 <code>x</code> / 実行終了時の出力 <code>r</code></td></tr>
+    <tr><th><code>∀</code> <code>∃</code> <code>∧</code> <code>∨</code> <code>¬</code> <code>↔</code> <code>∈</code></th><td>すべての、ある〜が存在する、かつ、または、でない、同値、要素である</td></tr>
+    <tr><th><code>example : ... := by decide</code></th><td>名前のない小さな確認。具体的な値で計算して確かめる</td></tr>
+  </tbody>
+</table>
+
+<h2 id="adopt">実際のプロジェクトに導入するなら</h2>
+
+<p>code-proof はエージェントの skill なので、導入はプロジェクトのビルドに組み込む作業ではなく、エージェントが使える状態を作り、出力をどこに置き、誰が何を判断するかを決める作業になります。ここでは TypeScript のアプリケーションに breeze から入れる場合を考えます。以下は今回の試行と code-proof の文書から考えた案で、運用した結果ではありません。</p>
+
+<h3>ファイルレイアウト</h3>
+
+<pre><code class="language-plaintext">my-app/
+  src/
+    booking/overlaps.ts           # 検査対象。code-proof は書き換えない
+  .code-proof/
+    breeze/                       # breeze のラン (既定では .git/info/exclude で無視)
+      overlaps/
+        overlaps.ts               # 検査時点のソースのコピー
+        INPUT.md                  # 関数、docstring、テスト、仕様の解釈
+        Verify.lean               # エンコード、仕様、反例または証明
+        LEDGER.md                 # 書き写しの根拠と freeze のハッシュ
+        REPORT.md                 # 結果と範囲
+        replay.ts                 # 反例の再現 (反例があるとき)
+        difftest/                 # エンコードと TS の差分テスト
+    drafts/                       # flight に進むときの性質の下書き (コミットしない)
+    flight/                       # flight lane のプロジェクト (コミットする)
+      lakefile.toml
+      check.sh                    # 翻訳の再生成、ビルド、監査をまとめたゲート
+      NOTES.md LOG.md DECISIONS.md TRUST.md
+      obligations.toml
+      Translated/ Props/ ProofsLib/
+      pinned/Pinned/Challenge.lean  # 人が承認して固定した定理の文
+  .claude/skills/code-proof/      # または ~/.claude/skills/ (npx skills add などで入れる)
+</code></pre>
+
+<p>breeze の出力は既定でコミットしない扱いです。BREEZE.md は最初のランで <code>.code-proof/breeze/</code> を <code>.git/info/exclude</code> に足すよう指示しています。調べるたびに作る使い捨ての作業場所という位置づけで、このリポジトリでは試した記録として残すためにコミットしました。flight はプロジェクトとして <code>.code-proof/flight/</code> を作り、翻訳結果をロックファイルのようにコミットし、ソースが変わるたびに再生成して検査し直します。</p>
+
+<h3>役割</h3>
+
+<table>
+  <caption>導入後の役割分担。SKILL.md と FLIGHT.md の ground rules に基づく</caption>
+  <thead><tr><th>誰が</th><th>何をする</th><th>何をしない</th></tr></thead>
+  <tbody>
+    <tr><th>開発者</th><td>調べる関数と lane を選んで依頼する。docstring に仕様を書く。REPORT.md の「仕様の解釈」が意図どおりか確かめ、バグを直すかを決める</td><td>Lean の証明を読む必要はない</td></tr>
+    <tr><th>エージェント (code-proof)</th><td>エンコード、仕様、反例または証明、差分テスト、再現、報告を作る</td><td>検査対象のソースを書き換えない。仕様を緩めて証明を通さない。コードの持ち主への連絡や PR の作成を勝手にしない</td></tr>
+    <tr><th>仕様の持ち主 (flight 以降)</th><td>エージェントが下書きした性質を承認し、<code>pinned/</code> に固定する。抽象モデルや方針の判断をする</td><td>承認前の性質は証明の対象にならない</td></tr>
+    <tr><th>CI</th><td>flight では <code>check.sh</code> (翻訳の再生成、ビルド、<code>sorry</code> と公理の監査) を回す。breeze の記録を残すなら <code>breeze_check.py</code> で再監査する</td><td>エンコードと元のコードの対応は CI では保証されない</td></tr>
+  </tbody>
+</table>
+
+<h3>進め方の案</h3>
+
+<ol class="dg-steps">
+  <li>エージェントの環境に code-proof と Lean (elan) を入れ、<code>scripts/preflight.sh --lane breeze</code> が通ることを確かめる。Lean のツールチェーンは圧縮時で約 600 MB、展開すると約 3 GB ある</li>
+  <li>お金、権限、予約、在庫のように境界条件の間違いが直接損害になる関数を選び、docstring に仕様を書く。仕様が書けない関数は breeze で調べられない</li>
+  <li>PR のレビュー前などに breeze を依頼し、REPORT.md を PR に貼る。bug confirmed なら直して修正版でもう一度ランを回す</li>
+  <li>複数の関数や状態をまたぐ性質 (残高が負にならない、予約の重複が起きない) を守りたくなったら、<code>promote</code> で flight に進む。breeze の仕様は下書きとして引き継がれ、人の承認を経て固定される</li>
+</ol>
+
+<div class="dg-note" data-label="breeze を CI のゲートにしない理由">
+<p>breeze のエンコードはエージェントが手で書くので、ソースが変わってもエンコードは自動では追従しません。CI で <code>breeze_check.py</code> を回しても、確かめられるのは「Lean のファイルが正しい」ことまでで、「今のソースについて正しい」ことではありません。ソースの変更に追従させたいなら、機械的に翻訳する flight を使う必要があります。breeze は、レビューのときに一度深く調べる道具として使うのが合っています。</p>
+</div>
+
+<h2 id="notes">試して分かったこと</h2>
+
+<p>3 つのバグはどれも、Lean に仕様を書いた時点でほぼ決着しました。反例を探すときは、エンコードを Lean の中で実行して仕様と比べるだけです。エージェントが境界の入力 (内側に入る区間、割り切れる件数、末尾の要素) を選んで試すと、すぐに反例が出ます。反例のランは <code>Verify.lean</code> 1〜2 回のコンパイルで終わりました。修正版の証明には 3〜6 回かかり、ループ不変条件と非線形の算術 (<code>q × perPage</code>) の扱いに手間がかかりました。</p>
+
+<p>テストとの違いは、仕様を「答えの計算方法」ではなく「答えが満たす条件」で書く点にあります。<code>overlaps</code> の仕様は「ある 1 分が両方に入る」、<code>pageCount</code> は「収まり、1 ページ減らすと収まらない」で、実装と同じ式を書き直しているわけではありません。仕様を書く段階で、0 件のページ数のような曖昧さも表に出ます。</p>
+
+<p>一方で、定理が保証する範囲はエンコードと仕様の正しさに依存します。TypeScript の <code>number</code> は浮動小数点なので、整数で書き写すには「安全な整数の範囲なら一致する」という根拠が要ります。配列の範囲外の読み取りは TS ではエラーにならず <code>undefined</code> を返しますが、エンコードでは失敗として扱いました。こうした差は <code>LEDGER.md</code> に書かれ、差分テスト (合計 2,538 件、すべて一致) で裏付けますが、証明ではありません。</p>
+
+<p>環境面では、code-proof の反例再現ヘルパー <code>breeze_replay.py</code> は Python、C、Rust にしか対応していないため、TS の再現は <code>node replay.ts</code> で直接実行しました。Lean のツールチェーンは、既定の配布元 (<code>release.lean-lang.org</code>) に届かない環境だったので、GitHub Releases から取得して elan に登録しました (<code>make lean</code>)。</p>
+
+</main>
+
+<aside>
+  <h2>用語</h2>
+  <dl>
+    <dt>Agent Skill</dt><dd>エージェントが読む手順書と付属スクリプトのまとまり。code-proof は SKILL.md から lane ごとの手順書に分かれる。</dd>
+    <dt>lane</dt><dd>code-proof の 3 つの進め方 (breeze / flight / cert)。主張の種類で選ぶ。</dd>
+    <dt>ラン</dt><dd>breeze の 1 回の実行。<code>.code-proof/breeze/&lt;名前&gt;/</code> に成果物ができる。</dd>
+    <dt>エンコード</dt><dd>元のコードを LHL の手続き型言語に書き写したもの。<code>Verify.lean</code> の Encoding 節。</dd>
+    <dt>LHL</dt><dd>Leanified Hoare Logic。Lean で定義された小さな手続き型言語と、その上の証明の道具。</dd>
+    <dt>pre / post</dt><dd>仕様の前提 (どの入力を考えるか) と、実行後に成り立つべき条件。</dd>
+    <dt>反例</dt><dd>pre を満たすのに post を満たさない具体的な入力。</dd>
+    <dt>freeze</dt><dd>仕様を書いた時点で Verify.lean の前半のハッシュを LEDGER.md に記録すること。後から仕様を変えると監査で落ちる。</dd>
+    <dt>差分テスト</dt><dd>同じ入力でエンコードと元のコードを実行し、結果を比べること。<code>difftest/</code>。</dd>
+    <dt>exact / over / under</dt><dd>書き写しの分類。exact は振る舞いが一致、over は元より多くの振る舞いを含む、under は一部の入力だけを扱う。</dd>
+    <dt>ループ不変条件</dt><dd>ループの各回の前後で成り立ち続ける性質。ループを含む関数の証明に使う。</dd>
+  </dl>
+</aside>
+</div>
+
+<footer class="dg-footer">
+  <span>2026-12-17 · <a href="https://github.com/pokutuna/scratch/tree/main/20261217-code-proof">ソース</a></span>
+  <span><a href="https://github.com/pokutuna/claude-plugins/tree/main/docgen">docgen@pokutuna-plugins</a></span>
+</footer>
+</div>
+</body>
+</html>
