@@ -38,5 +38,15 @@ theorem two_mul_sumTo (n : Nat) : 2 * sumTo n = n * (n + 1) := by
   | succ n ih =>
     simp only [sumTo, Nat.mul_add, ih, Nat.add_mul, Nat.mul_one, Nat.one_mul]
     omega
+
+/-- uint64 版の仕様。Nat で計算してから 2^64 で割った余りを取る (go/ と同じ)。
+大きな n でも評価できるよう、再帰ではなく閉じた式で書く -/
+def sumToU64 (n : UInt64) : UInt64 := (n.toNat * (n.toNat + 1) / 2).toUInt64
+
+theorem sumToU64_eq (n : UInt64) : sumToU64 n = (sumTo n.toNat).toUInt64 := by
+  have := two_mul_sumTo n.toNat
+  unfold sumToU64
+  congr 1
+  omega
 `,
 )

@@ -23,6 +23,20 @@ function l_LeanTsEmbed_spec_spec_area(x_1: Obj): Obj {
   }
 }
 
+function l_LeanTsEmbed_spec_spec_sumToU64(x_1: bigint): bigint {
+  const x_2: Obj = L.lean_uint64_to_nat(x_1)
+  const x_3: Obj = 1n
+  const x_4: Obj = L.lean_nat_add(x_2, x_3)
+  const x_5: Obj = L.lean_nat_mul(x_2, x_4)
+  L.lean_dec(x_4)
+  L.lean_dec(x_2)
+  const x_6: Obj = L.lean_nat_shift_right(x_5, x_3)
+  L.lean_dec(x_5)
+  const x_7: bigint = L.lean_uint64_of_nat(x_6)
+  L.lean_dec(x_6)
+  return x_7
+}
+
 function l_LeanTsGen_Range_mk_ok_decide(x_1: Obj, x_2: Obj): number {
   const x_3: number = L.lean_nat_dec_le(x_1, x_2)
   return x_3
@@ -106,6 +120,7 @@ export const Range: L.LeanSchema<RangeInput, Range> = L.schema<RangeInput, Range
 const $d0: L.TypeDesc<Shape> = $tShape
 const $d1: L.TypeDesc<bigint> = L.natDesc
 const $d2: L.TypeDesc<Range> = $tRange
+const $d3: L.TypeDesc<bigint> = L.uintDesc(64)
 
 function l_LeanTsCsimp_LeanTsEmbed_spec_spec_sumTo(a0: Obj): Obj {
   return L.toLean($d1, $s0.fastSumTo(L.toArgument($d1, a0)), "fastSumTo")
@@ -134,4 +149,10 @@ export function clamp(r: Range, x: bigint | number): bigint {
 }
 L.leanName(clamp, "LeanTsEmbed.spec.spec.clamp")
 L.leanSpec(clamp, (r: Range, x: bigint | number): bigint => L.toTs($d1, l_LeanTsEmbed_spec_spec_clamp__leanfran_spec(L.toLean($d2, r, "r"), L.toLean($d1, x, "x"))))
+
+/** Lean `LeanTsEmbed.spec.spec.sumToU64 : UInt64 → UInt64`. */
+export function sumToU64(n: bigint): bigint {
+  return L.toTs($d3, l_LeanTsEmbed_spec_spec_sumToU64(L.lean_unbox_uint64(L.toLean($d3, n, "n"))))
+}
+L.leanName(sumToU64, "LeanTsEmbed.spec.spec.sumToU64")
 

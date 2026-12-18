@@ -13,7 +13,7 @@
         {
           "name": "src/spec.ts:spec",
           "source": "src/spec.ts",
-          "hash": "3a9b411a398e038ba6bc81c2aaca35ae4b3a420a24a68261d33b6e3d21fa92a7"
+          "hash": "d81fb27c71b81c82af9e9ab35153cbb608e5493048c5de0c1da88a07af8fb4ab"
         }
       ],
       "theorems": [],
@@ -21,7 +21,7 @@
         {
           "id": "src/verified.ts:buggySumTo",
           "source": "src/verified.ts",
-          "hash": "567d19fbf40b194223d075c18847dd8a003e9081e3793a713d144a28fac3e4ee",
+          "hash": "f0d7c2d058425607507ce55feaf9f58c625a408de4da9f8f18309914f97be1fe",
           "model": "LeanTsModel.verified.buggySumTo",
           "dependencies": [],
           "obligations": [
@@ -43,7 +43,7 @@
         {
           "id": "src/verified.ts:clampTs",
           "source": "src/verified.ts",
-          "hash": "e2cc3c40f4112b7da1afb24631380df81742081c0cf6500dd8cbc5d6ed14f214",
+          "hash": "f049b5118d1da8c8559154e5e008c2d1cbe23f5d11289198c6587d85e42d8c95",
           "model": "LeanTsModel.verified.clampTs",
           "dependencies": [],
           "obligations": [
@@ -68,7 +68,7 @@
         {
           "id": "src/verified.ts:fastSumTo",
           "source": "src/verified.ts",
-          "hash": "8aee525d7a81529ff173e6e608d788b0815b1494dd32c6b03eee19a144267be7",
+          "hash": "9ebde5014e5108af219c78a132106b79cc7cdaba361d843888deb51ae267bb0c",
           "model": "LeanTsModel.verified.fastSumTo",
           "dependencies": [],
           "obligations": [

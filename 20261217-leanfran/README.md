@@ -2,11 +2,16 @@
 
 [leanfran](https://github.com/conao3/lean-leanfran) は、Lean 4 で書いて証明した定義をホスト言語のソースに埋め込み、そのホスト言語のコードにコンパイルするツール。逆方向に、ホスト言語で書いた関数を Lean に翻訳し、Lean の仕様と一致することを証明させることもできる。対応するホスト言語は Rust、Python、TypeScript、Clojure、PHP、Go、C、Java で、ここでは Python、TypeScript、Go の 3 つで同じ題材を動かして比べた。使ったのは leanfran v0.20.0 と Lean 4.35.0。
 
+デモページ: https://pokutuna.github.io/scratch/20261217-leanfran/
+
 ```
 20261217-leanfran/
-├── python/      # uv のプロジェクト。src/demo/
-├── typescript/  # pnpm のプロジェクト。src/
-└── go/          # Go モジュール。demo/ と cmd/demo/
+├── python/         # uv のプロジェクト。src/demo/
+├── typescript/     # pnpm のプロジェクト。src/
+├── go/             # Go モジュール。demo/ と cmd/demo/
+├── index.html      # デモページのソース (Vite)。web/ に main.ts と style.css
+├── vite.config.js
+└── site/           # デモページのビルド結果。手で編集しない
 ```
 
 各ディレクトリに同じ内容の Lean ブロックがあり、次を定義している。
@@ -15,6 +20,8 @@
 - `clamp`: `Range` に値を収める関数と、結果が範囲内にある定理 `clamp_mem`
 - `Shape` と `area`: 引数つきコンストラクタを持つ帰納型と、それを場合分けする関数
 - `sumTo`: 1 から n までの和を再帰で書いた関数と、`2 * sumTo n = n * (n + 1)` の定理
+
+Go と TypeScript のブロックには、uint64 版の仕様 `sumToU64` も足した (理由は後述)。
 
 ## セットアップ
 
@@ -37,6 +44,23 @@ curl -fsSL https://github.com/conao3/lean-leanfran/releases/download/v0.20.0/ins
 | `make run` | デモを実行する |
 
 生成されたコード、`leanfran.manifest.json`、`leanfran.lock` はコミットしてあるので、`make run` (と Go の `make test`) は Lean がなくても動く。TypeScript だけは先に `make install` (`pnpm install`) が要る。
+
+## デモページ
+
+`site/` は、TypeScript の生成コード (`typescript/src/_lean/`) と leanfran の実行時ライブラリを Vite でまとめた静的ページで、外部の CDN を使わない。次の 2 つを置いた。
+
+- 1 から n までの和の 4 つの実装 (TypeScript の `fastSumTo` と `buggySumTo`、Go の `SumToU64Fast` と `SumToU64Naive`) を、Lean の仕様に対してブラウザでランダムテストする。仕様は生成コードの関数で、`sumTo` は証明済みの実装に置き換わっているので `leanSpecOf` で置き換える前の定義を使う。各実装の証明の状態は `typescript/leanfran.lock` と `go/leanfran.lock` から読む。入力を 0〜1000 の乱数にすると `SumToU64Naive` のあふれは見つからず、境界値を混ぜると見つかる
+- `Range` と `clamp` の Lean と、生成された Python、TypeScript、Go の該当部分を並べる。TypeScript の生成コードはその場で動かせる
+
+ブラウザで動かす部分には、leanfran のツールとは違うところがある。ランダムテストと反例の縮小はページ内で書いた簡易版で、leanfran の `checkModel` (fast-check を使い、Node の API に依存する) ではない。Go の 2 つの実装は `BigInt.asUintN(64, …)` で JS に写したもので、証明は Go の関数を翻訳したものに対して行った。また `typescript/src/verified.ts` が import する `leanfran/verify` は、Vite の設定で `model()` が関数を返すだけの `web/verify-shim.ts` に差し替えている。
+
+TypeScript の生成コードを更新したら、ページを作り直す。
+
+```sh
+cd typescript && make check && cd ..
+npm install
+npx vite build   # site/ に出力する
+```
 
 ## Lean からホスト言語へ
 
@@ -203,7 +227,7 @@ demo.verified:fast_sum_to [refines]: proved
 
 - Python と TypeScript の `fastSumTo` は、ブロックの定理 `two_mul_sumTo` から `2 * sumTo n = n * (n + 1)` を得て、除算を `simp` で展開すれば閉じる。`Int.fdiv` と `Int.tdiv` の違いは、割られる数が 0 以上なのでこの証明には効かない
 - TypeScript の `clampTs` はブロックの型 `Range` を引数に取れる。2 つの `if` で場合分けし、`r.ok` を使って `omega` で閉じる。Python の `@model` は、ブロックが生成した型を引数の型に使うと翻訳できなかった (`unextracted`)。Python で構造体を渡すには、自分で書いた pydantic モデルを `lean(..., models=[...])` で Lean の構造体にする
-- Go の翻訳器は `*big.Int` を扱わず、固定幅の整数だけを扱う。そこで uint64 版の仕様 `sumToU64 n = (n * (n + 1) / 2) % 2^64` を足して証明した。`n` が偶数なら先に 2 で割ってから、奇数なら `n / 2 + 1` を掛ける実装は途中で 2^64 を超えないので、`UInt64.toNat` で Nat に移して `n = 2k` と `n = 2k + 1` に分ければ示せる (`go/lean/Proofs/Verified.lean`)
+- Go の翻訳器は `*big.Int` を扱わず、固定幅の整数だけを扱う。そこで uint64 版の仕様 `sumToU64 n = (n * (n + 1) / 2) % 2^64` を足して証明した。`n` が偶数なら先に 2 で割ってから、奇数なら `n / 2 + 1` を掛ける実装は途中で 2^64 を超えないので、`UInt64.toNat` で Nat に移して `n = 2k` と `n = 2k + 1` に分ければ示せる (`go/lean/Proofs/Verified.lean`)。TypeScript のブロックにも同じ `sumToU64` を足したのは、デモページでこの仕様をブラウザで評価するため
 
 ### 証明済みの実装で仕様を置き換える
 

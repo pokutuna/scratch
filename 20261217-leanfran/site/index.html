@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>leanfran デモ: テストと証明、1 つの Lean から 3 言語へ</title>
+    <script type="module" crossorigin src="./assets/index-DgVfQ8Di.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BJUOrF3A.css">
+  </head>
+  <body>
+    <header>
+      <h1>leanfran デモ</h1>
+      <p class="lead">
+        <a href="https://github.com/conao3/lean-leanfran">leanfran</a> v0.20.0 で、Lean の定義を Python / TypeScript / Go
+        に変換し、ホスト言語の実装を Lean の仕様に対して検証した結果。このページの TypeScript は leanfran
+        が生成したコードをそのままブラウザで動かしている。仕組みの解説は
+        <a href="https://github.com/pokutuna/scratch/tree/main/20261217-leanfran">README</a> にある。
+      </p>
+    </header>
+
+    <main>
+      <section id="sum">
+        <h2>1 から n までの和: ランダムテストと証明</h2>
+        <p>
+          仕様は Lean の関数 <code>sumTo</code> (再帰) と <code>sumToU64</code> (結果を 2<sup>64</sup> で割った余り)。
+          4 つの実装をそれぞれ仕様と比べる。ランダムテストは生成した入力でだけ実装と仕様を比べ、証明は全ての入力で一致することを
+          Lean で示す。入力を 0〜1000 の乱数にすると、SumToU64Naive のあふれ (n が 2<sup>32</sup> 以上で起きうる)
+          はテストでは見つからない。境界値を混ぜると見つかる。
+        </p>
+        <div class="controls">
+          <label>入力の作り方
+            <select id="mode">
+              <option value="small">0〜1000 の一様乱数</option>
+              <option value="boundary">境界値 (2^32, 2^53, 2^63 付近など) を混ぜる</option>
+            </select>
+          </label>
+          <label>件数 <input id="runs" type="number" min="1" max="2000" value="200" /></label>
+          <label>seed <input id="seed" type="number" min="0" value="1" /></label>
+          <button id="run-all" type="button">全部テストする</button>
+          <button id="reseed" type="button">seed を変えてテストする</button>
+        </div>
+        <div id="targets" class="targets"></div>
+      </section>
+
+      <section id="codegen">
+        <h2>1 つの Lean から 3 言語へ</h2>
+        <p>
+          同じ Lean のブロックを各言語のディレクトリで <code>leanfran --lang &lt;言語&gt; sync</code> した結果から、
+          <code>Range</code> と <code>clamp</code> に関わる部分を抜き出した。<code>ok : lo ≤ hi</code>
+          は証明フィールドで、生成コードでは値を受け取るときの検査関数 <code>Range_mk_ok_decide</code> になる。
+        </p>
+        <div id="try" class="try">
+          <h3>TypeScript の生成コードを動かす</h3>
+          <div class="try-inputs">
+            <label>lo <input id="lo" value="10" /></label>
+            <label>hi <input id="hi" value="20" /></label>
+            <label>x <input id="x" value="25" /></label>
+          </div>
+          <pre id="try-out" class="out"></pre>
+        </div>
+        <div id="code" class="code-grid"></div>
+      </section>
+    </main>
+
+  </body>
+</html>
