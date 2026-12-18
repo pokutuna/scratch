@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>code-proof を TypeScript の仕様バグで試す</title>
+<title>code-proof デモ: TypeScript の仕様バグを Lean で見つける</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -845,173 +845,8 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 </script>
-<script>
-(function () {
-  function attach(item) {
-    var root = item.typesetRoot;
-    if (!root || !root.parentNode || !window.dgCopy) return;
-    var display = item.display;
-    var wrap = document.createElement(display ? 'div' : 'span');
-    wrap.className = display ? 'dg-math-block' : 'dg-math-inline';
-    root.parentNode.insertBefore(wrap, root);
-    wrap.appendChild(root);
-    var tex = display ? '$$' + item.math + '$$' : '$' + item.math + '$';
-    wrap.appendChild(window.dgCopy.button(tex, '数式の LaTeX をコピー'));
-  }
-
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$']],
-      displayMath: [['$$', '$$']],
-      processEscapes: true
-    },
-    svg: { fontCache: 'global' },
-    options: {
-      ignoreHtmlClass: 'dg-copy|dg-mermaid|hljs',
-      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-    },
-    startup: {
-      pageReady: function () {
-        return MathJax.startup.defaultPageReady().then(function () {
-          for (var item of MathJax.startup.document.math) { attach(item); }
-        });
-      }
-    }
-  };
-})();
-
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
-<script>document.addEventListener('DOMContentLoaded', function () { hljs.highlightAll(); });</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/12.3.0/mermaid.min.js"></script>
-<script>
-(function () {
-  if (!window.mermaid) return;
-
-  var blocks = [];
-
-  function isDark() {
-    var t = document.documentElement.getAttribute('data-theme');
-    if (t) return t === 'dark';
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-
-  function config() {
-    var css = getComputedStyle(document.documentElement);
-    var v = function (n) { return css.getPropertyValue(n).trim(); };
-    // Mermaid parses colors itself and rejects light-dark(), so resolve tokens to rgb() first
-    var probe = document.createElement('span');
-    probe.style.display = 'none';
-    document.body.appendChild(probe);
-    var color = function (n) {
-      probe.style.color = 'var(' + n + ')';
-      return getComputedStyle(probe).color;
-    };
-    var surface = color('--dg-surface'), alt = color('--dg-surface-alt');
-    var ink = color('--dg-ink-body'), border = color('--dg-border');
-    // The dark border token is tuned for frames; as a 1px edge it nearly vanishes, so lift edges to muted
-    var line = isDark() ? color('--dg-muted') : border;
-    probe.remove();
-    return {
-      startOnLoad: false,
-      securityLevel: 'strict',
-      theme: 'base',
-      // ELK routes edges orthogonally and minimizes crossings; dagre tangles once a graph has cross edges.
-      // Mermaid 12 already defaults to it, but pin it so a version change cannot silently fall back.
-      layout: 'elk',
-      // The default `neo` look adds node shadows the flat design system does not use
-      look: 'classic',
-      darkMode: isDark(),
-      fontFamily: v('--dg-font-sans'),
-      flowchart: { htmlLabels: true, padding: 12 },
-      sequence: { mirrorActors: false, messageMargin: 40, boxMargin: 10 },
-      themeVariables: {
-        background: surface,
-        primaryColor: surface,
-        primaryTextColor: ink,
-        primaryBorderColor: border,
-        secondaryColor: alt,
-        secondaryTextColor: ink,
-        secondaryBorderColor: border,
-        tertiaryColor: alt,
-        tertiaryTextColor: ink,
-        tertiaryBorderColor: border,
-        lineColor: line,
-        arrowheadColor: line,
-        textColor: ink,
-        noteBkgColor: alt,
-        noteTextColor: ink,
-        noteBorderColor: border,
-        actorBkg: surface,
-        actorBorder: border,
-        actorTextColor: ink,
-        signalColor: ink,
-        signalTextColor: ink,
-        labelBoxBkgColor: alt,
-        labelBoxBorderColor: border,
-        labelTextColor: ink,
-        loopTextColor: ink,
-        activationBkgColor: alt,
-        activationBorderColor: border,
-        sequenceNumberColor: surface,
-        mainBkg: surface,
-        nodeBorder: border,
-        clusterBkg: alt,
-        clusterBorder: border,
-        edgeLabelBackground: surface,
-        titleColor: ink
-      }
-    };
-  }
-
-  function collect() {
-    document.querySelectorAll('pre.dg-mermaid').forEach(function (pre, i) {
-      var code = pre.querySelector('code') || pre;
-      var src = code.textContent.replace(/^\n+|\s+$/g, '');
-      var host = document.createElement('div');
-      host.className = 'dg-mermaid';
-      pre.parentNode.replaceChild(host, pre);
-      blocks.push({ host: host, src: src, id: 'dg-mermaid-' + i });
-    });
-  }
-
-  function render() {
-    if (!blocks.length) return;
-    // Run initialize inside the chain so a synchronous throw also falls back to the source
-    var ready = Promise.resolve().then(function () { mermaid.initialize(config()); });
-    blocks.forEach(function (b) {
-      ready.then(function () { return mermaid.render(b.id, b.src); }).then(function (res) {
-        b.host.innerHTML = res.svg;
-        if (window.dgCopy) {
-          b.host.appendChild(window.dgCopy.button(b.src, 'Mermaid 記法をコピー'));
-        }
-      }).catch(function (err) {
-        var pre = document.createElement('pre');
-        pre.textContent = b.src;
-        b.host.innerHTML = '';
-        b.host.appendChild(pre);
-        if (window.console) console.error('mermaid render failed', err);
-      });
-    });
-  }
-
-  function start() {
-    collect();
-    var ready = (document.fonts && document.fonts.ready) || Promise.resolve();
-    ready.then(render, render);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
-
-  document.addEventListener('dg:themechange', render);
-})();
-
-</script>
+<script>document.addEventListener('DOMContentLoaded', function () { if (window.hljs) hljs.highlightAll(); });</script>
 <script>
 // generated by scripts/build-site.mjs
 window.SRC = {
@@ -1793,297 +1628,79 @@ figure svg .test-mark { fill: none; stroke: var(--dg-accent1); stroke-width: 2.5
 .cell.in { color: inherit; border-color: var(--dg-border); }
 .cell.mid { background: color-mix(in srgb, var(--dg-accent1) 25%, transparent); }
 .mk { font-size: 11px; color: var(--dg-accent1); min-height: 1.2em; }
+
+/* 結果の一覧 */
+.runs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 800px) { .runs { grid-template-columns: 1fr; } }
+.run { display: block; padding: 10px 14px; border: 1.5px solid var(--dg-rule); border-radius: 10px; color: inherit; text-decoration: none; }
+.run:hover { border-color: var(--dg-accent1); }
+.run.bug { border-left: 6px solid var(--dg-accent2); }
+.run.ok { border-left: 6px solid var(--dg-accent1); }
+.run-h { font-family: var(--dg-font-mono); font-size: 14px; }
+.run-o { font-weight: 700; margin: 2px 0; }
+.run.bug .run-o { color: var(--dg-accent2); }
+.run.ok .run-o { color: var(--dg-accent1); }
+.run-d { font-size: 13px; color: var(--dg-muted); }
+.lead { font-size: 15px; color: var(--dg-muted); }
+.thm { font-family: var(--dg-font-mono); font-size: 14px; padding: 8px 12px; background: var(--dg-surface-alt); border-radius: 8px; }
+.thm strong { color: var(--dg-accent2); }
+.thm strong.okt { color: var(--dg-accent1); }
 </style>
-</head>
 <body>
 <div class="dg-page">
 
 <header class="dg-header">
-  <span>scratch / 20261217-code-proof</span>
+  <span><a href="https://github.com/pokutuna/scratch/tree/main/20261217-code-proof">scratch / 20261217-code-proof</a></span>
   <span>facebookresearch/code-proof @ cfc4616 · Lean 4.35.0</span>
 </header>
 
-<h1>code-proof を TypeScript の仕様バグで試す</h1>
-<p class="dg-lede">Meta の code-proof は、エージェントがコードを Lean に書き写し、仕様の反例を見つけるか、すべての入力で仕様を満たすことを証明する Agent Skill です。業務ロジックによくある 3 つのバグ入り関数に使い、何が分かり、何が分からないのかを、Lean を読まなくても追える形にまとめました。</p>
+<h1>TypeScript の仕様バグを Lean で見つける</h1>
+<p class="dg-lede">テストは通るが docstring の仕様を満たさない 3 つの関数に <a href="https://github.com/facebookresearch/code-proof">code-proof</a> の breeze lane を使った結果です。デモの答えは、ページに埋め込んだ実物の関数 (<code>src/*.ts</code> から型を外したもの) を呼んで出しています。仕組みと解説は <a href="https://github.com/pokutuna/scratch/tree/main/20261217-code-proof#readme">README</a> にあります。</p>
 
 <div class="dg-wrap">
 <main>
-<nav class="dg-toc">
-  <ol>
-    <li><a href="#what">code-proof は何をするか</a></li>
-    <li><a href="#result">試した関数と結果</a></li>
-    <li><a href="#how">breeze lane の 1 回の実行で何が作られるか</a></li>
-    <li><a href="#ex1">例 1: 予約の重複判定</a></li>
-    <li><a href="#ex2">例 2: ページ数の計算</a></li>
-    <li><a href="#ex3">例 3: 二分探索</a></li>
-    <li><a href="#read">Verify.lean の読み方</a></li>
-    <li><a href="#adopt">実際のプロジェクトに導入するなら</a></li>
-    <li><a href="#notes">試して分かったこと</a></li>
-  </ol>
-</nav>
 
-<h2 id="what">code-proof は何をするか</h2>
-
-<p><a href="https://github.com/facebookresearch/code-proof">facebookresearch/code-proof</a> はプログラムではなく、Claude Code などのコーディングエージェントに読ませる手順書 (<strong>Agent Skill</strong>) と、その手順で使う Lean のライブラリと検査スクリプトの集まりです。人は「この関数を docstring に照らして調べて」と頼むだけで、Lean のコードはエージェントが書きます。人が判断するのは、エージェントが docstring から読み取った仕様が意図どおりかどうかです。</p>
-
-<p><strong>Lean</strong> は定理証明支援系で、書かれた証明が正しいかをカーネルと呼ばれる小さな検査器が機械的に確かめます。code-proof はこれを使い、「この関数は、前提を満たすすべての入力について、仕様どおりに振る舞う」という主張を定理として扱います。テストは選んだ入力でしか確かめられませんが、定理は入力全体についての主張です。そのため反例 (定理が偽になる具体的な入力) が見つかればバグの証拠になり、証明できれば、テストで選ばなかった入力も含めて仕様を満たすことになります。</p>
-
-<p>code-proof には目的の違う 3 つの <strong>lane</strong> があります。今回は数分で終わる breeze だけを使いました。</p>
-
-<table>
-  <caption>code-proof の 3 つの lane (README と SKILL.md から)</caption>
-  <thead><tr><th>lane</th><th>目的</th><th>コードを Lean にする方法</th><th>対象言語</th><th>規模</th></tr></thead>
-  <tbody>
-    <tr><th>breeze</th><td>数個の関数のバグを探す</td><td>エージェントが小さな手続き型言語に手で書き写す</td><td>何でもよい</td><td>数分</td></tr>
-    <tr><th>flight</th><td>複数の関数や状態をまたぐ性質を調べる</td><td>言語ごとのフロントエンドで機械的に翻訳する</td><td>同梱 15 言語 (TypeScript を含む) と拡張</td><td>数日〜数週間</td></tr>
-    <tr><th>cert</th><td>C の未定義動作がないことを証明する</td><td>CompCert の C の意味論に抽出する</td><td>C (Linux x86_64)</td><td>数日〜数週間</td></tr>
-  </tbody>
-</table>
-
-<div class="dg-note" data-label="breeze の定理が言えること">
-<p>breeze の定理は、エージェントが書き写したコード (<strong>エンコード</strong>) についての定理です。エンコードが元の TypeScript と同じに振る舞うことは Lean では証明されず、エージェントが根拠を書いた記録 (<code>LEDGER.md</code>) と、同じ入力で両方を動かして比べる差分テストで裏付けます。反例は、元のコードで実際に再現できて初めて「バグ確定」と報告します。</p>
+<h2 id="results">結果</h2>
+<p class="lead">上の段がバグのある版 (Lean が反例を出し、node で再現した) 、下の段が修正版 (すべての入力で仕様を満たすことを Lean で証明した) 。クリックでデモへ移動します。</p>
+<div class="runs">
+  <a class="run bug" href="#overlaps"><div class="run-h">overlaps</div><div class="run-o">bug confirmed</div><div class="run-d">overlaps(0, 100, 10, 20) が false。差分テスト 70/70 一致</div></a>
+  <a class="run bug" href="#pages"><div class="run-h">page-count</div><div class="run-o">bug confirmed</div><div class="run-d">pageCount(20, 10) が 3。差分テスト 529/529 一致</div></a>
+  <a class="run bug" href="#search"><div class="run-h">contains</div><div class="run-o">bug confirmed</div><div class="run-d">contains([1, 3, 5, 7], 7) が false。差分テスト 670/670 一致</div></a>
+  <a class="run ok" href="#overlaps"><div class="run-h">overlaps-fixed</div><div class="run-o">証明</div><div class="run-d">すべての予約の組で仕様を満たす</div></a>
+  <a class="run ok" href="#pages"><div class="run-h">page-count-fixed</div><div class="run-o">証明</div><div class="run-d">total, perPage &lt; 2^53 のすべての組で仕様を満たす</div></a>
+  <a class="run ok" href="#search"><div class="run-h">contains-fixed</div><div class="run-o">証明 (値は整数に限定)</div><div class="run-d">すべての昇順の整数配列で仕様を満たし、範囲外も読まない</div></a>
 </div>
 
-<h2 id="result">試した関数と結果</h2>
-
-<p>検査対象は <code>src/</code> に置いた 3 つの TypeScript の関数です。どれも docstring に仕様が書いてあり、<code>src/examples.test.ts</code> のテストはすべて通ります。テストが通るのに docstring の仕様を満たさない、という種類のバグを code-proof が見つけられるかを試しました。修正版も別のランとして検査し、証明まで進めました。</p>
-
-<table>
-  <caption>6 つのランの結果。差分テストはエンコード (Lean) と元の TS を同じ入力で実行して比べた件数</caption>
-  <thead><tr><th>ラン</th><th>対象</th><th>結果</th><th>差分テスト</th><th>Verify.lean のコンパイル回数</th></tr></thead>
-  <tbody>
-    <tr><th><code>overlaps</code></th><td><code>src/booking.ts</code></td><td>bug confirmed: <code>overlaps(0, 100, 10, 20)</code> が false</td><td>70 / 70 一致</td><td>2</td></tr>
-    <tr><th><code>overlaps-fixed</code></th><td><code>src/booking_fixed.ts</code></td><td>no bug found in the encoding (証明)</td><td>70 / 70 一致</td><td>3</td></tr>
-    <tr><th><code>page-count</code></th><td><code>src/pagination.ts</code></td><td>bug confirmed: <code>pageCount(20, 10)</code> が 3</td><td>529 / 529 一致</td><td>1</td></tr>
-    <tr><th><code>page-count-fixed</code></th><td><code>src/pagination_fixed.ts</code></td><td>no bug found in the encoding (証明)</td><td>529 / 529 一致</td><td>6</td></tr>
-    <tr><th><code>contains</code></th><td><code>src/search.ts</code></td><td>bug confirmed: <code>contains([1, 3, 5, 7], 7)</code> が false</td><td>670 / 670 一致</td><td>1</td></tr>
-    <tr><th><code>contains-fixed</code></th><td><code>src/search_fixed.ts</code></td><td>no bug found in the encoding, under assumptions (証明。値は整数に限定)</td><td>670 / 670 一致</td><td>4</td></tr>
-  </tbody>
-</table>
-
-<p>6 つとも code-proof の監査スクリプト <code>breeze_check.py</code> が <code>PASS</code> を出しています。この監査は Lean にファイルをコンパイルさせたうえで、証明を省略する <code>sorry</code> や、検査をすり抜ける <code>native_decide</code>、勝手な公理がないこと、仕様の部分が freeze した時点から変わっていないことを確かめます。コンパイル回数は、反例か証明が Lean を通るまでに <code>Verify.lean</code> をコンパイルした回数です。breeze は 1 つのランに 25 回の上限を設けていて、差分テスト用の Lean ファイルの実行もこれに数えます。今回は差分テストで各ラン 1〜2 回を追加で使いました。</p>
-
-<h2 id="how">breeze lane の 1 回の実行で何が作られるか</h2>
-
-<p>breeze の 1 回の実行 (<strong>ラン</strong>) は、検査対象のリポジトリの <code>.code-proof/breeze/&lt;名前&gt;/</code> に次のファイルを作ります。元のソースには手を加えず、コピーを置きます。</p>
-
-<figure>
-<pre class="dg-mermaid">
-flowchart TD
-  A[ソースのコピーと INPUT.md / 関数・docstring・テストを書き出す] --> B[Verify.lean の Encoding / TS を LHL に書き写す]
-  B --> L[LEDGER.md / 書き写し方とその根拠]
-  B --> C[Verify.lean の Specification / docstring を pre と post にする]
-  C --> D[差分テスト / エンコードと TS を同じ入力で比べる]
-  D --> F[freeze / 仕様部分のハッシュを LEDGER.md に記録]
-  F --> G{反例を探す}
-  G -->|見つかった| H[theorem f_not_ok]
-  G -->|見つからない| I[theorem f_ok / 証明]
-  H --> R[replay.ts / 元の TS で反例を再現]
-  H --> K[breeze_check.py で監査]
-  I --> K
-  R --> P[REPORT.md]
-  K --> P
-</pre>
-<figcaption>図 1: breeze lane の 1 回のラン。SKILL.md と BREEZE.md の手順を図にしたもの</figcaption>
-</figure>
-
-<p>手順の中で人の判断が入る余地があるのは仕様の部分です。breeze はエージェントが docstring から仕様を書きますが、docstring が決めていないこと (例 2 の 0 件のときのページ数など) は <code>INPUT.md</code> と <code>LEDGER.md</code> に解釈として残します。仕様を書いた時点でハッシュを取り (freeze)、証明がうまくいかないからといって仕様を緩めることを監査で防ぎます。</p>
-
-<div class="dg-grid">
-  <div class="dg-card"><h4>INPUT.md</h4><p>検査した関数、元のパスと sha256、docstring を 1 文ずつ、既存テスト、仕様が決めていないこと。</p></div>
-  <div class="dg-card"><h4>Verify.lean</h4><p>エンコード、仕様、テストとの突き合わせ、反例か証明。Lean が検査する本体。</p></div>
-  <div class="dg-card"><h4>LEDGER.md</h4><p>TS の各構文をどう書き写したかと、その正しさの根拠 (exact / over / under / divergent)。freeze のハッシュ。</p></div>
-  <div class="dg-card"><h4>REPORT.md</h4><p>結果、反例と再現手順、検査した性質と範囲、検査していないこと。Lean を知らない人向けの報告。</p></div>
-</div>
-
-<p>今回は 3 つの関数とそれぞれの修正版で 6 回のランを行いました。ランの成果物は GitHub の <a href="https://github.com/pokutuna/scratch/tree/main/20261217-code-proof/.code-proof/breeze">.code-proof/breeze/</a> にあります。</p>
-
-<h2 id="ex1">例 1: 予約の重複判定</h2>
-
-<p>会議室の予約で、2 つの予約が時間帯を共有するかを判定する関数です。予約は半開区間 <code>[start, end)</code> で、連続する予約 (10:00〜11:00 と 11:00〜12:00) は重複しない、と docstring が決めています。実装は「A の開始が B の中にあるか、A の終了が B の中にあるか」を調べています。</p>
-
+<h2 id="overlaps">予約の重複判定 <code>overlaps</code></h2>
+<p class="lead">仕様: 2 つの半開区間 [start, end) がある 1 分を共有するなら true。既存テストは「一部が重なる」「連続する」「離れている」だけ。</p>
 <div data-widget="source" data-src="booking" data-bug="7,8,9"></div>
-
-<h3>Lean が見つけた反例</h3>
-
-<p>Lean は <code>overlaps(0, 100, 10, 20)</code> を反例として示しました。B (10〜20 分) が A (0〜100 分) の内側に収まる場合で、A の開始も終了も B の中にないため、実装は false を返します。既存の 4 つのテストは「一部が重なる」「連続する」「離れている」の場合だけで、片方がもう片方を含む場合がありませんでした。下のスライダーで区間を動かすと、実装と仕様の答えが比べられます。</p>
-
 <div data-widget="overlaps"></div>
-
-<p>下の図の反例の分布を見ると、反例は B が A の内側に入る範囲にまとまっています。テストを足すなら「内側に入る場合」を思いつく必要がありますが、Lean の仕様は「ある 1 分 <code>t</code> が両方に入るときに限り true」という定義そのもので、場合分けを思いつく必要がありません。</p>
-
-<h3>docstring を Lean の仕様にする</h3>
-
-<p>仕様の部分を抜き出すと次のとおりです。<code>SharesMinute</code> が「ある整数 <code>t</code> が両方の区間に入る」という定義で、<code>pre</code> が入力の前提 (安全な整数で、開始 &lt; 終了)、<code>post</code> が結果についての要求です。<code>∃</code> は「ある〜が存在する」、<code>↔</code> は「左と右が同時に成り立つ」と読みます。</p>
-
-<div data-widget="lean" data-run="overlaps" data-lines="55-67"></div>
-
-<h3>TypeScript と Lean のエンコードの対応</h3>
-
-<p>エンコードでは、TS の関数を LHL という小さな手続き型言語に書き写します。LHL には boolean がないので、条件が成り立てば 1、成り立たなければ 0 を変数に入れます。TS の行にカーソルを合わせると、対応する Lean の行が光ります。</p>
-
+<p class="thm"><strong>overlaps_not_ok : ¬ Holds spec prog</strong> (反例 overlaps(0, 100, 10, 20))<br>修正版 <code>aStart &lt; bEnd &amp;&amp; bStart &lt; aEnd</code> で <strong class="okt">overlaps_ok : Holds spec prog</strong></p>
 <div data-widget="pair" data-run="overlaps"></div>
 
-<p>修正版の <code>return aStart &lt; bEnd &amp;&amp; bStart &lt; aEnd;</code> は、ラン <code>overlaps-fixed</code> で証明しました。証明の中心は「開始 &lt; 終了の 2 区間について、ある 1 分を共有することと、<code>aStart &lt; bEnd</code> かつ <code>bStart &lt; aEnd</code> は同じ」という補題 <code>shares_iff</code> で、共有する 1 分として <code>max(aStart, bStart)</code> を取ります。</p>
-
-<h2 id="ex2">例 2: ページ数の計算</h2>
-
-<p><code>total</code> 件を 1 ページ <code>perPage</code> 件ずつ表示するのに必要なページ数を返す関数です。実装は「割って切り捨て、1 を足す」で、割り切れないときは正しく、割り切れるときに 1 ページ多くなります。</p>
-
+<h2 id="pages">ページ数 <code>pageCount</code></h2>
+<p class="lead">仕様: total 件が収まり、1 ページ減らすと収まらないページ数。既存テストは pageCount(5, 10) と pageCount(15, 10) で、どちらも割り切れない。</p>
 <div data-widget="source" data-src="pagination" data-bug="6"></div>
-
-<p>既存テストの <code>pageCount(5, 10)</code> と <code>pageCount(15, 10)</code> はどちらも割り切れない入力なので通ります。Lean は <code>pageCount(20, 10)</code> を反例に示しました (仕様では 2、実装は 3) 。</p>
-
 <div data-widget="pages"></div>
-
-<p>仕様は「<code>r</code> ページに全件が収まり、<code>r - 1</code> ページでは収まらない」で、天井関数を使わずに最小のページ数を定義しています。</p>
-
-<div data-widget="lean" data-run="page-count" data-lines="47-54"></div>
-
-<div class="dg-note" data-label="仕様の曖昧さが表に出た">
-<p>当初、手元のテストに <code>pageCount(0, 10) == 1</code> (0 件でも 1 ページ) がありました。docstring の「必要なページ数」を文字どおり読むと 0 件では 0 ページで、このテストと食い違います。breeze の手順は、テストと docstring が食い違ったら簡単な方を選ばず、どちらかに決めて記録するよう求めます。今回は docstring に従って 0 と解釈し、そのテストを外して <code>INPUT.md</code> に記録しました。空の一覧で 1 ページ目を出す UI なら仕様を変えるべきところで、これはコードではなく仕様の判断です。反例 <code>pageCount(20, 10)</code> はどちらの解釈でも反例です。</p>
-</div>
-
-<p>TS の <code>Math.floor(total / perPage)</code> は浮動小数点の割り算ですが、エンコードは整数の割り算です。<code>0 ≤ total &lt; 2^53</code> の範囲では、割り算の丸め誤差が隣の整数をまたがないので両者は一致します。この根拠は <code>LEDGER.md</code> に書き、差分テストで <code>2^53 - 1</code> 付近の値も確かめました。</p>
-
+<p class="thm"><strong>pageCount_not_ok : ¬ Holds spec prog</strong> (反例 pageCount(20, 10))<br>修正版 <code>Math.ceil(total / perPage)</code> で <strong class="okt">pageCount_ok : Holds spec prog</strong></p>
 <div data-widget="pair" data-run="page-count"></div>
 
-<p>修正版の <code>Math.ceil(total / perPage)</code> (ラン <code>page-count-fixed</code>) は、<code>total = perPage × q + m</code> (<code>0 ≤ m &lt; perPage</code>) という整数の割り算の性質から、割り切れる場合と割り切れない場合に分けて証明しました。</p>
-
-<h2 id="ex3">例 3: 二分探索</h2>
-
-<p>昇順の配列に値が含まれるかを二分探索で調べる関数です。ループの条件が <code>lo &lt; hi</code> になっていて、探索範囲が 1 要素に絞られた時点で、その要素を見ずにループを抜けます。</p>
-
+<h2 id="search">二分探索 <code>contains</code></h2>
+<p class="lead">仕様: 昇順の配列 xs に target が含まれるなら true。既存テストは [1, 3, 5, 7] から 3 と 4、空の配列。</p>
 <div data-widget="source" data-src="search" data-bug="7"></div>
-
-<p>Lean の反例は <code>contains([1, 3, 5, 7], 7)</code> です。末尾の要素や、1 要素の配列の要素が見つかりません。下のトレースで、バグのある版と修正版 (<code>lo &lt;= hi</code>) の各ステップを比べられます。</p>
-
 <div data-widget="search"></div>
-
-<p>仕様は「<code>xs</code> が昇順なら、<code>r = 1</code> と <code>target ∈ xs</code> (target が xs の要素) は同時に成り立つ」です。<code>List.Pairwise (· ≤ ·)</code> が「どの 2 要素も前の方が小さいか等しい」、つまり昇順を表します。</p>
-
-<div data-widget="lean" data-run="contains" data-lines="58-66"></div>
-
+<p class="thm"><strong>contains_not_ok : ¬ Holds spec prog</strong> (反例 contains([1, 3, 5, 7], 7))<br>修正版 <code>while (lo &lt;= hi)</code> で <strong class="okt">contains_ok : Holds spec prog</strong></p>
 <div data-widget="pair" data-run="contains"></div>
 
-<h3>修正版の証明はループ不変条件で行う</h3>
-
-<p>ループを含む関数の証明には、ループの各回の前後で成り立ち続ける性質 (<strong>ループ不変条件</strong>) が要ります。修正版 <code>contains</code> の不変条件は「<code>target</code> が位置 <code>k</code> にあるなら <code>lo ≤ k ≤ hi</code>」です。<code>xs[mid] &lt; target</code> のとき、配列が昇順なので <code>mid</code> 以下の値はすべて <code>target</code> より小さく、<code>lo = mid + 1</code> にしても不変条件は保たれます。ループを抜けた時点では <code>lo &gt; hi</code> なので、<code>target</code> が入りうる位置が残っておらず、false が正しいと言えます。バグのある版では <code>lo = hi</code> の時点でループを抜けるので、最後の一歩が成り立ちません。</p>
-
-<div data-widget="lean" data-run="contains-fixed" data-lines="136-141"></div>
-
-<p>この証明は「範囲外を読まない」ことも含みます。エンコードでは配列の範囲外の読み取りを失敗として扱うので、失敗せずに <code>post</code> に到達するという定理が、<code>xs[mid]</code> が常に範囲内であることを保証します。</p>
-
-<h2 id="read">Verify.lean の読み方</h2>
-
-<p>6 つのランの <code>Verify.lean</code> を節ごとに表示します。Lean を読めなくても、Specification の節と、最後の <code>theorem</code> の行が読めれば十分です。<code>theorem f_not_ok : ¬ Holds spec prog</code> は「このプログラムがすべての入力で仕様を満たす、は偽」、<code>theorem f_ok : Holds spec prog</code> は「すべての入力で仕様を満たす」を意味します。<code>by</code> 以降は証明の手順 (tactic) で、Lean が正しさを検査するので人が追う必要はありません。</p>
-
+<h2 id="lean">Verify.lean ビューア</h2>
+<p class="lead">6 つのランの Lean ファイルを節ごとに表示します。</p>
 <div class="dg-wide" data-widget="explorer" data-run="contains-fixed"></div>
 
-<table>
-  <caption>Verify.lean に出てくる記法</caption>
-  <thead><tr><th>記法</th><th>意味</th></tr></thead>
-  <tbody>
-    <tr><th><code>"x" ::= e</code></th><td>ローカル変数 <code>x</code> に式 <code>e</code> を代入する</td></tr>
-    <tr><th><code>V "x"</code> / <code>G "x"</code> / <code>A "xs" i</code></th><td>ローカル変数、グローバル変数、配列 <code>xs</code> の <code>i</code> 番目の読み取り</td></tr>
-    <tr><th><code>IF b c1 c2</code> / <code>WHILE b c</code> / <code>RETURN e</code></th><td>if 文、while 文、return 文。<code>;;</code> は文の区切り</td></tr>
-    <tr><th><code>&lt;?</code> <code>==?</code> <code>&amp;&amp;?</code></th><td>LHL の比較と論理演算 (Lean 自体の <code>&lt;</code> と区別するために <code>?</code> が付く)</td></tr>
-    <tr><th><code>σ.gv "x"</code> / <code>e.state.gv "r"</code></th><td>実行開始時の入力 <code>x</code> / 実行終了時の出力 <code>r</code></td></tr>
-    <tr><th><code>∀</code> <code>∃</code> <code>∧</code> <code>∨</code> <code>¬</code> <code>↔</code> <code>∈</code></th><td>すべての、ある〜が存在する、かつ、または、でない、同値、要素である</td></tr>
-    <tr><th><code>example : ... := by decide</code></th><td>名前のない小さな確認。具体的な値で計算して確かめる</td></tr>
-  </tbody>
-</table>
-
-<h2 id="adopt">実際のプロジェクトに導入するなら</h2>
-
-<p>code-proof はエージェントの skill なので、導入はプロジェクトのビルドに組み込む作業ではなく、エージェントが使える状態を作り、出力をどこに置き、誰が何を判断するかを決める作業になります。ここでは TypeScript のアプリケーションに breeze から入れる場合を考えます。以下は今回の試行と code-proof の文書から考えた案で、運用した結果ではありません。</p>
-
-<h3>ファイルレイアウト</h3>
-
-<pre><code class="language-plaintext">my-app/
-  src/
-    booking/overlaps.ts           # 検査対象。code-proof は書き換えない
-  .code-proof/
-    breeze/                       # breeze のラン (既定では .git/info/exclude で無視)
-      overlaps/
-        overlaps.ts               # 検査時点のソースのコピー
-        INPUT.md                  # 関数、docstring、テスト、仕様の解釈
-        Verify.lean               # エンコード、仕様、反例または証明
-        LEDGER.md                 # 書き写しの根拠と freeze のハッシュ
-        REPORT.md                 # 結果と範囲
-        replay.ts                 # 反例の再現 (反例があるとき)
-        difftest/                 # エンコードと TS の差分テスト
-    drafts/                       # flight に進むときの性質の下書き (コミットしない)
-    flight/                       # flight lane のプロジェクト (コミットする)
-      lakefile.toml
-      check.sh                    # 翻訳の再生成、ビルド、監査をまとめたゲート
-      NOTES.md LOG.md DECISIONS.md TRUST.md
-      obligations.toml
-      Translated/ Props/ ProofsLib/
-      pinned/Pinned/Challenge.lean  # 人が承認して固定した定理の文
-  .claude/skills/code-proof/      # または ~/.claude/skills/ (npx skills add などで入れる)
-</code></pre>
-
-<p>breeze の出力は既定でコミットしない扱いです。BREEZE.md は最初のランで <code>.code-proof/breeze/</code> を <code>.git/info/exclude</code> に足すよう指示しています。調べるたびに作る使い捨ての作業場所という位置づけで、このリポジトリでは試した記録として残すためにコミットしました。flight はプロジェクトとして <code>.code-proof/flight/</code> を作り、翻訳結果をロックファイルのようにコミットし、ソースが変わるたびに再生成して検査し直します。</p>
-
-<h3>役割</h3>
-
-<table>
-  <caption>導入後の役割分担。SKILL.md と FLIGHT.md の ground rules に基づく</caption>
-  <thead><tr><th>誰が</th><th>何をする</th><th>何をしない</th></tr></thead>
-  <tbody>
-    <tr><th>開発者</th><td>調べる関数と lane を選んで依頼する。docstring に仕様を書く。REPORT.md の「仕様の解釈」が意図どおりか確かめ、バグを直すかを決める</td><td>Lean の証明を読む必要はない</td></tr>
-    <tr><th>エージェント (code-proof)</th><td>エンコード、仕様、反例または証明、差分テスト、再現、報告を作る</td><td>検査対象のソースを書き換えない。仕様を緩めて証明を通さない。コードの持ち主への連絡や PR の作成を勝手にしない</td></tr>
-    <tr><th>仕様の持ち主 (flight 以降)</th><td>エージェントが下書きした性質を承認し、<code>pinned/</code> に固定する。抽象モデルや方針の判断をする</td><td>承認前の性質は証明の対象にならない</td></tr>
-    <tr><th>CI</th><td>flight では <code>check.sh</code> (翻訳の再生成、ビルド、<code>sorry</code> と公理の監査) を回す。breeze の記録を残すなら <code>breeze_check.py</code> で再監査する</td><td>エンコードと元のコードの対応は CI では保証されない</td></tr>
-  </tbody>
-</table>
-
-<h3>進め方の案</h3>
-
-<ol class="dg-steps">
-  <li>エージェントの環境に code-proof と Lean (elan) を入れ、<code>scripts/preflight.sh --lane breeze</code> が通ることを確かめる。Lean のツールチェーンは圧縮時で約 600 MB、展開すると約 3 GB ある</li>
-  <li>お金、権限、予約、在庫のように境界条件の間違いが直接損害になる関数を選び、docstring に仕様を書く。仕様が書けない関数は breeze で調べられない</li>
-  <li>PR のレビュー前などに breeze を依頼し、REPORT.md を PR に貼る。bug confirmed なら直して修正版でもう一度ランを回す</li>
-  <li>複数の関数や状態をまたぐ性質 (残高が負にならない、予約の重複が起きない) を守りたくなったら、<code>promote</code> で flight に進む。breeze の仕様は下書きとして引き継がれ、人の承認を経て固定される</li>
-</ol>
-
-<div class="dg-note" data-label="breeze を CI のゲートにしない理由">
-<p>breeze のエンコードはエージェントが手で書くので、ソースが変わってもエンコードは自動では追従しません。CI で <code>breeze_check.py</code> を回しても、確かめられるのは「Lean のファイルが正しい」ことまでで、「今のソースについて正しい」ことではありません。ソースの変更に追従させたいなら、機械的に翻訳する flight を使う必要があります。breeze は、レビューのときに一度深く調べる道具として使うのが合っています。</p>
-</div>
-
-<h2 id="notes">試して分かったこと</h2>
-
-<p>3 つのバグはどれも、Lean に仕様を書いた時点でほぼ決着しました。反例を探すときは、エンコードを Lean の中で実行して仕様と比べるだけです。エージェントが境界の入力 (内側に入る区間、割り切れる件数、末尾の要素) を選んで試すと、すぐに反例が出ます。反例のランは <code>Verify.lean</code> 1〜2 回のコンパイルで終わりました。修正版の証明には 3〜6 回かかり、ループ不変条件と非線形の算術 (<code>q × perPage</code>) の扱いに手間がかかりました。</p>
-
-<p>テストとの違いは、仕様を「答えの計算方法」ではなく「答えが満たす条件」で書く点にあります。<code>overlaps</code> の仕様は「ある 1 分が両方に入る」、<code>pageCount</code> は「収まり、1 ページ減らすと収まらない」で、実装と同じ式を書き直しているわけではありません。仕様を書く段階で、0 件のページ数のような曖昧さも表に出ます。</p>
-
-<p>一方で、定理が保証する範囲はエンコードと仕様の正しさに依存します。TypeScript の <code>number</code> は浮動小数点なので、整数で書き写すには「安全な整数の範囲なら一致する」という根拠が要ります。配列の範囲外の読み取りは TS ではエラーにならず <code>undefined</code> を返しますが、エンコードでは失敗として扱いました。こうした差は <code>LEDGER.md</code> に書かれ、差分テスト (合計 2,538 件、すべて一致) で裏付けますが、証明ではありません。</p>
-
-<p>環境面では、code-proof の反例再現ヘルパー <code>breeze_replay.py</code> は Python、C、Rust にしか対応していないため、TS の再現は <code>node replay.ts</code> で直接実行しました。Lean のツールチェーンは、既定の配布元 (<code>release.lean-lang.org</code>) に届かない環境だったので、GitHub Releases から取得して elan に登録しました (<code>make lean</code>)。</p>
-
 </main>
-
-<aside>
-  <h2>用語</h2>
-  <dl>
-    <dt>Agent Skill</dt><dd>エージェントが読む手順書と付属スクリプトのまとまり。code-proof は SKILL.md から lane ごとの手順書に分かれる。</dd>
-    <dt>lane</dt><dd>code-proof の 3 つの進め方 (breeze / flight / cert)。主張の種類で選ぶ。</dd>
-    <dt>ラン</dt><dd>breeze の 1 回の実行。<code>.code-proof/breeze/&lt;名前&gt;/</code> に成果物ができる。</dd>
-    <dt>エンコード</dt><dd>元のコードを LHL の手続き型言語に書き写したもの。<code>Verify.lean</code> の Encoding 節。</dd>
-    <dt>LHL</dt><dd>Leanified Hoare Logic。Lean で定義された小さな手続き型言語と、その上の証明の道具。</dd>
-    <dt>pre / post</dt><dd>仕様の前提 (どの入力を考えるか) と、実行後に成り立つべき条件。</dd>
-    <dt>反例</dt><dd>pre を満たすのに post を満たさない具体的な入力。</dd>
-    <dt>freeze</dt><dd>仕様を書いた時点で Verify.lean の前半のハッシュを LEDGER.md に記録すること。後から仕様を変えると監査で落ちる。</dd>
-    <dt>差分テスト</dt><dd>同じ入力でエンコードと元のコードを実行し、結果を比べること。<code>difftest/</code>。</dd>
-    <dt>exact / over / under</dt><dd>書き写しの分類。exact は振る舞いが一致、over は元より多くの振る舞いを含む、under は一部の入力だけを扱う。</dd>
-    <dt>ループ不変条件</dt><dd>ループの各回の前後で成り立ち続ける性質。ループを含む関数の証明に使う。</dd>
-  </dl>
-</aside>
 </div>
 
 <footer class="dg-footer">
-  <span>2026-12-17 · <a href="https://github.com/pokutuna/scratch/tree/main/20261217-code-proof">ソース</a></span>
+  <span>2026-12-17 · <a href="https://github.com/pokutuna/scratch/tree/main/20261217-code-proof">ソースと README</a></span>
   <span><a href="https://github.com/pokutuna/claude-plugins/tree/main/docgen">docgen@pokutuna-plugins</a></span>
 </footer>
 </div>
