@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZONOS3-Small を試す</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d9d9de, #3a3a42); --tag: light-dark(#7a3e00, #ffbe85); --tagbg: light-dark(#fff0e0, #3a2817); --sub: light-dark(#5c5c66, #a5a5b0); --soft: light-dark(#f5f5f7, #222226); }
+  body { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; font: 16px/1.8 system-ui, sans-serif; }
+  h1 { font-size: 1.5rem; line-height: 1.4; } h2 { font-size: 1.2rem; margin: 3rem 0 .5rem; } h3 { font-size: 1rem; margin: 0; }
+  .job { border-top: 1px solid var(--line); padding: 1rem 0; margin-top: 1rem; }
+  .job > p { margin: .2rem 0; } .note { color: var(--sub); font-size: .9rem; }
+  .original > p { margin: .2rem 0; } .original > p.script { margin: .3rem 0; } .original { background: var(--soft); border-radius: .6rem; padding: .8rem 1rem; margin-top: 1rem; }
+  audio { width: 100%; margin-top: .4rem; }
+  summary { cursor: pointer; font-size: .9rem; }
+  .script { border-left: 3px solid var(--line); padding-left: 1rem; margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .script i { font-style: normal; font-size: .8rem; color: var(--tag); background: var(--tagbg); border-radius: .3rem; padding: .1rem .4rem; margin: 0 .2rem; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  h2 { scroll-margin-top: 1rem; } code { font-size: .9em; }
+  .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .links a { display: block; border: 1px solid var(--line); border-radius: .5rem; padding: .25rem .8rem; font-size: .9rem; text-decoration: none; }
+  .links a:hover { background: var(--soft); }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; font-size: .9rem; }
+  .facts dt { color: var(--sub); } .facts dd { margin: 0; }
+  nav h3 { margin-top: 1.2rem; } .part { margin: 4rem 0 -2rem; padding-top: .6rem; border-top: 3px solid var(--line); color: var(--sub); font-weight: 600; }
+  nav ol { padding-left: 1.6rem; } nav li { margin: .5rem 0; } nav li a { font-weight: 600; } nav li span { display: block; color: var(--sub); font-size: .9rem; line-height: 1.6; }
+  .top { font-size: .8rem; font-weight: normal; margin-left: .6rem; white-space: nowrap; }
+  .findings li { margin: .8rem 0; } .findings code { overflow-wrap: anywhere; }
+</style>
+<header>
+<h1>ZONOS3-Small を試す</h1>
+<p>ZONOS3-Small は、Zyphra が公開した音声モデル。読み上げ、書き起こし、翻訳、音声への質問を 1 つのモデルで扱う。読み上げでは、話し方や物音の指示を <code>[ため息まじりに]</code> のように台本へ書き込む。</p>
+<p>このページでは、日本語の短い録音 2 つ、公式デモに付いている見本の声、自作の台本を使って、いくつかの使い方を試した。「元の音声」と「見本」以外は、すべて AI が生成した音声。どの条件も 1 回だけ生成し、うまくいかなかったものも載せている (0.1 秒で終わった 1 本だけは、設定を変えて作り直した)。</p>
+<ul class="links">
+  <li><a href="https://www.zyphra.com/our-work/zonos3-small">公式の紹介記事</a></li>
+  <li><a href="https://huggingface.co/Zyphra/ZONOS3-Small">モデル (Hugging Face)</a></li>
+  <li><a href="https://github.com/Zyphra/ZONOS3-Small">公式リポジトリ (GitHub)</a></li>
+  <li><a href="https://huggingface.co/spaces/Zyphra/ZONOS3-Small">ブラウザで試せる公式デモ</a></li>
+  <li><a href="https://github.com/pokutuna/scratch/tree/main/20261224-zonos3-small">このページのコード</a></li>
+</ul>
+<dl class="facts">
+  <dt>規模</dt><dd>全体で 610 億パラメーター。そのうち、一度に使うのは 39 億 (MoE)</dd>
+  <dt>言語</dt><dd>書き起こしは 100 以上の言語、音声の翻訳は 195 言語へ (公式の説明による)</dd>
+  <dt>ライセンス</dt><dd>Apache 2.0</dd>
+  <dt>動かした環境</dt><dd>公式デモの API。自分で動かす場合、公式のエンジンは NVIDIA H100 (80 GB) を求めている</dd>
+</dl>
+</header>
+<nav aria-labelledby="index"><h2 id="index">試したこと</h2><div id="toc"></div><p>まとめ: <a href="#findings">分かったこと</a></p></nav>
+<section id="source"><h2>元の音声</h2>
+<p>愛する妻の声を録音した 2 本。書き起こしの材料と、読み上げの声の見本に使った。以下では「音声 1」「音声 2」と呼ぶ。</p>
+<div id="clips"></div></section>
+<main></main>
+<section><h2 id="findings">分かったこと</h2>
+<p>どれも 1 回ずつ試した結果で、声が似ているかは聴いた印象による。</p>
+<ul class="findings">
+  <li><strong>台本に人物を書くと、声の見本を渡しても別人の声になることがある。</strong>音声 1 の声で実況を読ませたとき、台本に <code>[sports commentator, stadium crowd roaring in the background]</code> と書くと、まったく違う声になった。見本の効き (<code>reference_cfg</code>) を強めても直らず、この指示を外して <code>[tense, fast, excited]</code> のように話し方だけを書くと、音声 1 の声になった。音声 2 の声でも、同じ人物の指示を書いた実況はうまくいかなかった。「6 か国語のアナウンス」と「魔王と勇者の決戦」は、人物の指示があるものと、外して見本の効きを強めたものを<a href="#demo">並べた</a>。<a href="#acting">聴き比べる</a></li>
+  <li><strong>見本と違う言語を読ませるときは、見本のセリフも文字で渡すとよさそう。</strong>渡さないと英文の途中から意味の通らない日本語になり、渡すと最後まで英語で読んだ。<a href="#translate">聴き比べる</a></li>
+  <li><strong>指示なしの書き起こしは、途中で終わることがある。</strong>音声 1 では、笑い声とその後のセリフが抜けた。話し方も書くように指示すると、最後まで出た。<a href="#listen">見比べる</a></li>
+  <li><strong>音声についての質問には、作り話が混ざった。</strong><a href="#chat">答えを見る</a></li>
+</ul></section>
+<script type="module">
+const { clips, sections, jobs } = await (await fetch("data.json")).json();
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+const player = (name, file) => {
+  const audio = el("audio", { controls: true, preload: "metadata", src: `audio/${file}.mp3` });
+  audio.setAttribute("aria-label", name);
+  return audio;
+};
+// [ ] の中を色付きで見せる。YAML は [ ] が別の意味になるのでそのまま出す
+const script = (text, plain) => el("p", { className: "script" }, ...(plain ? [text] : text.split(/(\[[^\[\]]*\])/).map((part, i, parts) => {
+  const speaker = part.match(/^\[speaker:(\d+)\]$/);
+  if (speaker) return el("b", { textContent: `${parts.slice(0, i).join("").trim() ? "\n" : ""}声 ${speaker[1]}: ` });
+  return part.startsWith("[") ? el("i", { textContent: part.slice(1, -1) }) : part;
+})));
+const clipCard = ([name, { title, note, transcript }]) => el("div", { className: "original" },
+  el("h3", { textContent: title }), el("p", { className: "note", textContent: note }), player(title, name),
+  el("p", { className: "note", textContent: "書き起こし (ZONOS3-Small が聞き取ったもの)" }), script(transcript, true));
+const clipsIn = (section) => Object.entries(clips).filter(([, clip]) => clip.section === section).map(clipCard);
+document.querySelector("#clips").append(...clipsIn(undefined));
+
+const byId = Object.fromEntries(jobs.map((job) => [job.id, job]));
+const clipName = (id) => clips[id]?.title.replace("元の", "") ?? `「${byId[id].title}」の音声`;
+const outputName = (id) => `「${byId[id].title}」の結果`;
+const settings = (job) => {
+  if (job.task !== "tts") return [
+    ["聞かせた音声", job.clips.map(clipName).join("、")],
+    ...(job.target_language ? [["翻訳先", job.target_language]] : []),
+    ["指示", job.text ?? "なし"],
+  ];
+  return [
+    ["声の見本", job.voices ? job.voices.map((id, i) => job.voices.length > 1 ? `声 ${i + 1} = ${clipName(id)}` : clipName(id)).join("、") : "なし"],
+    ...(job.voice_texts_from ? [["見本のセリフ", `${job.voice_texts_from.map(outputName).join("、")} ([ ] を除く)`]] : []),
+    ...(job.reference_cfg ? [["見本の効き", `${job.reference_cfg} (reference_cfg。ほかは 1 = 強めない)`]] : []),
+    ...(job.description ? [["声の説明", job.description]] : []),
+    ["台本", job.script_from ? outputName(job.script_from) + (job.strip_tags ? " ([ ] を除く)" : "") : "自作"],
+  ];
+};
+
+let number = 0;
+let part;
+for (const [key, { group, title, intro, summary }] of Object.entries(sections)) {
+  const own = jobs.filter((job) => job.section === key);
+  if (!own.length) continue;
+  number += 1;
+  if (group !== part) {
+    part = group;
+    document.querySelector("#toc").append(el("h3", { textContent: group }), el("ol", { start: number }));
+    document.querySelector("main").append(el("p", { className: "part", textContent: group }));
+  }
+  document.querySelector("#toc ol:last-child").append(el("li", {}, el("a", { href: `#${key}`, textContent: title }), el("span", { textContent: summary })));
+  const heading = el("h2", { id: key }, `${number}. ${title}`, el("a", { className: "top", href: "#index", textContent: "目次へ" }));
+  const section = el("section", {}, heading, el("p", { textContent: intro }));
+  section.append(...clipsIn(key));
+  let compared;
+  for (const job of own) {
+    if (job.compare && job.compare !== compared) {
+      const title = `比べる${clips[job.compare].title}`;
+      section.append(el("div", { className: "original" }, el("h3", { textContent: title }), player(title, job.compare)));
+      compared = job.compare;
+    }
+    const box = el("div", { className: "job" }, el("h3", { textContent: job.title }));
+    if (job.note) box.append(el("p", { className: "note", textContent: job.note }));
+    box.append(el("dl", { className: "facts" }, ...settings(job).flatMap(([name, value]) => [el("dt", { textContent: name }), el("dd", { textContent: value })])));
+    if (job.task === "tts") {
+      box.append(player(job.title, job.id), el("details", { open: ["demo", "design"].includes(key) }, el("summary", { textContent: "読ませた文を見る" }), script(job.script)));
+    } else {
+      for (const clip of job.clips) {
+        if (job.clips.length > 1) box.append(el("p", { className: "note", textContent: clipName(clip) }));
+        box.append(player(clipName(clip), clip));
+      }
+      box.append(el("p", { className: "note", textContent: { asr: "書き起こした結果", translate: "翻訳した結果", chat: "答え" }[job.task] }), script(job.output, job.id.endsWith("_yaml")));
+    }
+    section.append(box);
+  }
+  document.querySelector("main").append(section);
+}
+// 見出しはあとから作るので、#付きで開かれたときの移動は自分で行う
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+// 同時に鳴るのは 1 つだけにする
+document.addEventListener("play", (event) => {
+  for (const audio of document.querySelectorAll("audio")) if (audio !== event.target) audio.pause();
+}, true);
+</script>
+</html>
