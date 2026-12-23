@@ -1,0 +1,733 @@
+{
+ "clips": {
+  "v4": {
+   "title": "元の音声 1",
+   "note": "朝、相手を起こして話しかける 36 秒のひとり語り。駅前にできたパン屋に誘って断られ、週末に行く約束をして送り出す。甘えた声、ひらめいた声、笑い声と、調子がよく変わる。",
+   "transcript_from": "listen_v4_descriptive",
+   "transcript": "ねえねえ、起きてる？もう朝だよー。今日ね、ちょっと寒いからマフラー忘れちゃだめだよ。あっ！そうだ！駅前に新しいパン屋さんができたの！知ってた？焼きたてのクロワッサンがすっごく美味しいんだって！帰りに一緒に寄ってみない？えっ？ だめ？しょうがないなあ。じゃあ週末ならいいでしょ？ふふっ、あははは！約束だからね！いってらっしゃい！これちょっと待っ—"
+  },
+  "v5": {
+   "title": "元の音声 2",
+   "note": "疲れたため息から始まる 25 秒のひとり語り。音声 1 と同じくパン屋に誘って断られ、週末に行く約束をする。",
+   "transcript_from": "listen_v5_descriptive",
+   "transcript": "はあ、今日めっちゃ大変だったんだよねー。あ、そうだ！駅前に新しいパン屋さんができたんだって。知ってた？焼きたてのクロワッサンがすっごく美味しいらしいよ。帰りに一緒に寄ってみない？はあー！？ダメー！？もう、仕方ないなあ。もういい、週末だったらいい？うん、うん、わかった！約束だからね！"
+  },
+  "thaddeus": {
+   "title": "Thaddeus の見本",
+   "note": "公式デモでの分類は、英語、アナウンサー風、男性。",
+   "transcript_from": "listen_thaddeus",
+   "section": "others",
+   "transcript": "Current state of the art on-device TTS models sacrifice cloning quality, controllability, and multilingual performance for the ability to operate in real time on weaker hardware."
+  },
+  "morgana": {
+   "title": "Morgana の見本",
+   "note": "公式デモでの分類は、英語、魔女、女性。",
+   "transcript_from": "listen_morgana",
+   "section": "others",
+   "transcript": "Current state of the art on-device. TTS models sacrifice cloning quality, controllability, and multilingual performance for the ability to operate in real-time on weaker hardware."
+  },
+  "gaspard": {
+   "title": "Gaspard の見本",
+   "note": "公式デモでの分類は、フランス語、男性。話しているのは英語。",
+   "transcript_from": "listen_gaspard",
+   "section": "others",
+   "transcript": "Current state of the art on device TTS models sacrifice cloning quality, controllability, and multilingual performance for the ability to operate in real time on weaker hardware."
+  },
+  "liesel": {
+   "title": "Liesel の見本",
+   "note": "公式デモでの分類は、ドイツ語、女性。話しているのは英語。",
+   "transcript_from": "listen_liesel",
+   "section": "others",
+   "transcript": "Current state-of-the-art on-device TTS models sacrifice cloning quality, controllability, and multilingual performance for the ability to operate in real-time on weaker hardware."
+  }
+ },
+ "sections": {
+  "listen": {
+   "group": "録音を聞き取る",
+   "title": "録音を書き起こす",
+   "summary": "指示なし、話し方の書き込みつき、YAML 形式",
+   "intro": "元の音声を ZONOS3-Small に聞かせて、文字にさせた。指示を付けると、セリフのあいだに「どう言っているか」を [ ] で書き込む。色の付いた部分がそれで、このページでは「演技メモ」と呼ぶ。"
+  },
+  "chat": {
+   "group": "録音を聞き取る",
+   "title": "録音について質問する",
+   "summary": "2 つの録音の違いを質問。答えに作り話が混ざった",
+   "intro": "2 つの録音を聞かせて、文章で質問した。"
+  },
+  "reenact": {
+   "group": "録音の声で読ませる",
+   "title": "書き起こしから、元の音声を再現する",
+   "summary": "話し方の書き込みと声の見本を、片方ずつ外して比べる",
+   "intro": "録音を一度文字にして、そこからどこまで元の音声に戻せるかを、音声 2 と音声 1 で試した。セリフは、上で書き起こした元の音声と同じ。3 本ずつの違いは、どう言うかを書いた「演技メモ」と、誰の声で言うかを示す「声の見本」(元の録音) を渡したかどうか。元の音声と比べると、それぞれが何に効いているかが分かる。"
+  },
+  "mix": {
+   "group": "録音の声で読ませる",
+   "title": "台本と声を入れ替える、会話させる",
+   "summary": "音声 1 の台本を音声 2 の声で。2 つの声の会話",
+   "intro": "声の見本と台本を、別々の音声から取った。会話のほうは、声の見本を 2 つ渡した。"
+  },
+  "acting": {
+   "group": "録音の声で読ませる",
+   "title": "音声 2 と音声 1 の声で、違う演技をさせる",
+   "summary": "泣きながら、激怒、スポーツ実況",
+   "intro": "セリフも場面も、それぞれの演技に合わせて新しく書いた。同じ台本を、音声 2 の声と音声 1 の声で読ませている。"
+  },
+  "demo": {
+   "group": "録音の声で読ませる",
+   "title": "録音の声で、効果音や場面のある台本を読ませる",
+   "summary": "留守番電話、怪談、6 か国語のアナウンス、魔王と勇者",
+   "intro": "元の録音にない場面を台本に書き、音声 2 と音声 1 の声で読ませた。セリフのほかに、演技、効果音、背景の音楽も [ ] で書いた。1 回で出てきた音声を、編集や重ね録りをせずに載せている。"
+  },
+  "translate": {
+   "group": "録音の声で読ませる",
+   "title": "英語に翻訳して読ませる",
+   "summary": "音声 1 の英訳と、その読み上げ。1 回目は途中で崩れた",
+   "intro": "音声 1 を英語に翻訳させ、その英文を音声 1 の声で読ませた。元の録音に英語は入っていない。"
+  },
+  "others": {
+   "group": "ほかの声で読ませる",
+   "title": "公式デモの声で、別の台本を読ませる",
+   "summary": "映画の予告編、魔女の通販番組、温泉旅館の会話",
+   "intro": "公式デモに付いている見本の声を使い、日本語の台本を新しく書いて読ませた。見本は 4 人とも、同じ英文を読んでいる。予告編と通販番組は、同じセリフを音声 2 と音声 1 の声でも読ませて並べた。"
+  },
+  "design": {
+   "group": "ほかの声で読ませる",
+   "title": "録音を渡さず、文章だけで声や物音を作る",
+   "summary": "ラジオドラマ、古いラジオのアナウンサー、おばあさん、夜道と犬",
+   "intro": "ここでは声の見本を渡していない。声の特徴や周りの物音を文章で書いて、音声を作らせた。ラジオドラマの次の 1 つは読み上げではなく、できたドラマの聞き取り。"
+  }
+ },
+ "jobs": [
+  {
+   "id": "listen_thaddeus",
+   "title": "Thaddeus の見本の書き起こし",
+   "task": "asr",
+   "clips": [
+    "thaddeus"
+   ],
+   "output": "Current state of the art on-device TTS models sacrifice cloning quality, controllability, and multilingual performance for the ability to operate in real time on weaker hardware."
+  },
+  {
+   "id": "listen_morgana",
+   "title": "Morgana の見本の書き起こし",
+   "task": "asr",
+   "clips": [
+    "morgana"
+   ],
+   "output": "Current state of the art on-device. TTS models sacrifice cloning quality, controllability, and multilingual performance for the ability to operate in real-time on weaker hardware."
+  },
+  {
+   "id": "listen_gaspard",
+   "title": "Gaspard の見本の書き起こし",
+   "task": "asr",
+   "clips": [
+    "gaspard"
+   ],
+   "output": "Current state of the art on device TTS models sacrifice cloning quality, controllability, and multilingual performance for the ability to operate in real time on weaker hardware."
+  },
+  {
+   "id": "listen_liesel",
+   "title": "Liesel の見本の書き起こし",
+   "task": "asr",
+   "clips": [
+    "liesel"
+   ],
+   "output": "Current state-of-the-art on-device TTS models sacrifice cloning quality, controllability, and multilingual performance for the ability to operate in real-time on weaker hardware."
+  },
+  {
+   "id": "listen_v4_transcript",
+   "section": "listen",
+   "title": "音声 1: 指示なし",
+   "note": "何も指示せずに書き起こさせた。",
+   "task": "asr",
+   "clips": [
+    "v4"
+   ],
+   "output": "ねえねえ、起きてる？もう朝だよー。今日ね、ちょっと寒いからマフラー忘れちゃだめだよ。あ、そうだ、駅前に新しいパン屋さんができたの。知ってた？焼きたてのクロワッサンがすっごく美味しいんだって。帰りに一緒に寄ってみない？え、だめ？しょうがないな。じゃあ、週末ならいいでしょ？"
+  },
+  {
+   "id": "listen_v4_descriptive",
+   "section": "listen",
+   "title": "音声 1: 演技メモつき",
+   "note": "話し手、話し方、息、背景の音を [ ] で書くように指示した。",
+   "task": "asr",
+   "clips": [
+    "v4"
+   ],
+   "text": "Transcribe every word in the original language and wrap descriptions of who is speaking, delivery, emotion, breaths, and background sounds in [square brackets]",
+   "output": "[high-pitched, cute, playful anime-style voice, close-mic dry studio recording] ねえねえ、起きてる？ [sleepy, drawn-out whiny groan with wavering pitch] もう朝だよー。 [softer, gentle caring tone] 今日ね、ちょっと寒いからマフラー忘れちゃだめだよ。 [sharp, high-pitched gasp of sudden realization] あっ！ [breathy, excited exclamation breaking into a giggle] そうだ！ [quick inhale, bright, enthusiastic, faster pace] 駅前に新しいパン屋さんができたの！ [sharp excited gasp, rising pitch] 知ってた？ [audible breath, eager, animated tone with emphatic gemination on 'すっごく'] 焼きたてのクロワッサンがすっごく美味しいんだって！ [quick breath, upbeat inviting tone with rising intonation] 帰りに一緒に寄ってみない？ [high-pitched squeak of surprise, playful protest] えっ？ だめ？ [breathy giggle, playfully exasperated drawn-out sighing tone] しょうがないなあ。 [cheerful, brisk bargaining tone] じゃあ週末ならいいでしょ？ [playful, breathy two-note vocalization dissolving into bubbly, high-pitched giggling] ふふっ、あははは！ [speaking through breathless giggles, high-pitched and playfully insistent] 約束だからね！ [sharp gasping inhale, laughing while speaking] いってらっしゃい！ [breathless chuckle, flustered-playful tone, abruptly cut off mid-word] これちょっと待っ—"
+  },
+  {
+   "id": "listen_v5_descriptive",
+   "section": "listen",
+   "title": "音声 2: 演技メモつき",
+   "note": "音声 1 と同じ指示。",
+   "task": "asr",
+   "clips": [
+    "v5"
+   ],
+   "text": "Transcribe every word in the original language and wrap descriptions of who is speaking, delivery, emotion, breaths, and background sounds in [square brackets]",
+   "output": "[long breathy exhausted sigh] はあ、[bright expressive conversational tone] 今日めっちゃ大変だったんだよねー。[quick gasp of realization, pitch jumps up] あ、そうだ！[lively upbeat pace] 駅前に新しいパン屋さんができたんだって。[playful rising intonation] 知ってた？[quick breath, enthusiastic tone] 焼きたてのクロワッサンが [emphatic, higher pitch] すっごく美味しいらしいよ。[softer, inviting rising question] 帰りに一緒に寄ってみない？ [loud dramatic exasperated gasp] はあー！？[high-pitched pleading whine] ダメー！？ [soft breathy giggle, drops to fond resigned murmur] もう、仕方ないなあ。[casual brisk playful tone] もういい、週末だったらいい？ [quick breathy chuckle, rapid agreement] うん、うん、わかった！[warm playful reminder, slight smile in voice] 約束だからね！"
+  },
+  {
+   "id": "listen_v5_yaml",
+   "section": "listen",
+   "title": "音声 2: YAML 形式",
+   "note": "時刻、話し手、話し方、背景音、セリフを YAML で書くように指示した。",
+   "task": "asr",
+   "clips": [
+    "v5"
+   ],
+   "text": "Turn this recording into a clean YAML list of utterance cards, each with time, speaker, delivery, bg, and text fields. Keep the text in the original language.",
+   "output": "```yaml\n- time: \"00:00.1 - 00:03.6\"\n  speaker: \"Speaker 1\"\n  delivery: \"Tired, breathy sigh leading into conversational, drawn-out tone\"\n  bg: \"Quiet room tone\"\n  text: \"はぁ、今日はめっちゃ大変だったんだよね。\"\n\n- time: \"00:03.8 - 00:08.0\"\n  speaker: \"Speaker 1\"\n  delivery: \"Perky realization shifting to casual, curious questioning\"\n  bg: \"Quiet room tone\"\n  text: \"あ、そうだ。駅前に新しいパン屋さんができたんだって。知ってた？\"\n\n- time: \"00:08.5 - 00:12.1\"\n  speaker: \"Speaker 1\"\n  delivery: \"Enthusiastic, expressive, emphasizing 'すっごく'\"\n  bg: \"Quiet room tone\"\n  text: \"焼きたてのクロワッサンがすっごく美味しいらしいよ。\"\n\n- time: \"00:12.7 - 00:14.7\"\n  speaker: \"Speaker 1\"\n  delivery: \"Gentle, inviting, rising questioning intonation\"\n  bg: \"Quiet room tone\"\n  text: \"帰りに一緒に寄ってみない？\"\n\n- time: \"00:15.3 - 00:16.9\"\n  speaker: \"Speaker 1\"\n  delivery: \"High-pitched gasp/exclamation followed by playful, drawn-out refusal\"\n  bg: \"Quiet room tone\"\n  text: \"はぁー！ダメぇ？\"\n\n- time: \"00:17.5 - 00:18.9\"\n  speaker: \"Speaker 1\"\n  delivery: \"Soft breathy sigh, resigned yet fond tone\"\n  bg: \"Quiet room tone\"\n  text: \"まぁ、仕方ないなぁ。\"\n\n- time: \"00:19.0 - 00:21.3\"\n  speaker: \"Speaker 1\"\n  delivery: \"Playfully nagging, brisk, rising inflection on 'いい？'\"\n  bg: \"Quiet room tone\"\n  text: \"もういい？週末だったらいい？\"\n\n- time: \"00:21.3 - 00:24.3\"\n  speaker: \"Speaker 1\"\n  delivery: \"Quick breathy chuckle, relenting, warm insistent closing\"\n  bg: \"Quiet room tone\"\n  text: \"はっ、うん、わかった。約束だからね。\"\n```"
+  },
+  {
+   "id": "chat_compare",
+   "section": "chat",
+   "title": "2 つの音声の違い",
+   "note": "音声 1 と音声 2 を続けて聞かせて質問した。話の流れは合っているが、「姨捨の温かい挨拶」や最後の「腸捻転とは？」は音声にない作り話。「同じ人の声だと思いますか」には答えていない。",
+   "task": "chat",
+   "clips": [
+    "v4",
+    "v5"
+   ],
+   "text": "2 つの音声を聞き比べて、話し手の声、話し方、感情の違いを日本語で説明してください。同じ人の声だと思いますか。",
+   "output": "1つ目の音声（0:00〜0:36）は、女性の声が高く明るく、誘いやすいトーンで話し始めます。途中で急に「あ、そうだ！」と気づいたような歓喜の声になり、パン屋さんで焼きたてのクロワッサンを紹介しながら、姨捨（おばす）の温かい挨拶や冗談を交えて、終盤は笑いながら楽しげに話しています（「約束だからね」「いってらっしゃい」）。2つ目の音声（0:00〜0:25）も女性の声ですが、トーンや話し方に明確な違いがあります。こちらは内容を聞き逃したような、少し困ったように呟くようなニュアンスで始まり、だんだんと我慢できなくなって大声で「はあ？ダメ？」と叫び、最後は呆れながらも笑いをこらえつつ「もう、週末だったらいい？」と無理に納得させようとするトーンになっています。\n\n腸捻転（きょうねんてん）とは？"
+  },
+  {
+   "id": "reenact_v5_voice_tags",
+   "section": "reenact",
+   "compare": "v5",
+   "title": "演技メモ ○ / 声の見本 ○",
+   "note": "台本を全部と、音声 2 の録音を渡した。声も演技も元に近づくはずの条件。",
+   "task": "tts",
+   "script_from": "listen_v5_descriptive",
+   "voices": [
+    "v5"
+   ],
+   "script": "[long breathy exhausted sigh] はあ、[bright expressive conversational tone] 今日めっちゃ大変だったんだよねー。[quick gasp of realization, pitch jumps up] あ、そうだ！[lively upbeat pace] 駅前に新しいパン屋さんができたんだって。[playful rising intonation] 知ってた？[quick breath, enthusiastic tone] 焼きたてのクロワッサンが [emphatic, higher pitch] すっごく美味しいらしいよ。[softer, inviting rising question] 帰りに一緒に寄ってみない？ [loud dramatic exasperated gasp] はあー！？[high-pitched pleading whine] ダメー！？ [soft breathy giggle, drops to fond resigned murmur] もう、仕方ないなあ。[casual brisk playful tone] もういい、週末だったらいい？ [quick breathy chuckle, rapid agreement] うん、うん、わかった！[warm playful reminder, slight smile in voice] 約束だからね！",
+   "seconds": 23.1
+  },
+  {
+   "id": "reenact_v5_voice_only",
+   "section": "reenact",
+   "compare": "v5",
+   "title": "演技メモ × / 声の見本 ○",
+   "note": "台本からセリフだけを残し、音声 2 の録音と一緒に渡した。言い方は、セリフと録音からモデルが決める。",
+   "task": "tts",
+   "script_from": "listen_v5_descriptive",
+   "strip_tags": true,
+   "voices": [
+    "v5"
+   ],
+   "script": "はあ、今日めっちゃ大変だったんだよねー。あ、そうだ！駅前に新しいパン屋さんができたんだって。知ってた？焼きたてのクロワッサンがすっごく美味しいらしいよ。帰りに一緒に寄ってみない？はあー！？ダメー！？もう、仕方ないなあ。もういい、週末だったらいい？うん、うん、わかった！約束だからね！",
+   "seconds": 24.3
+  },
+  {
+   "id": "reenact_v5_tags_only",
+   "section": "reenact",
+   "compare": "v5",
+   "title": "演技メモ ○ / 声の見本 ×",
+   "note": "台本だけを渡した。誰の声で話すかは、演技メモからモデルが決める。",
+   "task": "tts",
+   "script_from": "listen_v5_descriptive",
+   "script": "[long breathy exhausted sigh] はあ、[bright expressive conversational tone] 今日めっちゃ大変だったんだよねー。[quick gasp of realization, pitch jumps up] あ、そうだ！[lively upbeat pace] 駅前に新しいパン屋さんができたんだって。[playful rising intonation] 知ってた？[quick breath, enthusiastic tone] 焼きたてのクロワッサンが [emphatic, higher pitch] すっごく美味しいらしいよ。[softer, inviting rising question] 帰りに一緒に寄ってみない？ [loud dramatic exasperated gasp] はあー！？[high-pitched pleading whine] ダメー！？ [soft breathy giggle, drops to fond resigned murmur] もう、仕方ないなあ。[casual brisk playful tone] もういい、週末だったらいい？ [quick breathy chuckle, rapid agreement] うん、うん、わかった！[warm playful reminder, slight smile in voice] 約束だからね！",
+   "seconds": 25.4
+  },
+  {
+   "id": "reenact_v4_voice_tags",
+   "section": "reenact",
+   "compare": "v4",
+   "title": "演技メモ ○ / 声の見本 ○",
+   "note": "台本を全部と、音声 1 の録音を渡した。声も演技も元に近づくはずの条件。",
+   "task": "tts",
+   "script_from": "listen_v4_descriptive",
+   "voices": [
+    "v4"
+   ],
+   "script": "[high-pitched, cute, playful anime-style voice, close-mic dry studio recording] ねえねえ、起きてる？ [sleepy, drawn-out whiny groan with wavering pitch] もう朝だよー。 [softer, gentle caring tone] 今日ね、ちょっと寒いからマフラー忘れちゃだめだよ。 [sharp, high-pitched gasp of sudden realization] あっ！ [breathy, excited exclamation breaking into a giggle] そうだ！ [quick inhale, bright, enthusiastic, faster pace] 駅前に新しいパン屋さんができたの！ [sharp excited gasp, rising pitch] 知ってた？ [audible breath, eager, animated tone with emphatic gemination on 'すっごく'] 焼きたてのクロワッサンがすっごく美味しいんだって！ [quick breath, upbeat inviting tone with rising intonation] 帰りに一緒に寄ってみない？ [high-pitched squeak of surprise, playful protest] えっ？ だめ？ [breathy giggle, playfully exasperated drawn-out sighing tone] しょうがないなあ。 [cheerful, brisk bargaining tone] じゃあ週末ならいいでしょ？ [playful, breathy two-note vocalization dissolving into bubbly, high-pitched giggling] ふふっ、あははは！ [speaking through breathless giggles, high-pitched and playfully insistent] 約束だからね！ [sharp gasping inhale, laughing while speaking] いってらっしゃい！ [breathless chuckle, flustered-playful tone, abruptly cut off mid-word] これちょっと待っ—",
+   "seconds": 32.5
+  },
+  {
+   "id": "reenact_v4_voice_only",
+   "section": "reenact",
+   "compare": "v4",
+   "title": "演技メモ × / 声の見本 ○",
+   "note": "台本からセリフだけを残し、音声 1 の録音と一緒に渡した。言い方は、セリフと録音からモデルが決める。",
+   "task": "tts",
+   "script_from": "listen_v4_descriptive",
+   "strip_tags": true,
+   "voices": [
+    "v4"
+   ],
+   "script": "ねえねえ、起きてる？もう朝だよー。今日ね、ちょっと寒いからマフラー忘れちゃだめだよ。あっ！そうだ！駅前に新しいパン屋さんができたの！知ってた？焼きたてのクロワッサンがすっごく美味しいんだって！帰りに一緒に寄ってみない？えっ？ だめ？しょうがないなあ。じゃあ週末ならいいでしょ？ふふっ、あははは！約束だからね！いってらっしゃい！これちょっと待っ—",
+   "seconds": 33.7
+  },
+  {
+   "id": "reenact_v4_tags_only",
+   "section": "reenact",
+   "compare": "v4",
+   "title": "演技メモ ○ / 声の見本 ×",
+   "note": "台本だけを渡した。誰の声で話すかは、演技メモからモデルが決める。",
+   "task": "tts",
+   "script_from": "listen_v4_descriptive",
+   "script": "[high-pitched, cute, playful anime-style voice, close-mic dry studio recording] ねえねえ、起きてる？ [sleepy, drawn-out whiny groan with wavering pitch] もう朝だよー。 [softer, gentle caring tone] 今日ね、ちょっと寒いからマフラー忘れちゃだめだよ。 [sharp, high-pitched gasp of sudden realization] あっ！ [breathy, excited exclamation breaking into a giggle] そうだ！ [quick inhale, bright, enthusiastic, faster pace] 駅前に新しいパン屋さんができたの！ [sharp excited gasp, rising pitch] 知ってた？ [audible breath, eager, animated tone with emphatic gemination on 'すっごく'] 焼きたてのクロワッサンがすっごく美味しいんだって！ [quick breath, upbeat inviting tone with rising intonation] 帰りに一緒に寄ってみない？ [high-pitched squeak of surprise, playful protest] えっ？ だめ？ [breathy giggle, playfully exasperated drawn-out sighing tone] しょうがないなあ。 [cheerful, brisk bargaining tone] じゃあ週末ならいいでしょ？ [playful, breathy two-note vocalization dissolving into bubbly, high-pitched giggling] ふふっ、あははは！ [speaking through breathless giggles, high-pitched and playfully insistent] 約束だからね！ [sharp gasping inhale, laughing while speaking] いってらっしゃい！ [breathless chuckle, flustered-playful tone, abruptly cut off mid-word] これちょっと待っ—",
+   "seconds": 31.4
+  },
+  {
+   "id": "swap_v4_script_v5_voice",
+   "section": "mix",
+   "title": "音声 1 の台本を、音声 2 の声で",
+   "note": "演技は音声 1、声は音声 2 から取った。",
+   "task": "tts",
+   "script_from": "listen_v4_descriptive",
+   "voices": [
+    "v5"
+   ],
+   "script": "[high-pitched, cute, playful anime-style voice, close-mic dry studio recording] ねえねえ、起きてる？ [sleepy, drawn-out whiny groan with wavering pitch] もう朝だよー。 [softer, gentle caring tone] 今日ね、ちょっと寒いからマフラー忘れちゃだめだよ。 [sharp, high-pitched gasp of sudden realization] あっ！ [breathy, excited exclamation breaking into a giggle] そうだ！ [quick inhale, bright, enthusiastic, faster pace] 駅前に新しいパン屋さんができたの！ [sharp excited gasp, rising pitch] 知ってた？ [audible breath, eager, animated tone with emphatic gemination on 'すっごく'] 焼きたてのクロワッサンがすっごく美味しいんだって！ [quick breath, upbeat inviting tone with rising intonation] 帰りに一緒に寄ってみない？ [high-pitched squeak of surprise, playful protest] えっ？ だめ？ [breathy giggle, playfully exasperated drawn-out sighing tone] しょうがないなあ。 [cheerful, brisk bargaining tone] じゃあ週末ならいいでしょ？ [playful, breathy two-note vocalization dissolving into bubbly, high-pitched giggling] ふふっ、あははは！ [speaking through breathless giggles, high-pitched and playfully insistent] 約束だからね！ [sharp gasping inhale, laughing while speaking] いってらっしゃい！ [breathless chuckle, flustered-playful tone, abruptly cut off mid-word] これちょっと待っ—",
+   "seconds": 29.3
+  },
+  {
+   "id": "dialogue",
+   "section": "mix",
+   "title": "2 人の会話",
+   "note": "音声 1 の声と音声 2 の声に、新しく書いた台本で会話させた。",
+   "task": "tts",
+   "voices": [
+    "v4",
+    "v5"
+   ],
+   "text": "[speaker:1] [excited, fast] ねえ聞いて！昨日のパン屋さん、行ってきたよ！ [speaker:2] [surprised gasp] えっ、ずるい！週末に一緒に行くって約束したのに。 [speaker:1] [giggles, apologetic] ごめんごめん。でもね、ほら。[whispering, playful] クロワッサン、二つ買ってきた。 [speaker:2] [pauses, then laughs softly] もう、しょうがないなあ。[warm tone] 半分こじゃなくて、一個ずつだからね。",
+   "script": "[speaker:1] [excited, fast] ねえ聞いて！昨日のパン屋さん、行ってきたよ！ [speaker:2] [surprised gasp] えっ、ずるい！週末に一緒に行くって約束したのに。 [speaker:1] [giggles, apologetic] ごめんごめん。でもね、ほら。[whispering, playful] クロワッサン、二つ買ってきた。 [speaker:2] [pauses, then laughs softly] もう、しょうがないなあ。[warm tone] 半分こじゃなくて、一個ずつだからね。",
+   "seconds": 20.3
+  },
+  {
+   "id": "act_crying_v5",
+   "section": "acting",
+   "title": "泣きながら (音声 2 の声)",
+   "note": "引っ越す友だちを駅で見送る場面。",
+   "task": "tts",
+   "voices": [
+    "v5"
+   ],
+   "text": "[train station ambience] [trying to sound cheerful, voice trembling] 泣かないって、決めてたのになあ。 [sniffles, voice breaking] だって、明日からもう、いないんでしょ？ [sobbing, struggling to get the words out] やだよ。行かないでよ。まだ、話したいこと、いっぱいあるのに。 [train departure bell rings] [crying hard, calling out] 絶対、絶対、手紙書いてよね！ [quiet sobs, whispering to herself] 元気でね。\n",
+   "script": "[train station ambience] [trying to sound cheerful, voice trembling] 泣かないって、決めてたのになあ。 [sniffles, voice breaking] だって、明日からもう、いないんでしょ？ [sobbing, struggling to get the words out] やだよ。行かないでよ。まだ、話したいこと、いっぱいあるのに。 [train departure bell rings] [crying hard, calling out] 絶対、絶対、手紙書いてよね！ [quiet sobs, whispering to herself] 元気でね。",
+   "seconds": 18.1
+  },
+  {
+   "id": "act_crying",
+   "section": "acting",
+   "title": "泣きながら (音声 1 の声)",
+   "note": "同じ台本。引っ越す友だちを駅で見送る場面。",
+   "task": "tts",
+   "voices": [
+    "v4"
+   ],
+   "text": "[train station ambience] [trying to sound cheerful, voice trembling] 泣かないって、決めてたのになあ。 [sniffles, voice breaking] だって、明日からもう、いないんでしょ？ [sobbing, struggling to get the words out] やだよ。行かないでよ。まだ、話したいこと、いっぱいあるのに。 [train departure bell rings] [crying hard, calling out] 絶対、絶対、手紙書いてよね！ [quiet sobs, whispering to herself] 元気でね。\n",
+   "script": "[train station ambience] [trying to sound cheerful, voice trembling] 泣かないって、決めてたのになあ。 [sniffles, voice breaking] だって、明日からもう、いないんでしょ？ [sobbing, struggling to get the words out] やだよ。行かないでよ。まだ、話したいこと、いっぱいあるのに。 [train departure bell rings] [crying hard, calling out] 絶対、絶対、手紙書いてよね！ [quiet sobs, whispering to herself] 元気でね。",
+   "seconds": 19.2
+  },
+  {
+   "id": "act_angry_v5",
+   "section": "acting",
+   "title": "激怒 (音声 2 の声)",
+   "note": "冷蔵庫のプリンを食べられた場面。",
+   "task": "tts",
+   "voices": [
+    "v5"
+   ],
+   "text": "[low, seething, through gritted teeth] ねえ。冷蔵庫のプリン、食べたの、誰？ [cold, slow, menacing] 名前、書いてあったよね。大きく、書いてあったよね。 [exploding with rage, shouting] ふざけないでよ！一週間、楽しみにしてたんだから！ [slams the table, screaming furiously] しかも、空の容器を戻すって、どういうこと！？ [panting with anger, harsh voice] もう許さない！今すぐ、買ってきて！\n",
+   "script": "[low, seething, through gritted teeth] ねえ。冷蔵庫のプリン、食べたの、誰？ [cold, slow, menacing] 名前、書いてあったよね。大きく、書いてあったよね。 [exploding with rage, shouting] ふざけないでよ！一週間、楽しみにしてたんだから！ [slams the table, screaming furiously] しかも、空の容器を戻すって、どういうこと！？ [panting with anger, harsh voice] もう許さない！今すぐ、買ってきて！",
+   "seconds": 24.5
+  },
+  {
+   "id": "act_angry",
+   "section": "acting",
+   "title": "激怒 (音声 1 の声)",
+   "note": "同じ台本。冷蔵庫のプリンを食べられた場面。",
+   "task": "tts",
+   "voices": [
+    "v4"
+   ],
+   "text": "[low, seething, through gritted teeth] ねえ。冷蔵庫のプリン、食べたの、誰？ [cold, slow, menacing] 名前、書いてあったよね。大きく、書いてあったよね。 [exploding with rage, shouting] ふざけないでよ！一週間、楽しみにしてたんだから！ [slams the table, screaming furiously] しかも、空の容器を戻すって、どういうこと！？ [panting with anger, harsh voice] もう許さない！今すぐ、買ってきて！\n",
+   "script": "[low, seething, through gritted teeth] ねえ。冷蔵庫のプリン、食べたの、誰？ [cold, slow, menacing] 名前、書いてあったよね。大きく、書いてあったよね。 [exploding with rage, shouting] ふざけないでよ！一週間、楽しみにしてたんだから！ [slams the table, screaming furiously] しかも、空の容器を戻すって、どういうこと！？ [panting with anger, harsh voice] もう許さない！今すぐ、買ってきて！",
+   "seconds": 24.3
+  },
+  {
+   "id": "act_sports_v5",
+   "section": "acting",
+   "title": "スポーツ実況 (音声 2 の声)",
+   "note": "失敗例。サッカーの試合終了間際の場面。声の見本は渡したが、まったくうまくいかなかった。",
+   "task": "tts",
+   "voices": [
+    "v5"
+   ],
+   "text": "[sports commentator, stadium crowd roaring in the background] [tense, fast] さあ、後半アディショナルタイム、残り一分！ボールは中盤、十番が持った！ [speaking faster, voice rising] 一人かわした！二人かわした！まだ行く、まだ行く！ [breathless, shouting] ペナルティエリアに入った！右足を、振り抜いたあ！ [screaming at the top of her lungs, crowd erupts] 決まったあああ！ゴール、ゴール、ゴーーール！ [hoarse, overwhelmed with emotion] 信じられません！最後の最後で、逆転です！\n",
+   "script": "[sports commentator, stadium crowd roaring in the background] [tense, fast] さあ、後半アディショナルタイム、残り一分！ボールは中盤、十番が持った！ [speaking faster, voice rising] 一人かわした！二人かわした！まだ行く、まだ行く！ [breathless, shouting] ペナルティエリアに入った！右足を、振り抜いたあ！ [screaming at the top of her lungs, crowd erupts] 決まったあああ！ゴール、ゴール、ゴーーール！ [hoarse, overwhelmed with emotion] 信じられません！最後の最後で、逆転です！",
+   "seconds": 19.8
+  },
+  {
+   "id": "act_sports_v5_plain",
+   "section": "acting",
+   "title": "スポーツ実況 (音声 2 の声、やり直し)",
+   "note": "音声 1 のやり直しと同じ台本、同じ設定で、声の見本だけを音声 2 に替えた。",
+   "task": "tts",
+   "voices": [
+    "v5"
+   ],
+   "voice_texts_from": [
+    "listen_v5_descriptive"
+   ],
+   "reference_cfg": 2,
+   "text": "[tense, fast, excited] さあ、後半アディショナルタイム、残り一分！ボールは中盤、十番が持った！ [speaking faster, voice rising] 一人かわした！二人かわした！まだ行く、まだ行く！ [breathless, shouting] ペナルティエリアに入った！右足を、振り抜いたあ！ [screaming at the top of her lungs] 決まったあああ！ゴール、ゴール、ゴーーール！ [hoarse, overwhelmed with emotion] 信じられません！最後の最後で、逆転です！\n",
+   "script": "[tense, fast, excited] さあ、後半アディショナルタイム、残り一分！ボールは中盤、十番が持った！ [speaking faster, voice rising] 一人かわした！二人かわした！まだ行く、まだ行く！ [breathless, shouting] ペナルティエリアに入った！右足を、振り抜いたあ！ [screaming at the top of her lungs] 決まったあああ！ゴール、ゴール、ゴーーール！ [hoarse, overwhelmed with emotion] 信じられません！最後の最後で、逆転です！",
+   "seconds": 18.9
+  },
+  {
+   "id": "act_sports",
+   "section": "acting",
+   "title": "スポーツ実況 (音声 1 の声)",
+   "note": "失敗例。同じ台本で、声の見本も渡したが、音声 1 とはまったく違う声になった。",
+   "task": "tts",
+   "voices": [
+    "v4"
+   ],
+   "text": "[sports commentator, stadium crowd roaring in the background] [tense, fast] さあ、後半アディショナルタイム、残り一分！ボールは中盤、十番が持った！ [speaking faster, voice rising] 一人かわした！二人かわした！まだ行く、まだ行く！ [breathless, shouting] ペナルティエリアに入った！右足を、振り抜いたあ！ [screaming at the top of her lungs, crowd erupts] 決まったあああ！ゴール、ゴール、ゴーーール！ [hoarse, overwhelmed with emotion] 信じられません！最後の最後で、逆転です！\n",
+   "script": "[sports commentator, stadium crowd roaring in the background] [tense, fast] さあ、後半アディショナルタイム、残り一分！ボールは中盤、十番が持った！ [speaking faster, voice rising] 一人かわした！二人かわした！まだ行く、まだ行く！ [breathless, shouting] ペナルティエリアに入った！右足を、振り抜いたあ！ [screaming at the top of her lungs, crowd erupts] 決まったあああ！ゴール、ゴール、ゴーーール！ [hoarse, overwhelmed with emotion] 信じられません！最後の最後で、逆転です！",
+   "seconds": 17.5
+  },
+  {
+   "id": "act_sports_plain",
+   "section": "acting",
+   "title": "スポーツ実況 (音声 1 の声、やり直し)",
+   "note": "やり直し。セリフはそのままで、「実況者」と「歓声」の指示を外し、声の見本の効きを強めて、見本のセリフも渡すと、音声 1 の声になった。指示を残して効きを強めただけでは、別の人の声のままだった。",
+   "task": "tts",
+   "voices": [
+    "v4"
+   ],
+   "voice_texts_from": [
+    "listen_v4_descriptive"
+   ],
+   "reference_cfg": 2,
+   "text": "[tense, fast, excited] さあ、後半アディショナルタイム、残り一分！ボールは中盤、十番が持った！ [speaking faster, voice rising] 一人かわした！二人かわした！まだ行く、まだ行く！ [breathless, shouting] ペナルティエリアに入った！右足を、振り抜いたあ！ [screaming at the top of her lungs] 決まったあああ！ゴール、ゴール、ゴーーール！ [hoarse, overwhelmed with emotion] 信じられません！最後の最後で、逆転です！\n",
+   "script": "[tense, fast, excited] さあ、後半アディショナルタイム、残り一分！ボールは中盤、十番が持った！ [speaking faster, voice rising] 一人かわした！二人かわした！まだ行く、まだ行く！ [breathless, shouting] ペナルティエリアに入った！右足を、振り抜いたあ！ [screaming at the top of her lungs] 決まったあああ！ゴール、ゴール、ゴーーール！ [hoarse, overwhelmed with emotion] 信じられません！最後の最後で、逆転です！",
+   "seconds": 22.1
+  },
+  {
+   "id": "demo_letter",
+   "section": "demo",
+   "title": "笑いから涙へ",
+   "note": "音声 2 の声で。1 本の留守番電話の中で、感情が少しずつ変わっていく。",
+   "task": "tts",
+   "voices": [
+    "v5"
+   ],
+   "text": "[voicemail beep] [cheerful, casual] もしもし、お母さん？私。元気にしてる？ [laughing while speaking] あのね、今日、はじめて肉じゃが作ったの。そしたら、真っ黒に焦がしちゃって！ [laughter fades, softer] それでね、お母さんの味、どうやって出すんだろうって思って。 [quiet, voice starting to waver] 聞いておけばよかったなあ、って。 [holding back tears, voice cracking] この番号、もう誰も出ないって、わかってるんだけど。 [crying quietly, sniffles] ごめんね。声が、聞きたくなっちゃった。 [deep shaky breath, smiling through tears] また、かけるね。おやすみ、お母さん。 [phone hangs up, dial tone]\n",
+   "script": "[voicemail beep] [cheerful, casual] もしもし、お母さん？私。元気にしてる？ [laughing while speaking] あのね、今日、はじめて肉じゃが作ったの。そしたら、真っ黒に焦がしちゃって！ [laughter fades, softer] それでね、お母さんの味、どうやって出すんだろうって思って。 [quiet, voice starting to waver] 聞いておけばよかったなあ、って。 [holding back tears, voice cracking] この番号、もう誰も出ないって、わかってるんだけど。 [crying quietly, sniffles] ごめんね。声が、聞きたくなっちゃった。 [deep shaky breath, smiling through tears] また、かけるね。おやすみ、お母さん。 [phone hangs up, dial tone]",
+   "seconds": 28.9
+  },
+  {
+   "id": "demo_kaidan_v5",
+   "section": "demo",
+   "title": "怪談 (音声 2 の声)",
+   "note": "雨音の中のささやきから、最後は悲鳴になる台本。はじめは声の見本の効きを 2 に強めて見本のセリフも渡したが、0.1 秒で終わったので、どちらもやめて作り直した。",
+   "task": "tts",
+   "voices": [
+    "v5"
+   ],
+   "text": "[rain falling softly, old wooden house creaking] [whispering, slow, eerie storytelling, close to the microphone] これは、祖母の家で、本当にあった話です。 [hushed, uneasy] 夜中の二時。廊下から、足音が聞こえたんです。 [slow footsteps on creaking floorboards] [barely audible whisper] ひた、ひた、ひた、って。 [trembling, holding breath] 足音は、私の部屋の前で、止まりました。 [long tense silence] [shaky whisper] 襖の向こうで、声がしたんです。 [flat, hollow, emotionless] ねえ。起きてる？ [terrified piercing scream] きゃああああっ！\n",
+   "script": "[rain falling softly, old wooden house creaking] [whispering, slow, eerie storytelling, close to the microphone] これは、祖母の家で、本当にあった話です。 [hushed, uneasy] 夜中の二時。廊下から、足音が聞こえたんです。 [slow footsteps on creaking floorboards] [barely audible whisper] ひた、ひた、ひた、って。 [trembling, holding breath] 足音は、私の部屋の前で、止まりました。 [long tense silence] [shaky whisper] 襖の向こうで、声がしたんです。 [flat, hollow, emotionless] ねえ。起きてる？ [terrified piercing scream] きゃああああっ！",
+   "seconds": 29.9
+  },
+  {
+   "id": "demo_kaidan",
+   "section": "demo",
+   "title": "怪談 (音声 1 の声)",
+   "note": "セリフと設定は同じ。台本の指示は 1 か所だけ違い、「感情のない声」が「幽霊のような声」になっている。",
+   "task": "tts",
+   "voices": [
+    "v4"
+   ],
+   "text": "[rain falling softly, old wooden house creaking] [whispering, slow, eerie storytelling, close to the microphone] これは、祖母の家で、本当にあった話です。 [hushed, uneasy] 夜中の二時。廊下から、足音が聞こえたんです。 [slow footsteps on creaking floorboards] [barely audible whisper] ひた、ひた、ひた、って。 [trembling, holding breath] 足音は、私の部屋の前で、止まりました。 [long tense silence] [shaky whisper] 襖の向こうで、声がしたんです。 [flat, hollow, ghostly voice] ねえ。起きてる？ [terrified piercing scream] きゃああああっ！\n",
+   "script": "[rain falling softly, old wooden house creaking] [whispering, slow, eerie storytelling, close to the microphone] これは、祖母の家で、本当にあった話です。 [hushed, uneasy] 夜中の二時。廊下から、足音が聞こえたんです。 [slow footsteps on creaking floorboards] [barely audible whisper] ひた、ひた、ひた、って。 [trembling, holding breath] 足音は、私の部屋の前で、止まりました。 [long tense silence] [shaky whisper] 襖の向こうで、声がしたんです。 [flat, hollow, ghostly voice] ねえ。起きてる？ [terrified piercing scream] きゃああああっ！",
+   "seconds": 28.7
+  },
+  {
+   "id": "demo_languages_v5",
+   "section": "demo",
+   "title": "6 か国語のアナウンス (音声 2 の声)",
+   "note": "日本語、英語、中国語、フランス語、スペイン語、韓国語を続けて話す台本。声の見本は日本語だけ。声の見本の効きを強めた。",
+   "task": "tts",
+   "voices": [
+    "v5"
+   ],
+   "voice_texts_from": [
+    "listen_v5_descriptive"
+   ],
+   "reference_cfg": 2,
+   "text": "[cheerful, clear] 皆さま、世界一周の旅へようこそ！ [switching to English, bright and confident] First stop, New York! Hold on to your hats, it's going to be a wild ride! [switching to Mandarin Chinese, warm] 接下来我们去北京，一起去吃好吃的饺子吧！ [switching to French, romantic, soft] Et maintenant, Paris. Fermez les yeux, et respirez l'odeur du pain chaud. [switching to Spanish, passionate, energetic] ¡Vamos a Madrid! ¡La noche es joven y la música no para! [switching to Korean, friendly] 마지막은 서울이에요. 정말 즐거웠어요! [switching back to Japanese, relaxed, happy sigh] ふう。やっぱり、おうちがいちばんだね。\n",
+   "script": "[cheerful, clear] 皆さま、世界一周の旅へようこそ！ [switching to English, bright and confident] First stop, New York! Hold on to your hats, it's going to be a wild ride! [switching to Mandarin Chinese, warm] 接下来我们去北京，一起去吃好吃的饺子吧！ [switching to French, romantic, soft] Et maintenant, Paris. Fermez les yeux, et respirez l'odeur du pain chaud. [switching to Spanish, passionate, energetic] ¡Vamos a Madrid! ¡La noche es joven y la música no para! [switching to Korean, friendly] 마지막은 서울이에요. 정말 즐거웠어요! [switching back to Japanese, relaxed, happy sigh] ふう。やっぱり、おうちがいちばんだね。",
+   "seconds": 26.3
+  },
+  {
+   "id": "demo_languages",
+   "section": "demo",
+   "title": "6 か国語のアナウンス (音声 1 の声)",
+   "note": "セリフは同じ。声の見本の効きは強めていない。「空港のアナウンサー」という人物の指示が入っている。",
+   "task": "tts",
+   "voices": [
+    "v4"
+   ],
+   "voice_texts_from": [
+    "listen_v4_descriptive"
+   ],
+   "text": "[cheerful airport announcer] 皆さま、世界一周の旅へようこそ！ [switching to English, bright and confident] First stop, New York! Hold on to your hats, it's going to be a wild ride! [switching to Mandarin Chinese, warm] 接下来我们去北京，一起去吃好吃的饺子吧！ [switching to French, romantic, soft] Et maintenant, Paris. Fermez les yeux, et respirez l'odeur du pain chaud. [switching to Spanish, passionate, energetic] ¡Vamos a Madrid! ¡La noche es joven y la música no para! [switching to Korean, friendly] 마지막은 서울이에요. 정말 즐거웠어요! [switching back to Japanese, relaxed, happy sigh] ふう。やっぱり、おうちがいちばんだね。\n",
+   "script": "[cheerful airport announcer] 皆さま、世界一周の旅へようこそ！ [switching to English, bright and confident] First stop, New York! Hold on to your hats, it's going to be a wild ride! [switching to Mandarin Chinese, warm] 接下来我们去北京，一起去吃好吃的饺子吧！ [switching to French, romantic, soft] Et maintenant, Paris. Fermez les yeux, et respirez l'odeur du pain chaud. [switching to Spanish, passionate, energetic] ¡Vamos a Madrid! ¡La noche es joven y la música no para! [switching to Korean, friendly] 마지막은 서울이에요. 정말 즐거웠어요! [switching back to Japanese, relaxed, happy sigh] ふう。やっぱり、おうちがいちばんだね。",
+   "seconds": 33.4
+  },
+  {
+   "id": "demo_battle_v5",
+   "section": "demo",
+   "title": "魔王と勇者の決戦 (魔王が音声 2 の声)",
+   "note": "魔王が音声 2 の声、勇者が音声 1 の声。声の見本の効きを強めた。",
+   "task": "tts",
+   "voices": [
+    "v5",
+    "v4"
+   ],
+   "voice_texts_from": [
+    "listen_v5_descriptive",
+    "listen_v4_descriptive"
+   ],
+   "reference_cfg": 2,
+   "text": "[thunder rumbling, dark orchestral music in the background] [speaker:1] [arrogant, slow, menacing, regal] よくぞここまで来たな、勇者よ。だが、その旅もここで終わりだ。 [speaker:2] [exhausted but defiant, panting] はあ、はあ。終わるのは、お前のほうだ！ [sword unsheathed with a metallic ring] [speaker:1] [loud, mocking laughter] あはははは！面白い！ならば、その身で味わうがいい！ [speaker:2] [battle cry, screaming at full power] うおおおおっ！くらえええっ！ [swords clashing, huge magical explosion] [speaker:1] [shocked, wounded, voice breaking] ばかな。この私が、負けるだと。 [speaker:2] [panting, then quietly, kind] もう、いいんだ。一緒に帰ろう。\n",
+   "script": "[thunder rumbling, dark orchestral music in the background] [speaker:1] [arrogant, slow, menacing, regal] よくぞここまで来たな、勇者よ。だが、その旅もここで終わりだ。 [speaker:2] [exhausted but defiant, panting] はあ、はあ。終わるのは、お前のほうだ！ [sword unsheathed with a metallic ring] [speaker:1] [loud, mocking laughter] あはははは！面白い！ならば、その身で味わうがいい！ [speaker:2] [battle cry, screaming at full power] うおおおおっ！くらえええっ！ [swords clashing, huge magical explosion] [speaker:1] [shocked, wounded, voice breaking] ばかな。この私が、負けるだと。 [speaker:2] [panting, then quietly, kind] もう、いいんだ。一緒に帰ろう。",
+   "seconds": 34.1
+  },
+  {
+   "id": "demo_battle",
+   "section": "demo",
+   "title": "魔王と勇者の決戦 (魔王が音声 1 の声)",
+   "note": "セリフは同じで、配役が逆。魔王が音声 1 の声、勇者が音声 2 の声。声の見本の効きは強めていない。「魔王の女王」という人物の指示が入っている。",
+   "task": "tts",
+   "voices": [
+    "v4",
+    "v5"
+   ],
+   "text": "[thunder rumbling, dark orchestral music in the background] [speaker:1] [arrogant demon queen, slow, menacing, regal] よくぞここまで来たな、勇者よ。だが、その旅もここで終わりだ。 [speaker:2] [exhausted but defiant, panting] はあ、はあ。終わるのは、お前のほうだ！ [sword unsheathed with a metallic ring] [speaker:1] [loud evil villain laughter] あはははは！面白い！ならば、その身で味わうがいい！ [speaker:2] [battle cry, screaming at full power] うおおおおっ！くらえええっ！ [swords clashing, huge magical explosion] [speaker:1] [shocked, wounded, voice breaking] ばかな。この私が、負けるだと。 [speaker:2] [panting, then quietly, kind] もう、いいんだ。一緒に帰ろう。\n",
+   "script": "[thunder rumbling, dark orchestral music in the background] [speaker:1] [arrogant demon queen, slow, menacing, regal] よくぞここまで来たな、勇者よ。だが、その旅もここで終わりだ。 [speaker:2] [exhausted but defiant, panting] はあ、はあ。終わるのは、お前のほうだ！ [sword unsheathed with a metallic ring] [speaker:1] [loud evil villain laughter] あはははは！面白い！ならば、その身で味わうがいい！ [speaker:2] [battle cry, screaming at full power] うおおおおっ！くらえええっ！ [swords clashing, huge magical explosion] [speaker:1] [shocked, wounded, voice breaking] ばかな。この私が、負けるだと。 [speaker:2] [panting, then quietly, kind] もう、いいんだ。一緒に帰ろう。",
+   "seconds": 33.5
+  },
+  {
+   "id": "translate_v4",
+   "section": "translate",
+   "title": "音声 1 の英訳",
+   "note": "音声を直接、英語の文字に翻訳させた。",
+   "task": "translate",
+   "clips": [
+    "v4"
+   ],
+   "target_language": "English",
+   "output": "Hey, hey, are you awake? It's already morning, you know. Today it's a bit chilly, so don't forget your scarf. Oh, right! A new bakery opened in front of the station. Did you know? They say freshly baked croissants are super delicious. Won't you stop by on the way back? Huh? No way. Oh well, then it'll be fine on the weekend, right? Haha! It's a promise, okay? Have a good trip! Wait a second."
+  },
+  {
+   "id": "translate_v4_speech",
+   "section": "translate",
+   "title": "英訳を、音声 1 の声で",
+   "note": "失敗例。英語で読んだのは最初の数文だけで、途中から台本にない、意味の通らない日本語になった。",
+   "task": "tts",
+   "script_from": "translate_v4",
+   "voices": [
+    "v4"
+   ],
+   "script": "Hey, hey, are you awake? It's already morning, you know. Today it's a bit chilly, so don't forget your scarf. Oh, right! A new bakery opened in front of the station. Did you know? They say freshly baked croissants are super delicious. Won't you stop by on the way back? Huh? No way. Oh well, then it'll be fine on the weekend, right? Haha! It's a promise, okay? Have a good trip! Wait a second.",
+   "seconds": 62.3
+  },
+  {
+   "id": "translate_v4_speech_transcript",
+   "section": "translate",
+   "title": "英訳を、音声 1 の声で (見本のセリフも渡す)",
+   "note": "声の見本と一緒に、見本の中で何と言っているかも文字で渡した。すると、ほぼ台本どおりに最後まで英語で読んだ。",
+   "task": "tts",
+   "script_from": "translate_v4",
+   "voices": [
+    "v4"
+   ],
+   "voice_texts_from": [
+    "listen_v4_descriptive"
+   ],
+   "script": "Hey, hey, are you awake? It's already morning, you know. Today it's a bit chilly, so don't forget your scarf. Oh, right! A new bakery opened in front of the station. Did you know? They say freshly baked croissants are super delicious. Won't you stop by on the way back? Huh? No way. Oh well, then it'll be fine on the weekend, right? Haha! It's a promise, okay? Have a good trip! Wait a second.",
+   "seconds": 31.4
+  },
+  {
+   "id": "other_trailer",
+   "section": "others",
+   "title": "映画の予告編 (Thaddeus の声)",
+   "note": "Thaddeus の声で。壮大な予告編の口調で、消えた靴下の話をする。",
+   "task": "tts",
+   "voices": [
+    "thaddeus"
+   ],
+   "voice_texts_from": [
+    "listen_thaddeus"
+   ],
+   "text": "[deep epic movie trailer narrator, slow, dramatic, low rumbling bass in the background] それは、どこにでもある、洗濯機だった。 [ominous, quieter] だが、ある朝。靴下が、片方だけ、消えた。 [dramatic orchestral hit] [building intensity] 次々と消えていく、左足。残された、右足たちの運命は。 [intense, powerful] この冬、すべての引き出しが、涙する。 [long pause, deep and slow] 「靴下、片方、どこ行った」。 [suddenly casual, fast] 近日公開。\n",
+   "script": "[deep epic movie trailer narrator, slow, dramatic, low rumbling bass in the background] それは、どこにでもある、洗濯機だった。 [ominous, quieter] だが、ある朝。靴下が、片方だけ、消えた。 [dramatic orchestral hit] [building intensity] 次々と消えていく、左足。残された、右足たちの運命は。 [intense, powerful] この冬、すべての引き出しが、涙する。 [long pause, deep and slow] 「靴下、片方、どこ行った」。 [suddenly casual, fast] 近日公開。",
+   "seconds": 25.7
+  },
+  {
+   "id": "other_trailer_v5",
+   "section": "others",
+   "title": "映画の予告編 (音声 2 の声)",
+   "note": "セリフは Thaddeus の声のものと同じ。人物の指示と背景音を外して話し方だけにし、声の見本の効きを強めた。",
+   "task": "tts",
+   "voices": [
+    "v5"
+   ],
+   "voice_texts_from": [
+    "listen_v5_descriptive"
+   ],
+   "reference_cfg": 2,
+   "text": "[slow, dramatic, low pitch] それは、どこにでもある、洗濯機だった。 [ominous, quieter] だが、ある朝。靴下が、片方だけ、消えた。 [building intensity] 次々と消えていく、左足。残された、右足たちの運命は。 [intense, powerful] この冬、すべての引き出しが、涙する。 [long pause, deep and slow] 「靴下、片方、どこ行った」。 [suddenly casual, fast] 近日公開。\n",
+   "script": "[slow, dramatic, low pitch] それは、どこにでもある、洗濯機だった。 [ominous, quieter] だが、ある朝。靴下が、片方だけ、消えた。 [building intensity] 次々と消えていく、左足。残された、右足たちの運命は。 [intense, powerful] この冬、すべての引き出しが、涙する。 [long pause, deep and slow] 「靴下、片方、どこ行った」。 [suddenly casual, fast] 近日公開。",
+   "seconds": 23.1
+  },
+  {
+   "id": "other_trailer_v4",
+   "section": "others",
+   "title": "映画の予告編 (音声 1 の声)",
+   "note": "セリフは Thaddeus の声のものと同じ。人物の指示と背景音を外して話し方だけにし、声の見本の効きを強めた。",
+   "task": "tts",
+   "voices": [
+    "v4"
+   ],
+   "voice_texts_from": [
+    "listen_v4_descriptive"
+   ],
+   "reference_cfg": 2,
+   "text": "[slow, dramatic, low pitch] それは、どこにでもある、洗濯機だった。 [ominous, quieter] だが、ある朝。靴下が、片方だけ、消えた。 [building intensity] 次々と消えていく、左足。残された、右足たちの運命は。 [intense, powerful] この冬、すべての引き出しが、涙する。 [long pause, deep and slow] 「靴下、片方、どこ行った」。 [suddenly casual, fast] 近日公開。\n",
+   "script": "[slow, dramatic, low pitch] それは、どこにでもある、洗濯機だった。 [ominous, quieter] だが、ある朝。靴下が、片方だけ、消えた。 [building intensity] 次々と消えていく、左足。残された、右足たちの運命は。 [intense, powerful] この冬、すべての引き出しが、涙する。 [long pause, deep and slow] 「靴下、片方、どこ行った」。 [suddenly casual, fast] 近日公開。",
+   "seconds": 27.7
+  },
+  {
+   "id": "other_witch",
+   "section": "others",
+   "title": "魔女の通販番組 (Morgana の声)",
+   "note": "Morgana の声で。魔女が、空飛ぶほうきを売り込む。",
+   "task": "tts",
+   "voices": [
+    "morgana"
+   ],
+   "voice_texts_from": [
+    "listen_morgana"
+   ],
+   "text": "[bubbling cauldron in the background] [old witch, sly, raspy cackle] いーひっひっひ。奥さん、まだ電車で通勤してるのかい？ [persuasive, like a TV shopping host] 今日ご紹介するのは、この空飛ぶほうき！なんと、燃費ゼロ、駐車場いらず！ [whispering, conspiratorial] しかも今なら、黒猫をもう一匹、おつけするよ。 [excited, shouting] お値段、たったの、カエル三匹！ [evil cackling laughter] ひーっひっひっひ！ [fast, flat disclaimer voice] 満月の夜は、飛びすぎに、ご注意ください。\n",
+   "script": "[bubbling cauldron in the background] [old witch, sly, raspy cackle] いーひっひっひ。奥さん、まだ電車で通勤してるのかい？ [persuasive, like a TV shopping host] 今日ご紹介するのは、この空飛ぶほうき！なんと、燃費ゼロ、駐車場いらず！ [whispering, conspiratorial] しかも今なら、黒猫をもう一匹、おつけするよ。 [excited, shouting] お値段、たったの、カエル三匹！ [evil cackling laughter] ひーっひっひっひ！ [fast, flat disclaimer voice] 満月の夜は、飛びすぎに、ご注意ください。",
+   "seconds": 27.7
+  },
+  {
+   "id": "other_witch_v5",
+   "section": "others",
+   "title": "魔女の通販番組 (音声 2 の声)",
+   "note": "セリフは Morgana の声のものと同じ。人物の指示と背景音を外して話し方だけにし、声の見本の効きを強めた。",
+   "task": "tts",
+   "voices": [
+    "v5"
+   ],
+   "voice_texts_from": [
+    "listen_v5_descriptive"
+   ],
+   "reference_cfg": 2,
+   "text": "[sly, raspy, cackling] いーひっひっひ。奥さん、まだ電車で通勤してるのかい？ [persuasive, bright, energetic] 今日ご紹介するのは、この空飛ぶほうき！なんと、燃費ゼロ、駐車場いらず！ [whispering, conspiratorial] しかも今なら、黒猫をもう一匹、おつけするよ。 [excited, shouting] お値段、たったの、カエル三匹！ [loud cackling laughter] ひーっひっひっひ！ [fast, flat] 満月の夜は、飛びすぎに、ご注意ください。\n",
+   "script": "[sly, raspy, cackling] いーひっひっひ。奥さん、まだ電車で通勤してるのかい？ [persuasive, bright, energetic] 今日ご紹介するのは、この空飛ぶほうき！なんと、燃費ゼロ、駐車場いらず！ [whispering, conspiratorial] しかも今なら、黒猫をもう一匹、おつけするよ。 [excited, shouting] お値段、たったの、カエル三匹！ [loud cackling laughter] ひーっひっひっひ！ [fast, flat] 満月の夜は、飛びすぎに、ご注意ください。",
+   "seconds": 20.3
+  },
+  {
+   "id": "other_witch_v4",
+   "section": "others",
+   "title": "魔女の通販番組 (音声 1 の声)",
+   "note": "セリフは Morgana の声のものと同じ。人物の指示と背景音を外して話し方だけにし、声の見本の効きを強めた。",
+   "task": "tts",
+   "voices": [
+    "v4"
+   ],
+   "voice_texts_from": [
+    "listen_v4_descriptive"
+   ],
+   "reference_cfg": 2,
+   "text": "[sly, raspy, cackling] いーひっひっひ。奥さん、まだ電車で通勤してるのかい？ [persuasive, bright, energetic] 今日ご紹介するのは、この空飛ぶほうき！なんと、燃費ゼロ、駐車場いらず！ [whispering, conspiratorial] しかも今なら、黒猫をもう一匹、おつけするよ。 [excited, shouting] お値段、たったの、カエル三匹！ [loud cackling laughter] ひーっひっひっひ！ [fast, flat] 満月の夜は、飛びすぎに、ご注意ください。\n",
+   "script": "[sly, raspy, cackling] いーひっひっひ。奥さん、まだ電車で通勤してるのかい？ [persuasive, bright, energetic] 今日ご紹介するのは、この空飛ぶほうき！なんと、燃費ゼロ、駐車場いらず！ [whispering, conspiratorial] しかも今なら、黒猫をもう一匹、おつけするよ。 [excited, shouting] お値段、たったの、カエル三匹！ [loud cackling laughter] ひーっひっひっひ！ [fast, flat] 満月の夜は、飛びすぎに、ご注意ください。",
+   "seconds": 25.0
+  },
+  {
+   "id": "other_ryokan",
+   "section": "others",
+   "title": "温泉旅館の会話",
+   "note": "Gaspard と Liesel の声で。旅行中の 2 人が、日本語で話す。",
+   "task": "tts",
+   "voices": [
+    "gaspard",
+    "liesel"
+   ],
+   "voice_texts_from": [
+    "listen_gaspard",
+    "listen_liesel"
+   ],
+   "text": "[hot spring water flowing, quiet evening] [speaker:1] [deep relaxed sigh] はああ。極楽、極楽。 [speaker:2] [amused] あなた、その言葉、どこで覚えたの？ [speaker:1] [proud] さっき、隣のおじいさんが、教えてくれたんだ。 [speaker:2] [giggles] じゃあ、お風呂のあとに飲むものも、教わった？ [speaker:1] [very serious, confident] もちろん。コーヒー牛乳。腰に手を当てて、一気に飲む。 [speaker:2] [bursts out laughing] 完璧ね！もう、日本に住めるわ。\n",
+   "script": "[hot spring water flowing, quiet evening] [speaker:1] [deep relaxed sigh] はああ。極楽、極楽。 [speaker:2] [amused] あなた、その言葉、どこで覚えたの？ [speaker:1] [proud] さっき、隣のおじいさんが、教えてくれたんだ。 [speaker:2] [giggles] じゃあ、お風呂のあとに飲むものも、教わった？ [speaker:1] [very serious, confident] もちろん。コーヒー牛乳。腰に手を当てて、一気に飲む。 [speaker:2] [bursts out laughing] 完璧ね！もう、日本に住めるわ。",
+   "seconds": 28.7
+  },
+  {
+   "id": "demo_drama",
+   "section": "design",
+   "title": "ラジオドラマ: 漂流する宇宙船",
+   "note": "渡したのは文章だけで、声の見本はない。船長、技術者、船のコンピューターの 3 人と、警報や爆発の音を台本に書いた。",
+   "task": "tts",
+   "text": "[spaceship alarm blaring, low engine rumble in the background] [speaker:1] [gruff old male captain, gravelly voice, shouting over the alarm] 状況を報告しろ！ [speaker:2] [young female engineer, panicking, out of breath] 第三エンジン、停止しました！このままだと、あと二分で大気圏に落ちます！ [speaker:3] [calm synthetic female ship computer, robotic, emotionless] 訂正します。残り、一分四十秒です。 [speaker:1] [grim, low voice] くそっ。手動で切り離すしかないか。 [speaker:2] [voice trembling, close to tears] 船長、まさか、一人で行く気ですか？ [speaker:1] [soft weary chuckle, gentle] 心配するな。コーヒーが冷める前に戻る。 [heavy metal airlock door slams shut, massive explosion, then the alarm stops and silence] [speaker:2] [whispering, fearful] 船長？応答してください。船長！ [radio static crackles] [speaker:1] [through a noisy radio, coughing, then laughing] ごほっ。おい。コーヒーは、まだ温かいか？ [speaker:2] [bursts into relieved sobbing laughter] もう！淹れ直しますよ、ばか！\n",
+   "script": "[spaceship alarm blaring, low engine rumble in the background] [speaker:1] [gruff old male captain, gravelly voice, shouting over the alarm] 状況を報告しろ！ [speaker:2] [young female engineer, panicking, out of breath] 第三エンジン、停止しました！このままだと、あと二分で大気圏に落ちます！ [speaker:3] [calm synthetic female ship computer, robotic, emotionless] 訂正します。残り、一分四十秒です。 [speaker:1] [grim, low voice] くそっ。手動で切り離すしかないか。 [speaker:2] [voice trembling, close to tears] 船長、まさか、一人で行く気ですか？ [speaker:1] [soft weary chuckle, gentle] 心配するな。コーヒーが冷める前に戻る。 [heavy metal airlock door slams shut, massive explosion, then the alarm stops and silence] [speaker:2] [whispering, fearful] 船長？応答してください。船長！ [radio static crackles] [speaker:1] [through a noisy radio, coughing, then laughing] ごほっ。おい。コーヒーは、まだ温かいか？ [speaker:2] [bursts into relieved sobbing laughter] もう！淹れ直しますよ、ばか！",
+   "seconds": 44.9
+  },
+  {
+   "id": "demo_drama_heard",
+   "section": "design",
+   "title": "ラジオドラマを、モデル自身に聞き取らせる",
+   "note": "上の「漂流する宇宙船」の音声だけを渡し、台本に書き起こさせた。台本は見せていない。",
+   "task": "asr",
+   "clips": [
+    "demo_drama"
+   ],
+   "text": "Transcribe every word in the original language and wrap descriptions of who is speaking, delivery, emotion, breaths, and background sounds in [square brackets]",
+   "output": "[high-pitched electronic alarm wailing, heavy mechanical rumbling and hydraulic clanking][loud, gravelly, commanding shout with hall reverb] 状況を報告しろ！ [heavy metallic roar fading into tense quiet] [urgent, breathless, fast-paced report] 第3エンジン、停止しました！ [quick sharp inhale, rising panic] このままだと、あと2分で大気圏に落ちます！ [calm, flat, synthesized robotic monotone] 訂正します。残り1分40秒です。 [sharp frustrated grunt, low tense growl] くそっ… [urgent, strained] 手動で切り離すしかないか！ [quiet, worried, hesitant tone] 船長、まさか、一人で行く気ですか？ [short dry nasal chuckle] ふっ、 [reassuring, steady low register] 心配するな。コーヒーが冷める前に戻る。 [loud explosive mechanical blast and metallic crashing] [anxious, pleading, slightly louder] 船長、応答してください！ [desperate shout] 船長！ [deep resonant boom, followed by weak cup clinking] [weak, dry coughing fit] ゴホッ、ゴホッ… [weak, raspy, desperate voice] おい… コーヒーは、まだ温かいか？ [high-pitched, hysterical, relieved laughter] アハハハハ！ [affectionate, tearful, playfully scolding shout] もう、淹れ直しますよ、バカ！"
+  },
+  {
+   "id": "design_radio",
+   "section": "design",
+   "title": "古いラジオのアナウンサー",
+   "task": "tts",
+   "description": "古いラジオから流れる男性アナウンサーの声。雑音まじりで、こもった音。",
+   "text": "こんばんは。今夜は、町に新しくできたパン屋さんの話をお届けします。",
+   "script": "こんばんは。今夜は、町に新しくできたパン屋さんの話をお届けします。",
+   "seconds": 5.0
+  },
+  {
+   "id": "design_grandma",
+   "section": "design",
+   "title": "やさしいおばあさん",
+   "task": "tts",
+   "description": "しわがれた声の、やさしいおばあさん。ゆっくり話す。",
+   "text": "こんばんは。今夜は、町に新しくできたパン屋さんの話をお届けします。",
+   "script": "こんばんは。今夜は、町に新しくできたパン屋さんの話をお届けします。",
+   "seconds": 7.2
+  },
+  {
+   "id": "scene_dog",
+   "section": "design",
+   "title": "夜道と犬",
+   "note": "足音、虫の声、犬の鳴き声も台本に書いた。",
+   "task": "tts",
+   "text": "[footsteps on gravel, crickets chirping at night] ねえ、ちょっと待って。[whispering, tense] 今、何か聞こえなかった？ [dog barking loudly in the background] [startled scream] うわっ！ [relieved laugh, out of breath] なんだ、犬かあ。",
+   "script": "[footsteps on gravel, crickets chirping at night] ねえ、ちょっと待って。[whispering, tense] 今、何か聞こえなかった？ [dog barking loudly in the background] [startled scream] うわっ！ [relieved laugh, out of breath] なんだ、犬かあ。",
+   "seconds": 11.4
+  }
+ ]
+}
