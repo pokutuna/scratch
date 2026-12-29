@@ -1,0 +1,17 @@
+{
+  "name": "20261229-sculta",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "thumbs": "node thumbs.mjs"
+  },
+  "dependencies": {
+    "sculta-3d": "0.6.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

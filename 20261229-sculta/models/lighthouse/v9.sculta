@@ -1,0 +1,213 @@
+# 岬の灯台ジオラマ (Z-up, 台座 24 x 18, 海面 z=0, 1 単位 = 約 2 m)
+# ---------- 素材 ----------
+def iron(m)=mat(m,"iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5)
+def lime(m)=mat(m,"limewash",color=(0.93,0.91,0.86),roughness=0.8)
+def red(m)=mat(m,"signalred",color=(0.72,0.12,0.09),roughness=0.55)
+def brass(m)=mat(m,"brass",color=(0.83,0.64,0.30),metallic=0.95,roughness=0.28)
+def granite(m)=mat(m,"granite",color=(0.52,0.50,0.47),roughness=0.9)
+def teal(m)=mat(m,"seapaint",color=(0.09,0.32,0.38),roughness=0.5)
+def glow(m)=mat(m,"warmglow",color=(1,0.82,0.45),emissive=(0.9,0.55,0.18),roughness=0.3)
+def wood(m)=mat(m,"driftwood",color=(0.50,0.40,0.30),roughness=0.9)
+def darkwood(m)=mat(m,"tarredwood",color=(0.24,0.18,0.13),roughness=0.9)
+def white(m)=mat(m,"whitepaint",color=(0.95,0.94,0.90),roughness=0.6)
+def rope(m)=mat(m,"rope",color=(0.72,0.60,0.40),roughness=0.95)
+def foamy(m)=mat(m,"foam",color=(0.95,0.98,0.98),roughness=0.9)
+# ---------- 地形 ----------
+_ctrl = [(-16,15,0),(-16,-0.6,0),(-13,-0.4,0),(-10.5,-1.3,0),(-8,-0.8,0),(-5.6,-0.2,0),(-3.4,-0.5,0),(-1,-1.9,0),(2,-2.4,0),(4.6,-2.2,0),(7.2,-0.9,0),(8.3,1.4,0),(7.6,3.6,0),(5.2,5.1,0),(2.6,5.7,0),(0.4,7.2,0),(-1.2,9.4,0),(-2.4,12,0),(-4,15,0)]
+_o = nurbs(_ctrl,segs=104)
+_o2 = nurbs(_ctrl,segs=60)
+_box = box(24,18,16,at=(0,0,4.8))
+# 地面の高さ: 手前左 (桟橋側) が低く、灯台の立つ先端と奥が高い
+def g(x,y)=2.7+1.8*(x+12)/20.95+1.2*(y+2.17)/11.17-0.5*(x+12)/20.95*(y+2.17)/11.17+0.1*noise(x*0.5,y*0.5)
+rock_base = loft([(z,[(-4+(x+4)*s+0.75*noise(x*0.75,y*0.75,z*0.45,1)+0.35*noise(x*2.1,y*2.1,z*1.4,5), 5+(y-5)*s+0.75*noise(x*0.75,y*0.75,z*0.45,2)+0.35*noise(x*2.1,y*2.1,z*1.4,6)) for (x,y,q) in _o]) for (z,s) in [(-3.2,1.22),(-1.4,1.13),(-0.35,1.085),(0.12,1.075),(0.34,1.045)]]) | intersect(_box) | mat("rock",color=(1,1,1),roughness=0.95) | vcolor(ramp=[(-3.2,(0.40,0.35,0.28)),(-1.2,(0.27,0.26,0.21)),(-0.2,(0.13,0.16,0.14)),(0.12,(0.22,0.26,0.17)),(0.36,(0.36,0.34,0.27))]) | flat()
+rock_upper = loft([(z,[(-4+(x+4)*s+0.75*noise(x*0.75,y*0.75,z*0.45,1)+0.35*noise(x*2.1,y*2.1,z*1.4,5), 5+(y-5)*s+0.75*noise(x*0.75,y*0.75,z*0.45,2)+0.35*noise(x*2.1,y*2.1,z*1.4,6)) for (x,y,q) in _o]) for (z,s) in [(0.3,1.03),(0.95,1.02),(1.05,0.995),(1.7,0.99),(1.82,1.012),(2.35,1.0),(2.47,0.973),(3.05,0.97),(3.17,0.988),(3.6,0.98),(4,0.95)]]) | intersect(_box) | mat("rock",color=(1,1,1),roughness=0.95) | deform("lattice",corners=[(-12,-2.17,0.3),(8.95,-2.17,0.3),(-12,9,0.3),(8.95,9,0.3),(-12,-2.17,2.58),(8.95,-2.17,4.38),(-12,9,3.78),(8.95,9,5.08)],subdivs=1) | rot(0,2.8,0) | rot(-3.1,0,0) | vcolor(ramp=[(0.3,(0.32,0.31,0.26)),(0.55,(0.42,0.37,0.31)),(1.05,(0.55,0.46,0.37)),(1.2,(0.68,0.57,0.44)),(1.75,(0.62,0.50,0.38)),(1.9,(0.78,0.68,0.53)),(2.35,(0.74,0.63,0.48)),(2.5,(0.52,0.42,0.33)),(3.0,(0.58,0.47,0.36)),(3.15,(0.80,0.71,0.56)),(3.6,(0.70,0.59,0.45)),(3.85,(0.40,0.29,0.19)),(4.2,(0.34,0.25,0.16))]) | rot(3.1,0,0) | rot(0,-2.8,0) | flat()
+grass = sheet([[(-4+(x+4)*s+f*0.75*noise(x*0.75,y*0.75,1.7,1)+f*0.3*noise(x*1.7,y*1.7,3,8), 5+(y-5)*s+f*0.75*noise(x*0.75,y*0.75,1.7,2)+f*0.3*noise(x*1.7,y*1.7,3,9), 2.7+1.8*((-4+(x+4)*s)+12)/20.95+1.2*((5+(y-5)*s)+2.17)/11.17-0.5*((-4+(x+4)*s)+12)/20.95*((5+(y-5)*s)+2.17)/11.17+0.1*noise((-4+(x+4)*s)*0.5,(5+(y-5)*s)*0.5)+d) for (x,y,q) in _o] for (s,f,d) in [(0.955,1,-0.3),(0.985,1,-0.2),(0.985,1,-0.04),(0.95,0.95,0.05),(0.86,0.6,0.07),(0.7,0.3,0.06),(0.5,0.1,0.05),(0.3,0,0.05),(0.05,0,0.05)]],t=0.05,closed=true) | intersect(_box) | mat("grass",color=(1,1,1),roughness=1) | vcolor(ramp=[(2.4,(0.50,0.50,0.22)),(3.2,(0.42,0.56,0.23)),(4.0,(0.33,0.52,0.22)),(4.6,(0.46,0.56,0.25)),(5.2,(0.36,0.52,0.24))]) | smooth(50)
+seabed = loft([(-8.985+j*0.8985,[(-11.985+i*0.799,-2.55+0.35*noise(i*0.4,j*0.4)+0.12*sin(i*1.7+j)) for i in range(31)]+[(11.985,-3.2),(-11.985,-3.2)]) for j in range(21)]) | rot(90,0,0) | mat("sand",color=(0.58,0.55,0.42),roughness=1)
+def crag(sd,n)=loft([(z,[(r*(0.72+0.5*rand(i,sd)+0.12*rand(i+9*k,sd+1))*cos(2*pi*(i+0.35*rand(i,sd+2))/n)+0.12*z,r*(0.72+0.5*rand(i,sd)+0.12*rand(i+9*k,sd+1))*sin(2*pi*(i+0.35*rand(i,sd+2))/n)) for i in range(n)]) for (k,z,r) in [(0,-1.2,1.05),(1,-0.1,1.1),(2,0.35,0.95),(3,0.75,0.72),(4,0.95,0.42)]])
+_rk = crag(4,8) | flat() | mat("boulder",color=(0.50,0.43,0.34),roughness=0.95)
+_rk2 = crag(21,7) | flat() | mat("wetrock",color=(0.25,0.26,0.22),roughness=0.6)
+stack = inst(_rk,name="stack",at=[(9.3,-1.9,0),(-1.2,-3,0),(6.6,-2.9,0.1),(8.9,4.6,0),(10.9,3.6,0),(7.9,-2.6,0)],rot=[(0,10,140),(5,0,200),(0,0,300),(0,0,45),(30,0,10),(20,40,0)],scale=[(0.8,0.65,0.9),(0.9,0.7,0.6),(1.0,0.75,0.9),(0.9,0.8,0.7),(0.6,0.5,0.6),(0.5,0.5,0.5)])
+seastack = loft([(z,[(10.1+0.12*z+r*(1+0.28*noise(cos(i*pi/11)*1.3,sin(i*pi/11)*1.3,z*0.5)+0.3*rand(i,3)-0.12)*cos(i*pi/11), 1.9+0.85*r*(1+0.28*noise(cos(i*pi/11)*1.3,sin(i*pi/11)*1.3,z*0.5+7)+0.3*rand(i,3)-0.12)*sin(i*pi/11)) for i in range(22)]) for (z,r) in [(-3,1.7),(-0.3,1.3),(0.2,1.22),(0.35,1.0),(1.0,0.95),(1.1,0.78),(1.75,0.8),(1.85,0.9),(2.4,0.82),(2.5,0.66),(3.0,0.62),(3.25,0.4)]]) | mat("rock",color=(1,1,1),roughness=0.95) | vcolor(ramp=[(-3,(0.15,0.18,0.17)),(0,(0.13,0.16,0.14)),(0.3,(0.27,0.28,0.2)),(0.6,(0.44,0.38,0.31)),(1.1,(0.68,0.57,0.44)),(1.75,(0.62,0.50,0.38)),(1.9,(0.78,0.68,0.53)),(2.4,(0.74,0.63,0.48)),(2.55,(0.55,0.44,0.34)),(3,(0.60,0.50,0.38)),(3.25,(0.76,0.70,0.58))]) | flat()
+skerry = inst(_rk2,name="skerry",at=[(8+0.9*cos(i*1.3)+rand(i,3)*1.6,-2.3+rand(i,4)*8,-0.1) for i in range(14)]+[(-2.6+rand(i,5)*9,-2.6-rand(i,6)*0.9,-0.12) for i in range(14)]+[(3.2+rand(i,7)*6,6.0+rand(i,9)*1.6,-0.1) for i in range(7)],rot=[(i*50,i*37,i*71) for i in range(35)],scale=[(0.22+0.3*rand(i,1),0.2+0.25*rand(i,2),0.2+0.25*rand(i,3)) for i in range(35)])
+# ---------- 海 ----------
+def w(x,y)=(0.42*pow(0.5+0.5*sin(1.45*(-0.55*x+0.83*y)+1.6*noise(x*0.2,y*0.2)),1.8)-0.16)*(1-0.85*pow(2.72,-((x+3.4)*(x+3.4)+(y+5.4)*(y+5.4))/5))+0.07*sin(2.3*x+1.1*y)*noise(x*0.5,y*0.5,3)+0.06*noise(x*1.4,y*1.4,7)
+_sx = [-11.97+i*0.36203 for i in range(67)]+[11.97]
+_sy = [(j,8.97-j*0.39) for j in range(47)]
+sea = loft([(-y,[(x,(0.42*pow(0.5+0.5*sin(1.45*(-0.55*x+0.83*y)+1.6*noise(x*0.2,y*0.2)),1.8)-0.16)*(1-0.85*pow(2.72,-((x+3.4)*(x+3.4)+(y+5.4)*(y+5.4))/5))+0.07*sin(2.3*x+1.1*y)*noise(x*0.5,y*0.5,3)+0.06*noise(x*1.4,y*1.4,7)) for x in _sx]+[(11.97,-0.45),(11.97,-3.1),(-11.97,-3.1),(-11.97,-0.45)]) for (j,y) in _sy]) | mat("sea",color=(1,1,1),alpha=0.89,roughness=0.12) | vcolor(axis=y,ramp=[(-3.1,(0.02,0.15,0.24)),(-0.45,(0.03,0.27,0.37)),(-0.12,(0.04,0.34,0.43)),(0.08,(0.08,0.45,0.52)),(0.3,(0.40,0.75,0.74))]) | vcolor(axis=y,faces=top,ramp=[(-3.1,(0.02,0.15,0.24)),(-0.3,(0.05,0.37,0.45))]) | vcolor(axis=y,faces=bottom,ramp=[(-3.1,(0.02,0.15,0.24)),(-0.3,(0.05,0.37,0.45))]) | rot(90,0,0) | smooth(70)
+foam = sheet([[(max(-11.9,-4+(x+4)*(s+k*max(0,0.15+1.7*noise(x*2.6,y*2.6,1)))+0.7*noise(x*0.75,y*0.75,0,1)),min(8.9,5+(y-5)*(s+k*max(0,0.15+1.7*noise(x*2.6,y*2.6,1)))+0.7*noise(x*0.75,y*0.75,0,2)),w(max(-11.9,-4+(x+4)*(s+k*max(0,0.15+1.7*noise(x*2.6,y*2.6,1)))+0.7*noise(x*0.75,y*0.75,0,1)),min(8.9,5+(y-5)*(s+k*max(0,0.15+1.7*noise(x*2.6,y*2.6,1)))+0.7*noise(x*0.75,y*0.75,0,2)))+0.03) for (x,y,q) in _o if x>-11.6 and y<8.4 and y>-9] for (s,k) in [(1.02,0),(1.034,0.035),(1.036,0.075)]],t=0.04) | mat("foam",color=(0.95,0.98,0.98),roughness=0.9) | smooth(60)
+foam_line = sheet([[(max(-11.9,-4+(x+4)*(s+k*max(0,1.5*noise(x*1.7,y*1.7,4)))+0.7*noise(x*0.75,y*0.75,0,1)+0.35*noise(x*1.3,y*1.3,2,1)),min(8.9,5+(y-5)*(s+k*max(0,1.5*noise(x*1.7,y*1.7,4)))+0.7*noise(x*0.75,y*0.75,0,2)+0.35*noise(x*1.3,y*1.3,2,2)),w(max(-11.9,-4+(x+4)*(s+k*max(0,1.5*noise(x*1.7,y*1.7,4)))+0.7*noise(x*0.75,y*0.75,0,1)+0.35*noise(x*1.3,y*1.3,2,1)),min(8.9,5+(y-5)*(s+k*max(0,1.5*noise(x*1.7,y*1.7,4)))+0.7*noise(x*0.75,y*0.75,0,2)+0.35*noise(x*1.3,y*1.3,2,2)))+0.03) for (x,y,q) in _o if x>-11.6 and y<8.4 and y>-9] for (s,k) in [(1.095,0),(1.0975,0.05)]],t=0.04) | mat("foam",color=(0.95,0.98,0.98),roughness=0.9) | smooth(60)
+# ---------- 台座 ----------
+plinth = loft([(z,rect2d(24+2*d,18+2*d,r=0.25,segs=4)) for (z,d) in [(-5.4,0.75),(-5.25,0.85),(-4.75,0.85),(-4.6,0.7),(-4.5,0.55),(-4.0,0.5),(-3.55,0.5),(-3.45,0.42),(-3.4,0.3),(-3.18,0.3),(-3.1,0.2)]]) | mat("walnut",color=(0.27,0.15,0.085),roughness=0.38)
+plate = extrude2d(rect2d(6.6,0.62,r=0.12),0,0.06) | rot(90,0,0) | move(0,-9.48,-4.05) | mat("brass",color=(0.83,0.64,0.30),metallic=0.95,roughness=0.28)
+plate_text = text3d("CAPE STRATA LIGHT",height=0.3,depth=0.05) | rot(90,0,0) | move(0,-9.53,-4.05) | mat("engrave",color=(0.12,0.08,0.05),roughness=0.6)
+# ---------- 灯台 ----------
+tx=3.7
+ty=1.7
+tz=4.42
+def R(h)=0.86+0.56*pow(max(0,1-h/8.4),1.5)
+def band(a,n)=revolve([(0,a)]+[(R(a+0.42*(j//4))-(0.028 if j%4==0 or j%4==3 else 0),a+0.42*(j//4)+(0 if j%4==0 else 0.025 if j%4==1 else 0.395 if j%4==2 else 0.42)) for j in range(4*n)]+[(0,a+0.42*n)],segs=48)
+tower_white = union([band(0,5),band(4.2,5)]) | move(tx,ty,tz) | mat("limewash",color=(0.93,0.91,0.86),roughness=0.8)
+tower_red = union([band(2.1,5),band(6.3,5)]) | move(tx,ty,tz) | mat("signalred",color=(0.72,0.12,0.09),roughness=0.6)
+_stone = box(1,1,1)
+tower_foot = revolve([(0,-0.5),(2.0,-0.5),(2.0,0.1),(1.93,0.16),(1.72,0.16),(1.72,0.4),(1.65,0.46),(0,0.46)],segs=16) | move(tx,ty,tz) | mat("granite",color=(0.52,0.50,0.47),roughness=0.9) | flat()
+gallery = revolve([(0,8.3),(0.9,8.3),(1.0,8.42),(1.02,8.5),(1.12,8.62),(1.42,8.7),(1.46,8.74),(1.46,8.84),(1.42,8.87),(0,8.87)],segs=48) | move(tx,ty,tz) | mat("limewash",color=(0.93,0.91,0.86),roughness=0.8)
+_corb = extrude2d([(0.8,8.05),(0.95,8.1),(1.3,8.6),(1.3,8.72),(0.8,8.72)],-0.05,0.05,plane="xz") | mat("iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5)
+corbel = inst(_corb,name="corbel",at=[(tx,ty,tz) for i in range(16)],rot=[(0,0,i*22.5) for i in range(16)])
+_iron = mat(box(1,1,1),"iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5)
+gal_rail = torus(1.36,0.022,segs=48,rings=6,at=[(0,0,9.42),(0,0,9.24),(0,0,9.06)]) | move(tx,ty,tz) | mat("iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5)
+gal_post = cyl(0.02,0.58,segs=6,at=[(1.36*cos(2*pi*i/24),1.36*sin(2*pi*i/24),9.15) for i in range(24)]) | move(tx,ty,tz) | mat("iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5)
+lan_base = revolve([(0,8.85),(0.8,8.85),(0.8,8.95),(0.74,9.0),(0.74,9.38),(0.82,9.44),(0.82,9.5),(0,9.5)],segs=32) | move(tx,ty,tz) | mat("signalred",color=(0.72,0.12,0.09),roughness=0.6)
+_h = tube([(0.72*cos(2*pi*i/60),0.72*sin(2*pi*i/60),9.48+1.24*i/10) for i in range(11)],r=0.018,segs=6) | mat("iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5)
+_h2 = tube([(0.72*cos(-2*pi*i/60),0.72*sin(-2*pi*i/60),9.48+1.24*i/10) for i in range(11)],r=0.018,segs=6) | mat("iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5)
+astra = inst(_h,name="astra",at=[(tx,ty,tz) for i in range(12)],rot=[(0,0,i*30) for i in range(12)])
+astrb = inst(_h2,name="astrb",at=[(tx,ty,tz) for i in range(12)],rot=[(0,0,i*30) for i in range(12)])
+lan_glass = cyl(0.7,1.22,segs=32,at=(tx,ty,tz+10.11)) | mat("glass",color=(0.75,0.9,0.95),alpha=0.18,roughness=0.05)
+lens = revolve([(0,9.65)]+[((0.30+0.13*sin(pi*(j//2+0.5)/11))+(0.055 if j%2==0 else 0),9.68+0.08*(j//2)+(0.01 if j%2==0 else 0.07)) for j in range(22)]+[(0,10.6)],segs=24) | move(tx,ty,tz) | mat("lens",color=(1,0.86,0.5),emissive=(1,0.72,0.28),roughness=0.1) | flat()
+lens_ped = revolve([(0,9.45),(0.32,9.45),(0.3,9.52),(0.12,9.56),(0.12,9.62),(0.36,9.64),(0.36,9.69),(0,9.69)],segs=24) | move(tx,ty,tz) | mat("brass",color=(0.83,0.64,0.30),metallic=0.95,roughness=0.28)
+roof = revolve([(0,10.66),(0.92,10.66),(0.95,10.7),(0.95,10.76),(0.86,10.82),(0.62,11.08),(0.42,11.35),(0.26,11.5),(0.2,11.56),(0.2,11.72),(0.27,11.75),(0.27,11.79),(0.14,11.9),(0.07,11.94),(0,11.94)],segs=32) | move(tx,ty,tz) | mat("signalred",color=(0.72,0.12,0.09),roughness=0.6)
+_rib = tube([(0.95,0,10.77),(0.86,0,10.83),(0.62,0,11.09),(0.42,0,11.36),(0.24,0,11.53)],r=0.022,segs=6) | mat("iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5)
+roofrib = inst(_rib,name="roofrib",at=[(tx,ty,tz) for i in range(8)],rot=[(0,0,i*45) for i in range(8)])
+vane = union([cyl(0.018,1.1,segs=6,at=(0,0,12.4)),sphere(0.09,segs=12,at=(0,0,12.0)),box(0.8,0.02,0.025,at=(0,0,12.62)),extrude2d([(0.36,12.52),(0.6,12.62),(0.36,12.74)],-0.012,0.012,plane="xz"),extrude2d([(-0.3,12.6),(-0.55,12.48),(-0.48,12.62),(-0.55,12.78),(-0.3,12.65)],-0.012,0.012,plane="xz")]) | rot(0,0,25) | move(tx,ty,tz) | mat("brass",color=(0.83,0.64,0.30),metallic=0.95,roughness=0.28)
+def arch(a,h)=[(-a,0),(a,0)]+[(a*cos(pi*i/8),h+a*sin(pi*i/8)) for i in range(9)]
+_win = union([extrude2d(arch(0.21,0.42),-0.2,0.06,plane="yz")|mat("granite",color=(0.52,0.50,0.47),roughness=0.9),extrude2d(arch(0.14,0.42),-0.1,0.075,plane="yz")|move(0,0,0.06)|mat("warmglow",color=(1,0.82,0.45),emissive=(0.9,0.55,0.18),roughness=0.3),box(0.1,0.02,0.5,at=(0.04,0,0.32))|mat("iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5),box(0.1,0.27,0.02,at=(0.041,0,0.34))|mat("iron",color=(0.10,0.11,0.12),metallic=0.6,roughness=0.5),box(0.3,0.5,0.06,at=(0,0,-0.03))|mat("granite",color=(0.52,0.50,0.47),roughness=0.9)])
+towerwin = inst(_win,name="towerwin",at=[(tx+R(h)*cos(a*pi/180),ty+R(h)*sin(a*pi/180),tz+h) for (h,a) in [(2.9,-62),(4.9,-28),(6.9,-55),(4.0,80),(6.0,120),(3.0,175)]],rot=[(0,0,a) for a in [-62,-28,-55,80,120,175]])
+_door = union([extrude2d(arch(0.42,0.95),-0.35,0.12,plane="yz")|mat("granite",color=(0.52,0.50,0.47),roughness=0.9),extrude2d(arch(0.3,0.95),-0.1,0.15,plane="yz")|mat("seapaint",color=(0.09,0.30,0.36),roughness=0.5),sphere(0.03,segs=8,at=(0.17,0.2,0.6))|mat("brass",color=(0.83,0.64,0.30),metallic=0.95,roughness=0.28)])
+door = inst(_door,name="towerdoor",at=[(tx+1.42*cos(-100*pi/180),ty+1.42*sin(-100*pi/180),tz+0.42)],rot=[(0,0,-100)])
+towersteps = union([box(0.7-0.2*i,1.3-0.2*i,0.151,at=(2.0-0.1*i,0,0.05+0.15*i)) for i in range(3)]) | rot(0,0,-100) | move(tx,ty,tz) | mat("granite",color=(0.52,0.50,0.47),roughness=0.9)
+
+# ---------- 灯台守の家 (原点で組んで移動: 正面 -Y) ----------
+hx=-5.0
+hy=4.5
+hz=3.98
+def H(m)=move(m,hx,hy,hz)
+house_base = H(box(4.8,2.9,1.0,at=(0,0,-0.4))) | mat("granite",color=(0.52,0.50,0.47),roughness=0.9)
+house_wall = H(extrude2d([(-1.35,0),(1.35,0),(1.35,1.4),(0,2.65),(-1.35,1.4)],-2.3,2.3,plane="yz")) | mat("limewash",color=(0.93,0.91,0.86),roughness=0.8)
+_quoin = granite(box(0.34,0.34,0.17))
+quoin = inst(_quoin,name="quoin",at=[(hx+sx*(2.17-0.05*(k%2)),hy+sy*(1.22-0.05*((k+1)%2)),hz+0.2+0.2*k) for sx in [-1,1] for sy in [-1,1] for k in range(6)])
+def pitch(m,s)=m | rot(42.8*s,0,0) | move(0,0,2.72)
+roof_under = H(union([box(5.0,0.1,0.1,at=(0,0,2.7))]+[pitch(box(4.96,2.16,0.05,at=(0,-1.1*s,-0.03)),s) for s in [1,-1]])) | mat("slate_dark",color=(0.13,0.15,0.18),roughness=0.8)
+slates_f = H(pitch(union([box(0.285,0.25,0.03,rot=(-6-4*rand(i+20*j,1),0,0),at=(-2.36+0.3*i+(0.07 if j%2==0 else -0.07),-0.16-0.262*j,0.03+0.012*rand(i+20*j,2))) for j in range(8) for i in range(17)]),1)) | mat("slate",color=(0.27,0.32,0.38),roughness=0.65)
+slates_b = H(pitch(union([box(0.285,0.25,0.03,rot=(6+4*rand(i+20*j,5),0,0),at=(-2.36+0.3*i+(0.07 if j%2==0 else -0.07),0.16+0.262*j,0.03+0.012*rand(i+20*j,2))) for j in range(8) for i in range(17)]),-1)) | mat("slate",color=(0.27,0.32,0.38),roughness=0.65)
+ridge = H(cyl(0.085,0.4,segs=10,axis=x,at=[(-2.28+0.415*i,0,2.77) for i in range(12)])) | mat("terracotta",color=(0.66,0.30,0.18),roughness=0.85)
+chimney = H(union([box(0.5,0.62,1.5,at=[(-1.75,0,2.75),(1.75,0,2.75)]),box(0.6,0.72,0.1,at=[(-1.75,0,3.52),(1.75,0,3.52)]),cone(0.1,0.075,0.3,segs=10,at=[(-1.75,-0.15,3.7),(-1.75,0.16,3.7),(1.75,-0.15,3.7),(1.75,0.16,3.7)])])) | mat("terracotta",color=(0.66,0.30,0.18),roughness=0.85)
+_hwin = union([white(box(0.62,0.12,0.74)),glow(box(0.48,0.14,0.6)),white(box(0.03,0.16,0.62)),white(box(0.5,0.16,0.03,at=(0,0,0.06))),granite(box(0.78,0.24,0.07,at=(0,0,-0.4))),teal(box(0.24,0.1,0.72,at=[(-0.45,0,0),(0.45,0,0)]))])
+housewin = inst(_hwin,name="housewin",at=[(hx-1.45,hy-1.37,hz+0.75),(hx+1.45,hy-1.37,hz+0.75),(hx+2.32,hy,hz+0.75),(hx-1.2,hy+1.37,hz+0.75),(hx+1.2,hy+1.37,hz+0.75)],rot=[(0,0,0),(0,0,0),(0,0,90),(0,0,180),(0,0,180)])
+attic = H(cyl(0.24,0.1,segs=20,axis=x,at=(2.33,0,1.95))) | mat("whitepaint",color=(0.95,0.94,0.90),roughness=0.6)
+attic_glow = H(cyl(0.17,0.1,segs=20,axis=x,at=(2.35,0,1.95))) | mat("warmglow",color=(1,0.82,0.45),emissive=(0.9,0.55,0.18),roughness=0.3)
+_hdoor = union([white(box(0.74,0.12,1.22,at=(0,0,0.61))),teal(box(0.56,0.16,1.1,at=(0,0,0.55))),brass(sphere(0.03,segs=8,at=(0.18,-0.09,0.5)))])
+housedoor = inst(_hdoor,name="housedoor",at=[(hx,hy-1.37,hz+0.1)],rot=[(0,0,0)])
+porch = H(union([box(0.07,0.07,1.45,at=[(-0.55,-2.0,0.72),(0.55,-2.0,0.72)]),box(1.3,0.08,0.08,at=(0,-2.0,1.47)),box(0.07,0.72,0.07,at=[(-0.55,-1.66,1.46),(0.55,-1.66,1.46)])])) | mat("whitepaint",color=(0.95,0.94,0.90),roughness=0.6)
+porch_roof = H(extrude2d([(-0.82,1.46),(0,1.92),(0.82,1.46),(0.82,1.54),(0,2.02),(-0.82,1.54)],-2.2,-1.28,plane="xz")) | mat("slate",color=(0.27,0.32,0.38),roughness=0.65)
+porch_step = H(union([box(1.3,0.75,0.3,at=(0,-1.72,-0.05)),box(1.0,0.3,0.4,at=(0,-2.2,-0.2))])) | mat("granite",color=(0.52,0.50,0.47),roughness=0.9)
+# 物置と薪
+shed = H(extrude2d([(-0.9,-0.4),(0.9,-0.4),(0.9,1.35),(-0.9,0.95)],-3.6,-2.41,plane="yz")) | mat("driftwood",color=(0.50,0.40,0.30),roughness=0.9)
+shed_roof = H(box(1.4,2.1,0.07,rot=(12.5,0,0),at=(-3.02,0,1.22))) | mat("signalred",color=(0.72,0.12,0.09),roughness=0.55)
+shed_door = H(union([box(0.6,0.06,0.95,at=(-3.0,-0.92,0.45)),box(0.05,0.1,0.95,at=(-3.0,-0.92,0.45))])) | mat("seapaint",color=(0.09,0.32,0.38),roughness=0.5)
+logs = H(cyl(0.075,0.5,segs=8,axis=y,at=[(2.75+0.16*i+0.08*(k%2),-0.75,0.14+0.142*k) for k in range(5) for i in range(5)])) | mat("log",color=(0.62,0.46,0.28),roughness=0.95)
+# 庭
+pickets = box(0.075,0.03,0.5,at=[(x,1.35,g(x,1.35)+0.27) for x in [hx-2.7+0.16*i for i in range(35)] if abs(x-hx)>0.45]) | mat("whitepaint",color=(0.95,0.94,0.90),roughness=0.6)
+pickets_s = box(0.03,0.075,0.5,at=[(x,y,g(x,y)+0.27) for x in [hx-2.78,hx+2.82] for y in [1.42+0.16*i for i in range(9)]]) | mat("whitepaint",color=(0.95,0.94,0.90),roughness=0.6)
+picket_rail = union([tube([(hx+a+b*i/5,1.375,g(hx+a+b*i/5,1.35)+z) for i in range(6)],r=0.018) for (a,b) in [(-2.75,2.25),(0.5,2.28)] for z in [0.16,0.4]]) | mat("whitepaint",color=(0.95,0.94,0.90),roughness=0.6)
+_bush = icosphere(1,2) | deform("noise",amount=0.35,scale=1.6,seed=5) | flat() | mat("bush",color=(0.20,0.38,0.17),roughness=1)
+bush = inst(_bush,name="bush",at=[(x,y,g(x,y)+0.12) for (x,y) in [(-7.3,2.6),(-6.5,2.75),(-3.6,2.7),(-2.6,2.65),(-2.0,5.9),(-9.6,4.2),(5.9,2.9),(0.6,4.4),(1.2,4.6),(-10.9,2.4)]],scale=[(0.42,0.3,0.32),(0.3,0.26,0.26),(0.36,0.28,0.3),(0.34,0.28,0.26),(0.5,0.5,0.4),(0.5,0.4,0.36),(0.35,0.3,0.24),(0.5,0.4,0.36),(0.3,0.3,0.25),(0.4,0.5,0.3)])
+def bloom(n,s)=icosphere(0.055,1,at=[(x,y,g(x,y)+0.2) for (x,y) in [(hx-2.5+5*rand(i,s),1.6+0.75*rand(i,s+1)) for i in range(n)] if abs(x-hx)>0.6])
+flower_r = bloom(16,11) | mat("poppy",color=(0.86,0.22,0.16),roughness=0.7)
+flower_y = bloom(16,23) | mat("gorse",color=(0.96,0.78,0.20),roughness=0.7)
+flower_w = bloom(16,37) | mat("daisy",color=(0.96,0.94,0.96),roughness=0.7)
+# 草むら
+def tuft(n,s,r,h)=cone(r,0,h,segs=4,at=[(x,y,g(x,y)+h/2) for (x,y) in [(-11.7+rand(i,s)*17.5,-0.6+rand(i,s+1)*9.3) for i in range(n)] if (y>0.9 or x>1.2) and y<8.2-max(0,x+1.5)*0.65 and (abs(x-hx)>3.9 or y>6.2) and (x-3.7)*(x-3.7)+(y-1.7)*(y-1.7)>5 and x<6.2])
+tuft_a = tuft(230,41,0.05,0.26) | mat("grassblade",color=(0.40,0.58,0.22),roughness=1)
+tuft_b = tuft(200,53,0.045,0.36) | mat("drygrass",color=(0.66,0.62,0.30),roughness=1)
+# 風に曲がった松
+_trunk = tube([(0,0,-0.2),(-0.05,0,0.5),(-0.25,0.05,1.0),(-0.62,0.08,1.4),(-1.15,0.1,1.65)],r=0.085) | mat("bark",color=(0.33,0.23,0.16),roughness=1)
+_leaf = icosphere(1,2) | deform("noise",amount=0.4,scale=1.5,seed=12) | flat() | mat("pine",color=(0.13,0.30,0.18),roughness=1)
+_trees = [(-8.9,6.8,1.25,8),(-7.5,8.0,1.0,-14),(-9.8,8.1,0.9,14),(-9.8,5.0,0.9,-5),(-0.4,5.9,0.85,12)]
+trunk = inst(_trunk,name="trunk",at=[(x,y,g(x,y)) for (x,y,k,a) in _trees],rot=[(0,0,a) for (x,y,k,a) in _trees],scale=[(k,k,k) for (x,y,k,a) in _trees])
+_lv = [(-0.35,0.05,1.45,0.55,0.5,0.26),(-0.85,0.25,1.75,0.72,0.52,0.28),(-1.35,-0.05,1.85,0.7,0.5,0.25),(-1.85,0.15,1.9,0.5,0.36,0.18),(-0.8,-0.4,1.5,0.5,0.34,0.2)]
+leaf = inst(_leaf,name="leaf",at=[(x+k*(lx*cos(a*pi/180)-ly*sin(a*pi/180)),y+k*(lx*sin(a*pi/180)+ly*cos(a*pi/180)),g(x,y)+k*lz) for (x,y,k,a) in _trees for (lx,ly,lz,p,q,r) in _lv],rot=[(0,0,a+30*rand(floor(p*100+k*40),3)) for (x,y,k,a) in _trees for (lx,ly,lz,p,q,r) in _lv],scale=[(k*p,k*q,k*r) for (x,y,k,a) in _trees for (lx,ly,lz,p,q,r) in _lv])
+# 小道と崖際のロープ柵
+path = cyl(0.21,0.24,segs=7,at=[(x+0.12*noise(x*3,y*3,1),y+0.16*noise(x*3,y*3,2),g(x,y)-0.02) for (x,y,q) in nurbs([(-9.3,0.0,0),(-8.4,0.7,0),(-6.5,0.5,0),(-5.0,0.9,0),(-3.2,0.8,0),(-1.2,0.5,0),(0.8,0.0,0),(2.2,-0.7,0),(3.2,-0.9,0)],segs=25)]) | mat("pathstone",color=(0.70,0.64,0.52),roughness=0.95) | flat()
+path_h = cyl(0.21,0.24,segs=7,at=[(hx+0.05*(-1 if i%2==0 else 1),1.32+0.47*i,g(hx,1.32+0.47*i)-0.02) for i in range(2)]) | mat("pathstone",color=(0.70,0.64,0.52),roughness=0.95) | flat()
+_edge = [(-4+(x+4)*0.925+0.7*noise(x*0.75,y*0.75,1.7,1),5+(y-5)*0.925+0.7*noise(x*0.75,y*0.75,1.7,2)) for (x,y,q) in _o2 if x>-8.6 and x<9 and y<4.4]
+railpost = cyl(0.045,0.7,segs=8,at=[(x,y,g(x,y)+0.3) for (x,y) in _edge]) | mat("whitepaint",color=(0.95,0.94,0.90),roughness=0.6)
+railrope = tube([(x,y,g(x,y)+0.55) for (x,y) in _edge],r=0.022) | mat("rope",color=(0.72,0.60,0.40),roughness=0.95)
+# ---------- 崖の階段と桟橋 ----------
+st_top = box(0.95,1.9,0.08,at=(-9.4,-1.35,3.0)) | mat("driftwood",color=(0.50,0.40,0.30),roughness=0.9)
+stair = box(0.2,0.85,0.05,at=[(-8.82+0.215*i,-1.9,2.87-0.128*i) for i in range(15)]) | mat("driftwood",color=(0.50,0.40,0.30),roughness=0.9)
+stringer = union([box(3.85,0.06,0.16,rot=(0,30.8,0),at=p) for p in [(-7.28,-2.36,1.92),(-7.28,-1.44,1.92)]]) | mat("tarredwood",color=(0.24,0.18,0.13),roughness=0.9)
+st_post = union([cyl(0.055,z+0.75+2.6,segs=8,at=(x,y,(z+0.75-2.6)/2)) for (x,z) in [(-9.8,3.0),(-8.95,3.0),(-7.7,2.18),(-6.5,1.46)] for y in [-2.36]]) | mat("tarredwood",color=(0.24,0.18,0.13),roughness=0.9)
+st_rail = tube([(-9.85,-2.36,3.7),(-8.95,-2.36,3.7),(-5.75,-2.36,1.78)],r=0.03) | mat("tarredwood",color=(0.24,0.18,0.13),roughness=0.9)
+deck = box(1.34,0.165,0.06,at=[(-4.95+0.05*(rand(i,2)-0.5),-1.45-0.19*i,0.92+0.012*rand(i,4)) for i in range(35)]) | mat("driftwood",color=(0.50,0.40,0.30),roughness=0.9)
+beams = box(0.1,6.6,0.14,at=[(-5.4,-4.65,0.81),(-4.5,-4.65,0.81)]) | mat("tarredwood",color=(0.24,0.18,0.13),roughness=0.9)
+piles = union([cyl(0.1,4.0 if (k==3 or k==1) else 3.4,segs=10,at=(-4.95+0.74*s,-2.2-1.8*k,(-0.6 if (k==3 or k==1) else -0.9))) for k in range(4) for s in [-1,1]]) | mat("tarredwood",color=(0.24,0.18,0.13),roughness=0.9)
+braces = union([box(1.75,0.05,0.09,rot=(0,28*(1 if k%2==0 else -1),0),at=(-4.95,-2.2-1.8*k+0.13,0.35)) for k in range(4)]) | mat("tarredwood",color=(0.24,0.18,0.13),roughness=0.9)
+# 白波: うねりの峰に沿って置く
+def crest(m,u)=(1.5708+6.2832*m-1.6*noise((0.8336*u-0.5525*(1.5708+6.2832*m)/1.4435)*0.2,(0.5525*u+0.8336*(1.5708+6.2832*m)/1.4435)*0.2))/1.4435
+def capline(m,u0,u1,b)=[(0.8336*u-0.5525*v,0.5525*u+0.8336*v,w(0.8336*u-0.5525*v,0.5525*u+0.8336*v)+0.025) for (u,v) in [(u0+(u1-u0)*i/13,crest(m,u0+(u1-u0)*i/13)+b*(0.02+(0.10+0.12*noise(i*0.9,m*3,b))*sin(pi*i/13))) for i in range(14)]]
+def cap(m,u0,u1)=sheet([capline(m,u0,u1,-1),capline(m,u0,u1,1)],t=0.03)
+whitecap = union([cap(-2,-3.6,1.2),cap(-2,2.6,8.4),cap(-1,7.4,9.6),cap(-3,3.2,6.0),cap(1,6.1,7.7),cap(0,9.6,13.2),cap(0,-12.4,-9.8)]) | mat("foam",color=(0.95,0.98,0.98),roughness=0.9) | smooth(60)
+_drop = icosphere(1,1) | mat("foam",color=(0.95,0.98,0.98),roughness=0.9)
+splash = inst(_drop,name="splash",at=[(8.35+0.55*a*cos(b)+0.25*a,-1.35+0.8*a*sin(b),0.15+1.5*h*(1-0.55*a)) for (a,b,h) in [(rand(i,2),6.28*rand(i,3),pow(rand(i,4),1.4)) for i in range(48)]],scale=[(0.022+0.045*rand(i,6),0.022+0.045*rand(i,6),0.03+0.07*rand(i,6)) for i in range(48)])
+# ---------- 小舟 ----------
+def hb(t)=0.34+0.5*t-0.62*t*t-0.15*t*t*t*t
+def hg(t)=0.40+0.20*t*t+0.05*(1-t)*(1-t)
+def hk(t)=0.02+0.30*pow(max(0,t-0.6)/0.4,2)
+def bw(m)=m | rot(90,0,0) | move(0,1.35,0) | rot(0.8,0,14) | move(-3.15,-5.5,w(-3.15,-5.5)-0.03)
+def station(t,b,gz,k)=(2.8*t,[(b*cos(pi*i/8),gz-(gz-k)*pow(sin(pi*i/8),0.7)) for i in range(9)]+[((b-0.035)*cos(pi*(8-i)/8),gz-(gz-k-0.04)*pow(sin(pi*(8-i)/8),0.7)) for i in range(9)])
+# 船底の内側の幅 (高さ z での半幅)
+def hw(t,z)=(hb(t)-0.05)*sqrt(max(0.01,1-pow(min(1,(hg(t)-z)/(hg(t)-hk(t)-0.04)),2.857)))-0.012
+boat_hull = bw(loft([station(t,hb(t),hg(t),hk(t)) for t in [0,0.12,0.25,0.4,0.55,0.7,0.82,0.92,1]])) | mat("boatwhite",color=(0.94,0.93,0.88),roughness=0.45) | smooth(50)
+boat_transom = bw(loft([(z,[(0.95*hb(0)*cos(pi*i/12),0.45-(0.41)*pow(sin(pi*i/12),0.7)) for i in range(13)]) for z in [-0.015,0.04]])) | mat("varnish",color=(0.55,0.31,0.14),roughness=0.4)
+boat_sole = bw(extrude2d([(hw(t,0.17),2.8*t) for t in [0.02,0.12,0.25,0.4,0.55,0.7,0.8,0.84]]+[(0-hw(t,0.17),2.8*t) for t in [0.84,0.8,0.7,0.55,0.4,0.25,0.12,0.02]],-0.21,-0.17) | rot(90,0,0)) | mat("varnish",color=(0.55,0.31,0.14),roughness=0.4)
+boat_gunwale = bw(union([tube([(k*hb(t),hg(t)+0.005,2.8*t) for t in [0,0.12,0.25,0.4,0.55,0.7,0.82,0.92,1]],r=0.032) for k in [-1,1]])) | mat("seapaint",color=(0.09,0.32,0.38),roughness=0.5)
+boat_thwart = bw(union([box(2*hw(t+0.045,0.31),0.035,0.24,at=(0,0.33,2.8*t)) for t in [0.14,0.42,0.68]])) | mat("varnish",color=(0.55,0.31,0.14),roughness=0.4)
+boat_oar = bw(union([union([cyl(0.022,1.8,segs=8,at=(x,0.42+0.05*k,1.0)),box(0.12,0.02,0.42,at=(x,0.42+0.05*k,2.02))]) for (x,k) in [(-0.12,0),(0.13,0.4)]])) | mat("driftwood",color=(0.50,0.40,0.30),roughness=0.9)
+# 桟橋の小物
+mooring = tube(bezier([(-2.86,-6.78,0.55),(-3.1,-7.3,0.12),(-3.8,-7.5,0.5),(-4.21,-7.6,1.2)],segs=16),r=0.018) | mat("rope",color=(0.72,0.60,0.40),roughness=0.95)
+ropewrap = torus(0.115,0.022,segs=16,rings=6,at=[(-4.21,-7.6,1.17),(-4.21,-7.6,1.215),(-4.21,-4.0,1.17),(-4.21,-4.0,1.215),(-5.69,-7.6,1.2)]) | mat("rope",color=(0.72,0.60,0.40),roughness=0.95)
+coil = union([torus(0.2-0.02*i,0.03,segs=18,rings=6,at=(-5.3,-6.2,0.985+0.045*i)) for i in range(3)]) | mat("rope",color=(0.72,0.60,0.40),roughness=0.95)
+_crate = union([mat(box(0.42,0.42,0.36),"pinecrate",color=(0.68,0.52,0.32),roughness=0.9)]+[wood(box(0.46,0.46,0.05,at=(0,0,z))) for z in [-0.16,0.16]]+[wood(box(0.05,0.46,0.3,at=(x,0,0))) for x in [-0.16,0.16]])
+crate = inst(_crate,name="crate",at=[(-5.25,-3.0,1.14),(-5.2,-3.55,1.14),(-5.24,-3.2,1.52)],rot=[(0,0,8),(0,0,-12),(0,0,24)],scale=[(1,1,1),(1,1,1),(0.85,0.85,0.85)])
+_barrel = union([revolve([(0,0),(0.16,0),(0.2,0.12),(0.215,0.25),(0.2,0.38),(0.16,0.5),(0,0.5)],segs=16)|mat("varnish",color=(0.55,0.31,0.14),roughness=0.4),iron(cyl(0.213,0.03,segs=16,at=(0,0,0.13))),iron(cyl(0.213,0.03,segs=16,at=(0,0,0.37)))])
+barrel = inst(_barrel,name="barrel",at=[(-4.55,-2.5,0.95),(hx-2.0,hy-1.65,hz-0.06)],rot=[(0,0,0),(0,0,30)])
+_lamp = union([iron(cyl(0.035,1.5,segs=8,at=(0,0,0.75))),iron(tube([(0,0,1.45),(0.02,0,1.6),(0.15,0,1.66),(0.28,0,1.6)],r=0.02)),iron(cone(0.12,0.03,0.09,segs=8,at=(0.28,0,1.58))),glow(cyl(0.065,0.16,segs=8,at=(0.28,0,1.46))),iron(cyl(0.08,0.03,segs=8,at=(0.28,0,1.37)))])
+lamp = inst(_lamp,name="lamp",at=[(-5.5,-7.7,0.9),(hx-0.95,hy-3.0,hz-0.2)],rot=[(0,0,0),(0,0,-20)])
+_ringw = torus(0.17,0.05,segs=24,rings=8)
+lifering = _ringw | rot(0,90,0) | move(-4.07,-4.0,0.86) | mat("lifering",color=(0.90,0.36,0.12),roughness=0.6)
+ladder = union([box(0.05,0.05,2.2,at=[(-4.2,-6.35,0.3),(-4.2,-5.95,0.3)]),box(0.04,0.4,0.04,at=[(-4.2,-6.15,-0.2+0.25*i) for i in range(5)])]) | mat("tarredwood",color=(0.24,0.18,0.13),roughness=0.9)
+# 灯台守
+_keeper = union([darkwood(cyl(0.05,0.3,segs=8,at=[(-0.06,0,0.15),(0.06,0,0.15)])),mat(cone(0.17,0.09,0.42,segs=14,at=(0,0,0.45)),"oilskin",color=(0.95,0.72,0.12),roughness=0.5),mat(capsule(0.04,0.22),"oilskin",color=(0.95,0.72,0.12),roughness=0.5)|rot(0,25,0)|move(-0.15,0,0.5),mat(capsule(0.04,0.22),"oilskin",color=(0.95,0.72,0.12),roughness=0.5)|rot(0,-50,0)|move(0.16,0,0.56),mat(sphere(0.085,segs=14,at=(0,0,0.74)),"skin",color=(0.85,0.62,0.48),roughness=0.7),mat(ellipsoid(0.098,0.098,0.09,at=(0,0,0.79)),"oilskin",color=(0.95,0.72,0.12),roughness=0.5),mat(cyl(0.15,0.02,segs=16,rot=(14,0,0),at=(0,0.025,0.785)),"oilskin",color=(0.95,0.72,0.12),roughness=0.5)])
+keeper = inst(_keeper,name="keeper",at=[(-4.95,-6.9,0.95)],rot=[(0,0,40)],scale=[(1.1,1.1,1.1)])
+# 物干し
+line_post = box(0.05,0.05,1.3,at=[(-1.75,3.9,g(-1.75,3.9)+0.5),(0.75,3.1,g(0.75,3.1)+0.5)]) | mat("whitepaint",color=(0.95,0.94,0.90),roughness=0.6)
+line_rope = tube(bezier([(-1.75,3.9,g(-1.75,3.9)+1.1),(-0.5,3.5,g(-0.5,3.5)+0.95),(0.75,3.1,g(0.75,3.1)+1.1)],segs=10),r=0.012) | mat("rope",color=(0.72,0.60,0.40),roughness=0.95)
+def cloth(t,wd,h)=sheet([[(-1.75+2.5*(t+wd*i/5)+0.012*j*j,3.9-0.8*(t+wd*i/5)+0.12*wd*j*sin(i*1.4+t*9)+0.01*j*j,g(-0.5,3.5)+1.02-h*j/3) for i in range(6)] for j in range(4)],t=0.015)
+cloth_w = union([cloth(0.12,0.2,0.62),cloth(0.66,0.18,0.55)]) | mat("linen",color=(0.96,0.95,0.92),roughness=0.9) | smooth(60)
+cloth_b = cloth(0.37,0.12,0.42) | mat("denim",color=(0.24,0.38,0.58),roughness=0.9) | smooth(60)
+cloth_r = cloth(0.53,0.09,0.34) | mat("poppy",color=(0.86,0.22,0.16),roughness=0.7) | smooth(60)
+# 浮標
+buoy_z = w(7.6,-6.6)
+buoy = union([red(revolve([(0,-0.35),(0.4,-0.35),(0.5,-0.1),(0.5,0.14),(0.42,0.22),(0,0.22)],segs=24)),white(cone(0.34,0.2,0.5,segs=20,at=(0,0,0.45))),red(cone(0.2,0.12,0.45,segs=20,at=(0,0,0.91))),iron(cyl(0.16,0.04,segs=16,at=(0,0,1.14))),glow(cyl(0.07,0.16,segs=12,at=(0,0,1.22))),iron(cone(0.11,0.02,0.09,segs=12,at=(0,0,1.33)))]) | rot(9,-7,0) | move(7.6,-6.6,buoy_z+0.02)
+buoy_foam = torus(0.53,0.05,segs=24,rings=6) | scale(1,1,0.6) | rot(4,-3,0) | move(7.6,-6.6,buoy_z+0.02) | mat("foam",color=(0.95,0.98,0.98),roughness=0.9)
+# カモメ
+def feather(m)=mat(m,"gullwhite",color=(0.96,0.96,0.95),roughness=0.7)
+def grey(m)=mat(m,"gullgrey",color=(0.55,0.59,0.64),roughness=0.7)
+def beak(m)=mat(m,"beak",color=(0.95,0.62,0.12),roughness=0.6)
+_gull = union([feather(ellipsoid(0.2,0.085,0.085,at=(0,0,0.16))),feather(sphere(0.062,segs=12,at=(0.17,0,0.265))),beak(cone(0.022,0.004,0.09,segs=6,rot=(0,90,0),at=(0.25,0,0.26))),grey(ellipsoid(0.17,0.05,0.055,rot=(0,12,0),at=(-0.06,0.05,0.18))),grey(ellipsoid(0.17,0.05,0.055,rot=(0,12,0),at=(-0.06,-0.05,0.18))),beak(cyl(0.01,0.12,segs=6,at=[(0,0.03,0.05),(0,-0.03,0.05)]))])
+gull = inst(_gull,name="gull",at=[(10.45,1.9,3.24),(-5.69,-7.6,1.4),(-5.69,-4.0,1.4),(6.7,-2.95,0.88),(hx+0.6,hy,hz+2.84),(9.4,-1.85,0.75)],rot=[(0,0,-70),(0,0,-60),(0,0,200),(0,0,-20),(0,0,-90),(0,0,-120)])
+_wing = extrude2d([(-0.09,0),(0.09,0),(0.13,0.24),(0.05,0.42),(-0.10,0.62),(-0.07,0.4),(-0.05,0.24)],-0.012,0.012)
+_wingr = extrude2d([(-0.09,0),(0.09,0),(0.13,-0.24),(0.05,-0.42),(-0.10,-0.62),(-0.07,-0.4),(-0.05,-0.24)],-0.012,0.012)
+_flygull = union([feather(ellipsoid(0.24,0.08,0.075)),feather(sphere(0.06,segs=12,at=(0.23,0,0.025))),beak(cone(0.022,0.004,0.09,segs=6,rot=(0,90,0),at=(0.31,0,0.015))),grey(_wing|rot(18,0,0)|move(0.03,0.03,0.03)),grey(_wingr|rot(-18,0,0)|move(0.03,-0.03,0.03)),feather(extrude2d([(-0.18,-0.03),(-0.36,-0.09),(-0.36,0.09),(-0.18,0.03)],-0.01,0.01))])
+_fg = [(7.9,-0.6,10.4,125,12),(9.3,1.2,8.6,150,-14),(9.6,-1.4,7.0,110,8)]
+flygull = inst(_flygull,name="flygull",at=[(x,y,z) for (x,y,z,a,b) in _fg],rot=[(b,-8,a) for (x,y,z,a,b) in _fg],scale=[(1.25,1.25,1.25) for i in range(3)])
+gullwire = union([tube(bezier([(10.1+0.12*k,1.7+0.2*k,2.9),(11.3,1.4+0.4*k,z*0.6),(x+0.4,y,z-0.8),(x,y,z-0.05)],segs=16),r=0.012) for (k,x,y,z) in [(0,7.9,-0.6,10.4),(1,9.3,1.2,8.6),(-1,9.6,-1.4,7.0)]]) | mat("wire",color=(0.62,0.64,0.66),metallic=0.9,roughness=0.3)
+# 旗・ベンチ・菜園
+flagpole = union([cyl(0.035,3.4,segs=10,at=(6.9,2.6,g(6.9,2.6)+1.6)),sphere(0.07,segs=10,at=(6.9,2.6,g(6.9,2.6)+3.33))]) | mat("whitepaint",color=(0.95,0.94,0.90),roughness=0.6)
+def flagpart(a,b)=sheet([[(6.85-0.13*i,2.6+0.09*sin(i*1.0+0.5*z)*min(1,i/3),g(6.9,2.6)+z-0.012*i) for i in range(10)] for z in [a,a+(b-a)/2,b]],t=0.014)
+flag_w = flagpart(2.75,3.2) | mat("linen",color=(0.96,0.95,0.92),roughness=0.9) | smooth(60)
+flag_b = flagpart(2.33,2.75) | mat("denim",color=(0.24,0.38,0.58),roughness=0.9) | smooth(60)
+bench = union([box(0.95,0.3,0.05,at=(0,0,0.27)),box(0.95,0.04,0.22,at=(0,0.16,0.46)),box(0.06,0.3,0.4,at=[(-0.38,0,0.06),(0.38,0,0.06)])]) | rot(0,0,8) | move(0.7,1.5,g(0.7,1.5)) | mat("signalred",color=(0.72,0.12,0.09),roughness=0.55)
+soil = box(0.42,1.5,0.2,at=[(hx-1.6+0.6*i,7.4,g(hx-1.6+0.6*i,7.4)+0.03) for i in range(5)]) | mat("soil",color=(0.27,0.18,0.11),roughness=1)
+veg = icosphere(0.11,1,at=[(hx-1.6+0.6*i,6.85+0.27*j,g(hx-1.6+0.6*i,7.4)+0.18) for i in range(5) for j in range(5)]) | mat("cabbage",color=(0.45,0.66,0.32),roughness=0.9) | flat()
+# 野の花
+meadow = icosphere(0.032,1,at=[(x,y,g(x,y)+0.13) for (x,y) in [(-11.6+rand(i,71)*17,0.9+rand(i,72)*7) for i in range(110)] if y<8.2-max(0,x+1.5)*0.65 and (abs(x-hx)>3.9 or y>6.2) and (x-3.7)*(x-3.7)+(y-1.7)*(y-1.7)>5 and x<6]) | mat("daisy",color=(0.96,0.94,0.96),roughness=0.7)

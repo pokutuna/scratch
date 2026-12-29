@@ -1,0 +1,142 @@
+# Nine-cylinder radial engine, cutaway. Crank axis = Y, front = -Y, cylinder 1 = +Z, numbered clockwise.
+units("mm")
+
+# ---------- kinematics (master rod + 8 articulated link rods) ----------
+theta = 50            # crank angle, degrees after cylinder 1 firing TDC
+R = 87                # crank throw  (stroke 174)
+L = 340               # master rod length
+rk = 78               # knuckle pin circle radius on the master rod
+l = L - rk            # link rod length
+def d2r(a) = a*pi/180
+def r2d(a) = a*180/pi
+def sq(v) = v*v
+Cx = R*sin(d2r(theta))                       # crankpin
+Cz = R*cos(d2r(theta))
+s0 = Cz + sqrt(L*L - Cx*Cx)                  # piston pin of the master cylinder
+phi = r2d(atan2(0 - Cx, s0 - Cz))            # master rod tilt
+A = [40*i for i in range(9)]
+KX = [Cx + rk*sin(d2r(phi + a)) for a in A]  # knuckle pins
+KZ = [Cz + rk*cos(d2r(phi + a)) for a in A]
+AL = [KX[i]*sin(d2r(A[i])) + KZ[i]*cos(d2r(A[i])) for i in range(9)]   # along the cylinder axis
+AC = [KX[i]*cos(d2r(A[i])) - KZ[i]*sin(d2r(A[i])) for i in range(9)]   # across it
+S = [AL[i] + sqrt(l*l - AC[i]*AC[i]) for i in range(9)]                # piston pin distance from the crank axis
+PX = [S[i]*sin(d2r(A[i])) for i in range(9)]
+PZ = [S[i]*cos(d2r(A[i])) for i in range(9)]
+RA = [r2d(atan2(PX[i] - KX[i], PZ[i] - KZ[i])) for i in range(9)]      # link rod tilt
+assert abs(S[0] - s0) < 0.000001, "master rod closes"
+assert max(S[1],S[2],S[3],S[4],S[5],S[6],S[7],S[8]) < 430, "piston stays under the head"
+
+# four-stroke phase, firing order 1-3-5-7-9-2-4-6-8
+PH = [(theta - 40*i - 360*(i % 2) + 1440) % 720 for i in range(9)]
+def lobe(p, a, b, h) = h*sq(sin(pi*(p - a)/(b - a))) if (p > a and p < b) else 0
+EX = [lobe(p, 125, 385, 13) for p in PH]
+IN = [lobe(p, 335, 595, 14) for p in PH]
+
+# ---------- finishes ----------
+def steel(m) = m | mat("polished_steel", color=(0.80,0.82,0.85), metallic=0.9, roughness=0.22)
+def crankst(m) = m | mat("crank_steel", color=(0.50,0.53,0.58), metallic=0.85, roughness=0.32)
+def alu(m) = m | mat("aluminium", color=(0.86,0.87,0.88), metallic=0.6, roughness=0.38)
+def headm(m) = m | mat("head_alloy", color=(0.66,0.68,0.70), metallic=0.55, roughness=0.45)
+def black(m) = m | mat("barrel_black", color=(0.13,0.14,0.16), metallic=0.5, roughness=0.42)
+def case(m) = m | mat("crankcase", color=(0.30,0.38,0.45), metallic=0.25, roughness=0.5)
+def bronze(m) = m | mat("bronze", color=(0.80,0.55,0.25), metallic=0.85, roughness=0.3)
+def exh(m) = m | mat("exhaust", color=(0.50,0.34,0.25), metallic=0.75, roughness=0.42)
+def red(m) = m | mat("section_red", color=(0.80,0.09,0.06), roughness=0.55)
+
+_half = red(box(400,300,900, at=(0,-150,450)))
+_halfb = bronze(box(400,300,900, at=(0,-150,450)))
+_sector = red(extrude2d([(0,0)] + [(1200*sin(d2r(220+20*k)), 1200*cos(d2r(220+20*k))) for k in range(15)], -700, 0, plane="xz"))
+CUT = [0,1,2,3,6,7,8]
+FULL = [4,5]
+
+# ---------- cylinders ----------
+_fz0 = 292
+_barrel = black(revolve([(77.5,238),(84,238),(84,266),(95,266),(95,277),(84,277)]
+  + [((84 if (j == 0 or j == 3) else min(108, 0.364*(_fz0+8*k) - 1.5)), _fz0 + 8*k + (0 if j < 2 else 2.6)) for k in range(18) for j in range(4)]
+  + [(84,486),(77.5,486),(77.5,238)], segs=64))
+def bodyr(z) = 97 if z < 466 else sqrt(max(98*98 - sq(z-455), 0))
+def finr(z) = 112 if z < 505 else sqrt(12544 - 2.2*sq(z-505))
+_headrev = revolve([(84*sin(d2r(t*6.73)), 455 + 84*cos(d2r(t*6.73))) for t in range(11)]
+  + [(84.2,487),(84.2,442)]
+  + [((bodyr(444+8*k+(0 if j < 2 else 2.8)) if (j == 0 or j == 3) else finr(444+8*k)), 444 + 8*k + (0 if j < 2 else 2.8)) for k in range(14) for j in range(4)]
+  + [(0,553)], segs=64)
+B = 32
+sb = sin(d2r(B))
+cb = cos(d2r(B))
+def port(s, r, d) = tube(bezier([(s*d*sb,0,455+d*cb),(s*138*sb,0,455+138*cb),(s*146*sb,45,455+146*cb),(s*120*sb,116 + (100-d)*0.5,455+120*cb)], segs=12), r=r)
+def tilt(m, s) = m | rot(0, s*B, 0) | move(0,0,455)
+def rbox(w, h, y0, y1, r) = extrude2d(rect2d(w, h, at=(0,196), r=r, segs=4), y0, y1, plane="xz")
+_seat = revolve([(0,60),(31.8,60),(31.8,82),(25,89),(25,104),(0,104)], segs=32)
+_head = headm(_headrev | add([port(-1,33,90), port(1,33,90)])
+  | add([tilt(rbox(60,74,-92,40,13), -1), tilt(rbox(60,74,-92,40,13), 1)])
+  | cut([port(-1,24.5,98), port(1,24.5,98)])
+  | cut([tilt(_seat,-1), tilt(_seat,1)])
+  | cut([tilt(rbox(49,62,-86,34,9), -1), tilt(rbox(49,62,-86,34,9), 1)]))
+_barrel_c = _barrel | cut(_half)
+_head_c = _head | cut(_half)
+barrel_cut = inst(_barrel_c, at=[(0,0,0) for i in CUT], rot=[(0,40*i,0) for i in CUT], group="cylinders")
+barrel_full = inst(_barrel, at=[(0,0,0) for i in FULL], rot=[(0,40*i,0) for i in FULL], group="cylinders")
+head_cut = inst(_head_c, at=[(0,0,0) for i in CUT], rot=[(0,40*i,0) for i in CUT], group="cylinders")
+head_full = inst(_head, at=[(0,0,0) for i in FULL], rot=[(0,40*i,0) for i in FULL], group="cylinders")
+
+# ---------- valve gear ----------
+_valve = steel(revolve([(0,0),(31,0),(31,2.5),(25,8),(12,18),(6.5,30),(5,45),(5,131),(0,131)], segs=32))
+def vx(i, s, lift) = (78.5 - lift)*sin(d2r(40*i + s*B)) + 455*sin(d2r(40*i))
+def vz(i, s, lift) = (78.5 - lift)*cos(d2r(40*i + s*B)) + 455*cos(d2r(40*i))
+valve_in = inst(_valve, at=[(vx(i,-1,IN[i]),0,vz(i,-1,IN[i])) for i in range(9)], rot=[(0,40*i-B,0) for i in range(9)], group="valves")
+valve_ex = inst(_valve, at=[(vx(i,1,EX[i]),0,vz(i,1,EX[i])) for i in range(9)], rot=[(0,40*i+B,0) for i in range(9)], group="valves")
+
+# ---------- pistons ----------
+_pist = alu(revolve([(68,-48),(77,-48),(77,20),(73,20),(73,24.5),(77,24.5),(77,29),(73,29),(73,32.2),(77,32.2),(77,36),(73,36),(73,39.2),(77,39.2),(77,50),(74,53),(40,55),(0,55.5),(0,43),(40,42),(60,36),(68,22),(68,-48)], segs=64)
+  | add([cyl(28,48,axis=y,at=(0,42,0)), cyl(28,48,axis=y,at=(0,-42,0))])
+  | cut(cyl(17,200,axis=y)))
+_pist_c = _pist | cut(red(box(200,100,200,at=(0,-50,0))))
+SEC = [0,3,6]
+WHO = [1,2,4,5,7,8]
+piston_sec = inst(_pist_c, at=[(PX[i],0,PZ[i]) for i in SEC], rot=[(0,40*i,0) for i in SEC], group="pistons")
+piston = inst(_pist, at=[(PX[i],0,PZ[i]) for i in WHO], rot=[(0,40*i,0) for i in WHO], group="pistons")
+_pin = steel(cyl(16.9,132,axis=y) | cut(cyl(9,200,axis=y)))
+_pin_c = _pin | cut(red(box(80,100,80,at=(0,-67,0))))
+pin_sec = inst(_pin_c, at=[(PX[i],0,PZ[i]) for i in SEC], rot=[(0,40*i,0) for i in SEC], group="pistons")
+pin = inst(_pin, at=[(PX[i],0,PZ[i]) for i in WHO], rot=[(0,40*i,0) for i in WHO], group="pistons")
+
+# ---------- rods ----------
+_link = steel(extrude2d([(-19,0),(19,0),(13,42),(11,l-40),(18,l),(-18,l),(-11,l-40),(-13,42)], -13, 13, plane="xz")
+  | add(cyl(21,26,axis=y)) | add(cyl(26,30,axis=y,at=(0,0,l)))
+  | cut([extrude2d([(-7.5,46),(7.5,46),(6,l-44),(-6,l-44)], 6, 20, plane="xz"), extrude2d([(-7.5,46),(7.5,46),(6,l-44),(-6,l-44)], -20, -6, plane="xz")])
+  | cut(cyl(11.2,60,axis=y)) | cut(cyl(17.2,60,axis=y,at=(0,0,l))))
+link_rod = inst(_link, at=[(KX[i],0,KZ[i]) for i in range(1,9)], rot=[(0,RA[i],0) for i in range(1,9)], group="rods")
+_flange = extrude2d(circle2d(80,segs=64), 14, 23, plane="xz")
+  | add(cyl(20,9,axis=y,at=[(rk*sin(d2r(40*k)),18.5,rk*cos(d2r(40*k))) for k in range(1,9)]))
+  | add(extrude2d([(-50,55),(50,55),(19,128),(-19,128)], 14, 23, plane="xz"))
+master_rod = steel(extrude2d([(-34,40),(34,40),(18,125),(13,L-40),(19,L),(-19,L),(-13,L-40),(-18,125)], -14.5, 14.5, plane="xz")
+  | add(cyl(54,30,axis=y,segs=64)) | add([_flange, _flange | mirror(y)]) | add(cyl(26,30,axis=y,at=(0,0,L)))
+  | cut([extrude2d([(-11,136),(11,136),(7.5,L-44),(-7.5,L-44)], 6, 30, plane="xz"), extrude2d([(-11,136),(11,136),(7.5,L-44),(-7.5,L-44)], -30, -6, plane="xz")])
+  | cut(cyl(40,80,axis=y,segs=48)) | cut(cyl(17.2,60,axis=y,at=(0,0,L)))) | rot(0,phi,0) | move(Cx,0,Cz) | group("rods")
+_knuckle = bronze(cyl(11,52,axis=y) | add(cyl(14.5,4,axis=y,at=[(0,-25,0),(0,25,0)])))
+knuckle = inst(_knuckle, at=[(KX[i],0,KZ[i]) for i in range(1,9)], group="rods")
+big_end_bearing = bronze(cyl(39.8,50,axis=y,segs=48) | cut(cyl(37,80,axis=y,segs=48))) | move(Cx,0,Cz) | group("rods")
+
+# ---------- crankshaft (drawn with the throw along +Z, then turned to theta) ----------
+_web2d = circle2d(56, at=(0,R), segs=48) | union2d(circle2d(62, segs=48)) | union2d(rect2d(113, R, at=(0,R/2)))
+_cw = extrude2d([(-40,30),(-60,0)] + [(192*sin(d2r(k)), 192*cos(d2r(k))) for k in range(236,123,-8)] + [(60,0),(40,30)], 32, 88, plane="xz")
+crankshaft = crankst(cyl(36.8,70,axis=y,at=(0,0,R),segs=48)
+  | add([extrude2d(_web2d, 29, 60, plane="xz"), extrude2d(_web2d, -60, -29, plane="xz")]) | add(_cw)
+  | add(cyl(40,80,axis=y,at=(0,98,0),segs=48))
+  | add(revolve([(0,55),(42,55),(42,236),(48,240),(48,247),(45,247),(45,290),(40,294),(40,330),(0,330)],segs=48) | rot(90,0,0))) | rot(0,theta,0) | group("crank")
+
+# ---------- crankcase ----------
+_case = case(extrude2d([(283*sin(d2r(20+40*k)), 283*cos(d2r(20+40*k))) for k in range(9)], -112, 118, plane="xz")
+  | cut(cyl(243,400,axis=y,segs=96,at=(0,-102,0))) | cut(cyl(60,100,axis=y,at=(0,110,0),segs=48))
+  | cut([cyl(84.2,100,segs=48,at=(0,0,266)) | rot(0,40*i,0) for i in range(9)])
+  | cut(_sector))
+crankcase = _case | group("case")
+nose = case(revolve([(262,112),(262,126),(250,127),(244,150),(215,190),(160,222),(100,240),(92,250),(92,286),(54,286),(54,275),(78,275),(78,245),(62,245),(62,236),(96,226),(150,209),(205,180),(231,146),(241,112),(262,112)], segs=72) | rot(90,0,0) | cut(_sector)) | group("case")
+blower = case(revolve([(0,118),(228,118),(232,130),(232,185),(215,200),(140,225),(135,232),(135,300),(120,312),(0,312)], segs=72) | rot(-90,0,0) | cut(cyl(56,40,axis=y,at=(0,118,0)))) | group("case")
+
+# ---------- manifolds ----------
+_intake = steel(tube(bezier([(-63.6,114,557),(-64,205,560),(-175,170,430),(-60,160,340),(-22,158,222)], segs=20), r=23))
+intake_pipe = inst(_intake, at=[(0,0,0) for i in range(9)], rot=[(0,40*i,0) for i in range(9)], group="manifolds")
+_exstub = exh(tube(bezier([(63.6,114,557),(63.6,160,556),(68,185,565),(74,188,602)], segs=10), r=23))
+exhaust_stub = inst(_exstub, at=[(0,0,0) for i in range(9)], rot=[(0,40*i,0) for i in range(9)], group="manifolds")
+exhaust_ring = exh(torus(604,29,segs=96,rings=16) | rot(90,0,0) | move(0,188,0)) | group("manifolds")
