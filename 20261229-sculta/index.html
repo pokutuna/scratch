@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude と sculta で作った 3D モデル</title>
+    <meta name="description" content="Claude が短い指示から sculta で作った 3D モデル。最初の指示、作業ログ、各版の形とコードを見られる。" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Claude と sculta で作った 3D モデル</h1>
+      <p>
+        Claude に短い指示と 3D モデリングの CLI <a href="https://github.com/wrong-nebula/sculta">sculta</a> を渡して作らせました。指示の原文、作業ログ、途中の版の形とコードを見られます。
+      </p>
+    </header>
+    <nav id="models" aria-label="モデル"></nav>
+    <main>
+      <section class="stage" aria-label="3D 表示">
+        <div id="viewer"></div>
+        <div class="caption">
+          <h2 id="title"></h2>
+          <div id="versions" role="group" aria-label="版"></div>
+          <p id="status" role="status"></p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="prompt">
+          <h3>最初の指示</h3>
+          <blockquote id="prompt"></blockquote>
+          <details id="revision" hidden>
+            <summary>出来を見た別の Claude からの修正指示</summary>
+            <blockquote id="revision-text"></blockquote>
+          </details>
+          <details>
+            <summary>一緒に渡した作業環境の説明</summary>
+            <pre id="environment"></pre>
+          </details>
+          <p id="stats"></p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-log" aria-controls="log-view">作業ログ</button>
+          <button type="button" role="tab" id="tab-code" aria-controls="code-view">コード</button>
+        </div>
+        <div id="log-view" role="tabpanel" aria-labelledby="tab-log" tabindex="0">
+          <p class="note">Claude の思考と、自動で差し込まれた文は省いています。長い出力は途中を省略しています。</p>
+          <ol id="log"></ol>
+        </div>
+        <div id="code-view" role="tabpanel" aria-labelledby="tab-code">
+          <p id="tip"></p>
+          <div class="code">
+            <pre id="gutter" aria-hidden="true"></pre>
+            <textarea id="code" aria-label="sculta のコード" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" id="build" class="primary">形を作り直す <kbd>⌘/Ctrl + Enter</kbd></button>
+            <button type="button" id="reset">編集を破棄</button>
+            <label><input type="checkbox" id="wireframe" />メッシュの線を表示する</label>
+          </div>
+          <details id="output-panel">
+            <summary>sculta の出力</summary>
+            <pre id="output"></pre>
+          </details>
+          <fieldset id="exports" disabled>
+            <legend>ダウンロード</legend>
+            <button type="button" data-format="glb">GLB</button>
+            <button type="button" data-format="step">STEP</button>
+            <button type="button" data-format="3mf">3MF</button>
+            <button type="button" data-format="stl">STL</button>
+          </fieldset>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a id="version"></a>
+      <a href="licenses.txt">ライブラリのライセンス</a>
+      <a href="https://github.com/pokutuna/scratch/tree/main/20261229-sculta">このページのソースコード</a>
+    </footer>
+  </body>
+</html>
